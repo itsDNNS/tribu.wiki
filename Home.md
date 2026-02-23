@@ -28,7 +28,7 @@ For setup instructions and technical documentation, see the [main repository](ht
 
 ![Settings](images/settings.png)
 
-### Mobile (375px)
+### Mobile (390px)
 
 | Dashboard | Calendar |
 |-----------|----------|
