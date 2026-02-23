@@ -1,8 +1,8 @@
 # Tribu Wiki
 
-Welcome to the Tribu wiki. This is the internal knowledge base for the project, covering product strategy, design decisions, and market research.
+Welcome to the Tribu wiki. Here you will find background material on product strategy, design decisions, and market research that shaped the project.
 
-For public documentation, see the [main repository](https://github.com/itsDNNS/tribu).
+For setup instructions and technical documentation, see the [main repository](https://github.com/itsDNNS/tribu).
 
 ---
 
