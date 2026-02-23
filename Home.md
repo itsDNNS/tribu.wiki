@@ -1,6 +1,6 @@
 # Tribu
 
-**Self-hosted family organizer** to tame the everyday chaos. Calendars, tasks, contacts, birthdays -- one place, your server, your data.
+**Self-hosted family organizer** to tame the everyday chaos. Calendars, tasks, shopping lists, contacts, birthdays -- one place, your server, your data.
 
 ---
 
@@ -18,19 +18,19 @@
 |-----------|----------|
 | ![Dashboard Light](images/dashboard-light.png) | ![Calendar Light](images/calendar-light.png) |
 
-| Tasks | Contacts |
+| Tasks | Shopping |
 |-------|----------|
-| ![Tasks Light](images/tasks-light.png) | ![Contacts Light](images/contacts-light.png) |
+| ![Tasks Light](images/tasks-light.png) | ![Shopping Light](images/shopping-light.png) |
 
-### Settings
-
-![Settings](images/settings.png)
+| Contacts | Settings |
+|----------|----------|
+| ![Contacts Light](images/contacts-light.png) | ![Settings](images/settings.png) |
 
 ### Mobile (390px)
 
-| Dashboard | Calendar |
-|-----------|----------|
-| ![Mobile Dashboard](images/mobile-dashboard.png) | ![Mobile Calendar](images/mobile-calendar.png) |
+| Dashboard | Shopping | Calendar |
+|-----------|----------|----------|
+| ![Mobile Dashboard](images/mobile-dashboard.png) | ![Mobile Shopping](images/mobile-shopping.png) | ![Mobile Calendar](images/mobile-calendar.png) |
 
 ---
 
@@ -57,11 +57,13 @@ Want to explore first? Click **Try demo** on the login page -- no backend needed
 | **Dashboard** | Bento grid with today's events, open tasks, birthday countdowns, and family stats |
 | **Calendar** | Month/week view, event dots, day-detail panel, quick event creation |
 | **Tasks** | Priorities, due dates, assignees, recurring tasks, overdue tracking |
+| **Shopping** | Multiple lists, tap-to-toggle items, name + spec fields, checked section with bulk clear |
 | **Contacts** | Card grid with colored avatars, CSV import, birthday extraction |
 | **Birthdays** | 4-week lookahead with countdown, auto-synced from contacts |
-| **Themes** | Morning Mist (light), Dunkel (dark), Midnight Glass (glassmorphism) |
+| **Themes** | Morning Mist (light), Dark, Midnight Glass (glassmorphism) |
 | **i18n** | English and German out of the box, lazy-loaded per module |
 | **Demo mode** | Try the full UI with realistic sample data, no server setup required |
+| **Security** | httpOnly cookies, rate limiting, scoped PATs, non-root containers |
 
 ---
 
@@ -72,7 +74,7 @@ Tribu ships with three themes you can switch in Settings:
 | Theme | Style |
 |-------|-------|
 | **Morning Mist** | Warm light theme with soft surfaces |
-| **Dunkel** | Subtle dark theme |
+| **Dark** | Subtle dark theme |
 | **Midnight Glass** | Deep violet glassmorphism with mesh background |
 
 ---
@@ -100,3 +102,13 @@ Tribu ships with three themes you can switch in Settings:
 | [Contributing](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md) | Dev setup, project structure, PR guidelines |
 | [Security](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md) | Security policy and responsible disclosure |
 | [Changelog](https://github.com/itsDNNS/tribu/blob/main/docs/CHANGELOG.md) | Release history |
+
+---
+
+## Support
+
+If Tribu helps your family stay organized, consider supporting development:
+
+- [Ko-fi](https://ko-fi.com/itsdnns)
+- [PayPal](https://paypal.me/itsDNNS)
+- [GitHub Sponsors](https://github.com/sponsors/itsDNNS)
