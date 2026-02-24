@@ -83,10 +83,10 @@ Tribu ships with three themes you can switch in Settings:
 
 | Layer | Technology |
 |-------|------------|
-| Frontend | Next.js 14, React 18, Lucide Icons, CSS custom properties |
-| Backend | FastAPI, SQLAlchemy, Python 3.12+ |
+| Frontend | Next.js 16 (Turbopack), React 19, Lucide Icons, CSS custom properties |
+| Backend | FastAPI, SQLAlchemy, Python 3.13+ |
 | Database | PostgreSQL 16 |
-| Cache | Redis 7 (prepared for realtime features) |
+| Cache | Valkey 8 (prepared for realtime features) |
 | Deployment | Docker Compose |
 
 ---
