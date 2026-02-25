@@ -245,7 +245,7 @@ This architecture can be extended to Redis Pub/Sub for multi-worker deployments.
 
 ## Deployment
 
-Docker Compose stack (`infra/docker-compose.yml`):
+Docker Compose stack (`docker/docker-compose.yml`):
 
 | Service | Image | Architectures | Exposed Port |
 |---------|-------|---------------|--------------|
@@ -260,7 +260,7 @@ For local development, `docker compose build` uses the Dockerfiles in `backend/`
 
 PostgreSQL and Redis are only accessible within the Docker network. Persistent data is stored in the `tribu_pg_data` Docker volume.
 
-A `.env` file in `infra/` is required before starting. See [`infra/.env.example`](https://github.com/itsDNNS/tribu/blob/main/infra/.env.example) for the template.
+A `.env` file in `docker/` is required before starting. See [`docker/.env.example`](https://github.com/itsDNNS/tribu/blob/main/docker/.env.example) for the template.
 
 ## API Structure
 

@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Docker and Docker Compose are installed and running
-- Tribu containers are managed via `infra/docker-compose.yml`
+- Tribu containers are managed via `docker/docker-compose.yml`
 
 ## Creating a Backup
 
@@ -41,7 +41,7 @@ Backup complete!
 1. Clone the repository and configure your environment:
    ```bash
    git clone https://github.com/itsDNNS/tribu.git
-   cd tribu/infra
+   cd tribu/docker
    cp .env.example .env
    # Edit .env -- set POSTGRES_PASSWORD and JWT_SECRET
    ```
@@ -85,7 +85,7 @@ Click **Create backup** to trigger an immediate backup. The archive appears in t
 
 ### External Storage
 
-By default backups are stored in a Docker volume (`tribu_backups`). To store backups on a NAS or external drive, replace the volume mount in `infra/docker-compose.yml`:
+By default backups are stored in a Docker volume (`tribu_backups`). To store backups on a NAS or external drive, replace the volume mount in `docker/docker-compose.yml`:
 
 ```yaml
 volumes:

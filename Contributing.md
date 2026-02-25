@@ -18,7 +18,7 @@ Please open an issue before starting significant work. This prevents duplicate e
 
 ```bash
 git clone https://github.com/itsDNNS/tribu.git
-cd tribu/infra
+cd tribu/docker
 cp .env.example .env
 # Fill in JWT_SECRET and POSTGRES_PASSWORD (see .env.example for generation commands)
 docker compose up --build
@@ -51,7 +51,7 @@ The frontend runs on `localhost:3000` and expects the backend at `localhost:8000
 
 ### Environment Variables
 
-All required variables are documented in [`infra/.env.example`](https://github.com/itsDNNS/tribu/blob/main/infra/.env.example). The backend will refuse to start without `DATABASE_URL` and `JWT_SECRET`.
+All required variables are documented in [`docker/.env.example`](https://github.com/itsDNNS/tribu/blob/main/docker/.env.example). The backend will refuse to start without `DATABASE_URL` and `JWT_SECRET`.
 
 ## Project Structure
 
@@ -102,7 +102,7 @@ tribu/
 │   │   ├── core/                # Core UI strings (de.json, en.json)
 │   │   └── modules/             # Per-module translations
 │   └── themes/                  # Theme token JSON files
-├── infra/
+├── docker/
 │   ├── docker-compose.yml       # Full stack definition
 │   └── .env.example             # Required environment variables
 └── docs/                        # Screenshots and assets
