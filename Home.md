@@ -96,12 +96,13 @@ Tribu ships with three themes you can switch in Settings:
 | Document | Description |
 |----------|-------------|
 | [README](https://github.com/itsDNNS/tribu#readme) | Quick start, overview, and links |
-| [Architecture](https://github.com/itsDNNS/tribu/blob/main/docs/ARCHITECTURE.md) | Backend modules, frontend patterns, security, API reference |
-| [Plugin Spec](https://github.com/itsDNNS/tribu/blob/main/docs/PLUGIN-MANIFEST.md) | How to build feature, theme, and language plugins |
-| [Roadmap](https://github.com/itsDNNS/tribu/blob/main/docs/ROADMAP.md) | Development phases and planned features |
-| [Contributing](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md) | Dev setup, project structure, PR guidelines |
+| [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
+| [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
+| [Roadmap](Roadmap) | Development phases and planned features |
+| [Contributing](Contributing) | Dev setup, project structure, PR guidelines |
+| [Backup & Restore](Backup-&-Restore) | CLI scripts, UI scheduling, and external storage |
 | [Security](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md) | Security policy and responsible disclosure |
-| [Changelog](https://github.com/itsDNNS/tribu/blob/main/docs/CHANGELOG.md) | Release history |
+| [Changelog](Changelog) | Release history |
 
 ---
 
