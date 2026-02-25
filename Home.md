@@ -37,16 +37,19 @@
 ## Getting Started
 
 ```bash
-git clone https://github.com/itsDNNS/tribu.git
-cd tribu/infra
+mkdir tribu && cd tribu
+curl -LO https://raw.githubusercontent.com/itsDNNS/tribu/main/infra/docker-compose.yml
+curl -LO https://raw.githubusercontent.com/itsDNNS/tribu/main/infra/.env.example
 cp .env.example .env
-# Fill in JWT_SECRET and POSTGRES_PASSWORD (see README)
-docker compose up --build
+# Generate secrets: openssl rand -hex 32 (JWT_SECRET), openssl rand -hex 16 (POSTGRES_PASSWORD)
+docker compose up -d
 ```
 
 Open [localhost:3000](http://localhost:3000) and register. The first user becomes the family admin.
 
 Want to explore first? Click **Try demo** on the login page -- no backend needed.
+
+For development setup (building from source), see [Contributing](Contributing).
 
 ---
 
