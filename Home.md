@@ -36,16 +36,9 @@
 
 ## Getting Started
 
-```bash
-mkdir tribu && cd tribu
-curl -LO https://raw.githubusercontent.com/itsDNNS/tribu/main/infra/docker-compose.yml
-curl -LO https://raw.githubusercontent.com/itsDNNS/tribu/main/infra/.env.example
-cp .env.example .env
-# Generate secrets: openssl rand -hex 32 (JWT_SECRET), openssl rand -hex 16 (POSTGRES_PASSWORD)
-docker compose up -d
-```
+See the [README](https://github.com/itsDNNS/tribu#quick-start) for a copy-paste Docker Compose stack ready for Portainer, Dockge, or the CLI.
 
-Open [localhost:3000](http://localhost:3000) and register. The first user becomes the family admin.
+Set two env vars (`JWT_SECRET`, `POSTGRES_PASSWORD`), deploy, open [localhost:3000](http://localhost:3000), register. Done.
 
 Want to explore first? Click **Try demo** on the login page -- no backend needed.
 
@@ -89,8 +82,8 @@ Tribu ships with three themes you can switch in Settings:
 | Frontend | Next.js 16 (Turbopack), React 19, Lucide Icons, CSS custom properties |
 | Backend | FastAPI, SQLAlchemy, Python 3.13+ |
 | Database | PostgreSQL 16 |
-| Cache | Valkey 8 (prepared for realtime features) |
-| Deployment | Docker Compose |
+| Cache | Valkey 8 |
+| Deployment | Docker Compose, multi-arch images (amd64/arm64) on GHCR |
 
 ---
 
