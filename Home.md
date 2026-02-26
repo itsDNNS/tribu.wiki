@@ -92,6 +92,7 @@ Tribu ships with three themes you can switch in Settings:
 | Document | Description |
 |----------|-------------|
 | [README](https://github.com/itsDNNS/tribu#readme) | Quick start, overview, and links |
+| [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, updating, troubleshooting |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
 | [Roadmap](Roadmap) | Development phases and planned features |
