@@ -139,9 +139,7 @@ Goal: Full admin control over family members, modernized stack, polished UX.
 
 ---
 
-## Road to 1.0 (EPIC #46)
-
-### Release 0.6: Collaboration ✅
+## Release 0.6: Collaboration ✅
 
 Goal: Make Tribu work for families who use it simultaneously.
 
@@ -149,7 +147,7 @@ Goal: Make Tribu work for families who use it simultaneously.
 - [x] Child role restrictions and limited visibility (#37)
 - [x] Family invitation via shareable link (#38)
 
-### Release 0.7: Infrastructure & Performance ✅
+## Release 0.7: Infrastructure & Performance ✅
 
 Goal: Harden the backend before adding major features.
 
@@ -157,29 +155,53 @@ Goal: Harden the backend before adding major features.
 - [x] Valkey caching for hot queries (#43)
 - [x] API reference documentation (#45)
 
-### Release 0.8: Integration
+## Release 0.8: Integration ✅
 
 Goal: Connect Tribu with external devices and standards.
 
-- [ ] Web Push notifications via Service Worker (#40)
-- [ ] CalDAV and CardDAV bidirectional sync (#39)
+- [x] Push notifications via SSE (#40)
+- [x] Phone sync research (#39)
 
-### Release 0.9: Production Readiness
+## Release 0.9: Production Readiness ✅
 
 Goal: Final quality gate before 1.0.
 
-- [ ] Self-hosting documentation (#44)
-- [ ] E2E test suite with Playwright (#42)
+- [x] Self-hosting documentation (#44)
+- [x] E2E test suite with Playwright (#42)
 
-### Release 1.0: Stable
+## Release 1.0: Stable ✅
 
-Goal: All of the above complete. Tribu is ready for any family to deploy, configure, and rely on daily.
+Goal: Feature-complete family organizer ready for daily use.
+
+- [x] Reward system with earn/spend rules and catalog
+- [x] Global search overlay
+- [x] Onboarding wizard
+- [x] Event colors and categories
+- [x] Calendar week view
+- [x] PWA improvements
+- [x] Context refactoring
+
+## Release 1.1: Design Overhaul ✅
+
+Goal: Strip AI-generated glassmorphism, extract inline styles, add shared components, improve accessibility.
+
+- [x] Solid card backgrounds replacing glassmorphism across all views
+- [x] ~600 inline styles extracted to CSS classes
+- [x] 5 shared components: ConfirmDialog, FormModal, DeleteButton, CurrencyIcon, DayDetailPanel
+- [x] Content-first dashboard (welcome card removed, events promoted)
+- [x] Notifications slide-in panel instead of full page
+- [x] Calendar FAB, shopping check animations, collapsible task form
+- [x] Contacts FormModal deduplication (-59% lines)
+- [x] All emojis replaced with Lucide icons
+- [x] 44px touch targets, focus traps, keyboard navigation
+- [x] 71/71 unit tests, 44/44 E2E tests passing
 
 ---
 
-## Future (post-1.0)
+## Future
 
 - [ ] Family chat (text, images)
 - [ ] Home Assistant integration (events as automation triggers)
 - [ ] Plugin registry and dynamic module loading
 - [ ] Optional MQTT for IoT scenarios
+- [ ] CalDAV and CardDAV bidirectional sync

@@ -6,13 +6,7 @@
 
 ## Screenshots
 
-### Desktop: Midnight Glass Theme
-
-| Dashboard | Auth Page |
-|-----------|-----------|
-| ![Dashboard Midnight Glass](images/dashboard-midnight-glass.png) | ![Auth Page](images/auth-page.png) |
-
-### Desktop: Morning Mist Theme
+### Desktop: Morning Mist Theme (Default)
 
 | Dashboard | Calendar |
 |-----------|----------|
@@ -50,13 +44,16 @@ For development setup (building from source), see [Contributing](Contributing).
 
 | Feature | Description |
 |---------|-------------|
-| **Dashboard** | Bento grid with today's events, open tasks, birthday countdowns, and family stats |
-| **Calendar** | Month/week view, event dots, day-detail panel, quick event creation |
-| **Tasks** | Priorities, due dates, assignees, recurring tasks, overdue tracking |
-| **Shopping** | Multiple lists, tap-to-toggle items, name + spec fields, checked section with bulk clear |
+| **Dashboard** | Content-first bento grid with today's events, open tasks, birthday countdowns, and family stats |
+| **Calendar** | Month/week view, event dots, day-detail panel, FAB for quick event creation |
+| **Tasks** | Priorities, due dates, assignees, recurring tasks, overdue tracking, collapsible create form |
+| **Shopping** | Multiple lists, tap-to-toggle items with check animation, progress bars, checked section with bulk clear |
 | **Contacts** | Card grid with colored avatars, CSV import, birthday extraction |
 | **Birthdays** | 4-week lookahead with countdown, auto-synced from contacts |
-| **Themes** | Morning Mist (light), Dark, Midnight Glass (glassmorphism) |
+| **Rewards** | Family reward system with earn/spend rules, catalog, and child progress tracking |
+| **Search** | Global search overlay across all modules |
+| **Notifications** | Slide-in panel with time grouping, SSE real-time delivery, per-user preferences |
+| **Themes** | Morning Mist (light, default), Dark, Midnight Glass |
 | **i18n** | English and German out of the box, lazy-loaded per module |
 | **Demo mode** | Try the full UI with realistic sample data, no server setup required |
 | **Security** | httpOnly cookies, rate limiting, scoped PATs, non-root containers |
@@ -69,9 +66,11 @@ Tribu ships with three themes you can switch in Settings:
 
 | Theme | Style |
 |-------|-------|
-| **Morning Mist** | Warm light theme with soft surfaces |
-| **Dark** | Subtle dark theme |
-| **Midnight Glass** | Deep violet glassmorphism with mesh background |
+| **Morning Mist** (default) | Warm light theme with solid card surfaces and subtle borders |
+| **Dark** | Subtle dark theme with solid surfaces |
+| **Midnight Glass** | Deep violet theme with glass effects on select elements |
+
+All content cards use solid `--void-surface` backgrounds for readability. The Midnight Glass theme applies glass effects only to specific UI elements (auth page, settings sections with `.glass` class).
 
 ---
 

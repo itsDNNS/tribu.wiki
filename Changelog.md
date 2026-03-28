@@ -2,7 +2,123 @@
 
 All notable changes to Tribu are documented here.
 
-## v0.7.0 — 2026-02-25
+## v1.1.0 -- 2026-03-28
+
+### Design System
+
+- **Solid card backgrounds** -- Replaced glassmorphism (`backdrop-filter: blur`) with solid `--void-surface` backgrounds across all views
+- **~600 inline styles extracted** -- Every view now uses proper CSS classes instead of inline style objects
+- **Consistent spacing** -- row-gap/column-gap differentiation, spacing scale enforced throughout
+- **Light theme support** -- All new classes have proper `[data-theme="light"]` overrides
+
+### Shared Components
+
+- **ConfirmDialog** -- Reusable confirmation dialog with focus trap, Escape handling, backdrop click, loading state. Replaces all browser `confirm()` calls
+- **FormModal** -- Shared modal for contacts and birthdays with focus trap and a11y
+- **CurrencyIcon** -- Lucide-based currency icons replacing emoji strings (full stack: frontend, backend schema, DB migration 0019)
+- **DayDetailPanel** -- Deduplicated mobile/desktop calendar day detail into single component
+- **DeleteButton** -- Shared inline delete confirmation pattern
+
+### Dashboard
+
+- **Content-first layout** -- Welcome hero card removed, greeting moved to header
+- **Events promoted** -- Events card is now the top row
+- **Actionable empty states** -- CTAs that guide new users (gated for child accounts)
+- **Proximity-based birthday colors** -- Red (<=3d), amber (<=7d), muted (>7d)
+
+### Calendar
+
+- **Floating Action Button** -- Visible "+" for event creation at all times
+- **DayDetailPanel** -- Mobile now has feature parity with desktop (recurrence end-date, end-time)
+- **Color swatches** -- 32px for proper touch targets
+- **Onboarding CTA** -- Promoted calendar import for zero-event users
+
+### Notifications
+
+- **Slide-in panel** -- Bell icon triggers right-side panel (380px desktop, bottom-sheet mobile) instead of full-page navigation
+- **Time grouping** -- Today/Yesterday/Older sections
+- **Focus management** -- Focus trap, Escape, focus restoration to bell button
+
+### Rewards
+
+- **Visual section differentiation** -- Colored left borders: green (earn), amethyst (spend), warning (pending), blue (task)
+- **Segmented control tabs** -- Proper tab pattern matching calendar
+- **Child progress bar** -- Shows progress toward next affordable reward
+- **Lucide currency icons** -- Full stack migration from emoji to icon names with DB migration (0019)
+
+### Shopping
+
+- **Check animation** -- Scale bounce on item completion
+- **List progress bars** -- Visual checked/total indicator on each list card
+- **ConfirmDialog** -- For list deletion and clearing checked items
+
+### Tasks
+
+- **Collapsible create form** -- Title-only by default, "More options" reveals fields
+- **ConfirmDialog** -- For task deletion with task title in message
+
+### Contacts
+
+- **Shared FormModal** -- 506 lines reduced to 208 (-59%)
+- **Normalized tabs** -- Segmented control matching all other views
+
+### Settings & Admin
+
+- **125 inline styles extracted** from settings, **77 from admin** views
+- **ConfirmDialog loading state** -- Buttons disabled during async action, prevents double-submit
+- **Segmented control pattern** for all toggles
+
+### Accessibility
+
+- **44px touch targets** enforced on all interactive elements across all views
+- **Focus traps** on ConfirmDialog, FormModal, notification panel
+- **Focus restoration** -- All dialogs/panels return focus to trigger element
+- **aria-expanded**, **aria-describedby**, **sr-only labels** throughout
+- **Keyboard navigation** -- Notification rows, Enter/Space activation
+
+### Testing
+
+- 71/71 unit tests passing, updated for new class names and ConfirmDialog
+- 44/44 E2E tests passing, updated for new dialog patterns
+
+---
+
+## v1.0.0 -- 2026-03-27
+
+### Added
+
+- **Reward system**: Family rewards with earn/spend rules, catalog, and child progress tracking
+- **Search overlay**: Global search across all modules
+- **Onboarding wizard**: Guided first-run experience for new families
+- **Event colors and categories**: Color-coded calendar events with category support
+- **Calendar week view**: Full week view alongside existing month view
+
+### Changed
+
+- **PWA improvements**: Enhanced offline support and installability
+- **Context refactoring**: Cleaner state management across the frontend
+
+---
+
+## v0.9.0 -- 2026-02-26
+
+### Added
+
+- **E2E test suite (#42)**: End-to-end tests with Playwright covering all major user flows
+- **Self-hosting documentation (#44)**: Comprehensive guide for reverse proxy, backups, updating, and troubleshooting
+
+---
+
+## v0.8.0 -- 2026-02-25
+
+### Added
+
+- **Push notifications via SSE (#40)**: Server-Sent Events for real-time notification delivery, replacing polling-based approach
+- **Phone sync research**: Investigation into CalDAV/CardDAV bidirectional sync
+
+---
+
+## v0.7.0 -- 2026-02-25
 
 ### Milestone 0.6: Collaboration
 
@@ -12,7 +128,7 @@ All notable changes to Tribu are documented here.
 
 ### Milestone 0.7: Infrastructure & Performance
 
-- **First-run setup wizard (#41)**: Fresh deployments show guided setup — start fresh or restore from backup. Theme/language preferences step included.
+- **First-run setup wizard (#41)**: Fresh deployments show guided setup --start fresh or restore from backup. Theme/language preferences step included.
 - **Valkey caching (#43)**: Cached hot endpoints (dashboard, unread count, members, nav order, preferences) with automatic invalidation on writes. Graceful DB fallback.
 - **API reference documentation (#45)**: All 69 endpoints with summaries, descriptions, error responses. Schema field descriptions and JSON examples. Auth guide, rate limits, error format, permissions model, PAT scope matrix. 16 tag descriptions.
 

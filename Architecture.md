@@ -42,7 +42,9 @@ backend/
 │       ├── 0006_add_system_settings.py
 │       ├── 0007_add_notifications.py
 │       ├── 0008_add_nav_order.py
-│       └── 0009_add_must_change_password.py
+│       ├── 0009_add_must_change_password.py
+│       ├── ...
+│       └── 0019_emoji_currency_to_lucide.py
 └── app/
     ├── main.py              # App factory, auth routes, rate limiting, module registration
     ├── models.py            # SQLAlchemy models
@@ -65,6 +67,7 @@ backend/
         ├── families_router.py
         ├── tokens_router.py   # Personal Access Token CRUD
         ├── notifications_router.py  # Notification feed, preferences, SSE stream
+        ├── rewards_router.py        # Reward rules, catalog, transactions
         └── shopping_ws.py           # WebSocket endpoint for real-time shopping sync
 ```
 
@@ -79,10 +82,10 @@ User ──┬── Membership ──── Family
        ├── PersonalAccessToken  ├── Task (optional assignee, recurring)
        │   ├── scopes           ├── ShoppingList
        │   └── expires_at       │   └── ShoppingItem
-       │                        └── Notification
-       ├── NotificationPreference
-       ├── NotificationSentLog
-       │
+       │                        ├── Notification
+       ├── NotificationPreference  ├── RewardRule
+       ├── NotificationSentLog     ├── RewardCatalogItem
+       │                           └── RewardTransaction
        └── (created_by on events, tasks, lists)
 ```
 
@@ -128,8 +131,8 @@ Optional:
 The frontend uses a Context + Hooks + Views pattern:
 
 - **AppContext** (`contexts/AppContext.js`): Central state management for auth, family data, theme, and demo mode. All data flows through a single React Context.
-- **Hooks** (`hooks/`): Encapsulate UI-local state and form logic. `useCalendar` manages calendar navigation, event forms, and computed month cells. `useTasks` manages task filters, form state, and filtered task lists. `useShopping` manages list selection, item CRUD, and checked-state toggling.
-- **Views** (`components/`): Pure rendering components that consume context and hooks. Each view handles one screen (Dashboard, Calendar, Tasks, Contacts, Settings).
+- **Hooks** (`hooks/`): Encapsulate UI-local state and form logic. `useCalendar` manages calendar navigation, event forms, and computed month cells. `useTasks` manages task filters, form state, and filtered task lists. `useShopping` manages list selection, item CRUD, and checked-state toggling. `useRewards` manages reward rules, catalog, and transactions.
+- **Views** (`components/`): Pure rendering components that consume context and hooks. Each view handles one screen (Dashboard, Calendar, Tasks, Shopping, Contacts, Rewards, Settings).
 
 ### Key Components
 
@@ -137,12 +140,19 @@ The frontend uses a Context + Hooks + Views pattern:
 |-----------|-------------|
 | AppShell | Sidebar with brand, family switcher, nav items with badges, user area. Mobile: floating bottom nav pill + header. |
 | AuthPage | Login/register forms with glass card styling. Demo mode entry button. |
-| DashboardView | Bento grid (12-column CSS grid): welcome card, family stats, next events, open tasks, birthday countdown. |
-| CalendarView | Month grid with event dots, today marker, day-detail side panel (desktop) or stacked (mobile), week view, quick-add forms. |
-| TasksView | Quick-add bar, expanded form fields, filter tabs (all/open/done), task cards with priority/overdue/recurring badges. |
-| ContactsView | Responsive card grid with colored avatars, CSV import section. |
-| ShoppingView | 2-column layout (lists panel + items), tap-to-toggle, checked section with bulk clear. |
-| NotificationCenter | Notification feed with type icons, relative timestamps, mark read/delete, mark all read. |
+| DashboardView | Content-first bento grid (12-column CSS grid): events row, open tasks, birthday countdown, family stats. No welcome hero card. |
+| CalendarView | Month grid with event dots, today marker, DayDetailPanel (shared mobile/desktop), week view, FAB for event creation. |
+| TasksView | Collapsible create form (title-only default, "More options" expands), filter tabs (all/open/done), task cards with priority/overdue/recurring badges. |
+| ContactsView | Responsive card grid with colored avatars, FormModal for create/edit, CSV import section. |
+| ShoppingView | 2-column layout (lists panel + items), tap-to-toggle with check animation, progress bars, checked section with bulk clear. |
+| RewardsView | Earn/spend rules, reward catalog, transaction history, child progress bars. Segmented control tabs. |
+| SearchOverlay | Global search across all modules, keyboard accessible. |
+| NotificationCenter | Slide-in panel (380px desktop, bottom-sheet mobile) with time grouping, type icons, mark read/delete, focus trap. |
+| ConfirmDialog | Shared confirmation dialog with focus trap, Escape handling, backdrop click, loading state. Replaces all browser `confirm()` calls. |
+| FormModal | Shared modal for contacts and birthdays with focus trap and a11y. |
+| DayDetailPanel | Deduplicated calendar day detail component shared between mobile and desktop layouts. |
+| CurrencyIcon | Lucide-based currency icon component with sr-only labels. |
+| DeleteButton | Shared inline delete confirmation pattern. |
 | SettingsView | Profile section, visual theme picker cards, language toggle, notification preferences, PAT management, privacy info. |
 | ForcePasswordChange | Full-screen overlay forcing password change for admin-created members on first login. |
 
@@ -151,21 +161,21 @@ The frontend uses a Context + Hooks + Views pattern:
 The UI uses a global CSS file (`styles/globals.css`) with CSS custom properties for theming. Theme switching sets a `data-theme` attribute on `<html>`, which activates the corresponding CSS variable set.
 
 ```css
-:root { /* Midnight Glass (default) */
-  --void: #06080f;
-  --glass: rgba(17, 22, 40, 0.65);
+[data-theme="light"] { /* Morning Mist (default) */
+  --void: #f8f6f3;
+  --void-surface: #ffffff;
   --amethyst: #7c3aed;
   /* ... */
 }
 
-[data-theme="light"] {
-  --void: #f8f6f3;
-  --glass: rgba(255, 255, 255, 0.72);
+[data-theme="dark"] {
+  --void: #0f1117;
+  --void-surface: #1a1d27;
   /* ... */
 }
 ```
 
-Key design elements: glassmorphism (`backdrop-filter: blur`), mesh background with animated gradients, grain texture overlay, stagger animations on view enter, bento grid layout, and responsive breakpoints at 1100px and 768px.
+Key design elements: solid `--void-surface` card backgrounds with subtle borders, content-first bento grid layout, segmented control pattern for all tabs, 44px touch targets on all interactive elements, focus traps on all dialogs, and responsive breakpoints at 1100px and 768px. Glass effects (backdrop-filter) are scoped to `.glass`-classed elements only (auth page, select settings sections in Midnight Glass theme).
 
 ### Theme System
 
@@ -184,7 +194,7 @@ Each theme is a JSON file with design tokens and a `dataTheme` field that maps t
 }
 ```
 
-Available themes: **Morning Mist** (light), **Dunkel** (dark), **Midnight Glass** (glassmorphism)
+Available themes: **Morning Mist** (light, default), **Dark**, **Midnight Glass**
 
 ### Demo Mode
 
