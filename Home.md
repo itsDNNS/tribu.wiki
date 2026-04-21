@@ -1,6 +1,80 @@
 # Tribu
 
-**Self-hosted family organizer** to tame the everyday chaos. Calendars, tasks, shopping lists, contacts, birthdays -- one place, your server, your data.
+**Self-hosted family organizer for real everyday life.** Calendars, tasks, shopping lists, contacts, birthdays, and reminders — one place, your server, your data.
+
+---
+
+## Start here
+
+- **Quick setup:** use the [README Quick Start](https://github.com/itsDNNS/tribu#quick-start)
+- **Self-hosting details:** see the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md)
+- **Phone sync:** jump to the [CalDAV / CardDAV setup guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#phone-sync-caldav--carddav)
+- **Contributing:** read [Contributing](Contributing)
+- **Roadmap:** see [Roadmap](Roadmap)
+
+---
+
+## Why Tribu?
+
+Most family organizer apps lock your data in their cloud, split everyday planning across too many tools, and charge monthly fees on top. Tribu runs on your own hardware, keeps your household data under your control, and gives your family one place to stay coordinated.
+
+- **Your data stays at home** — no mandatory cloud, no third-party SaaS dependency
+- **Built for actual family workflows** — calendars, tasks, shopping, contacts, birthdays, and reminders in one place
+- **Works on desktop and mobile** — responsive interface with a clean, content-first layout
+- **Try before you install** — interactive demo mode with realistic sample data, no backend required
+- **Bilingual out of the box** — German and English, lazy-loaded per module
+- **Extensible when you need more** — modular plugin architecture for features, themes, and languages
+
+## What Tribu helps with
+
+- keeping appointments, school events, and family routines in one shared calendar
+- assigning tasks without losing track of who is responsible
+- managing shopping lists together in real time
+- keeping contacts and birthdays in one place
+- reducing app sprawl across chats, notes apps, and disconnected cloud tools
+
+---
+
+## Phone Sync
+
+Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars and contacts can integrate with mobile devices and DAV-compatible clients.
+
+**Works with:**
+- **iPhone / iPad** via the built-in Calendar and Contacts apps
+- **Android** via DAV-compatible clients such as **DAVx5**
+
+**What you get:**
+- create and edit events on your phone and see them in Tribu
+- create and edit contacts on your phone and keep them in sync
+- use Tribu as the shared source of truth for family calendars and contacts
+
+[See the full phone sync setup guide →](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#phone-sync-caldav--carddav)
+
+---
+
+## Features
+
+### Core Family Workflow
+
+| Feature | Description |
+|---------|-------------|
+| **Dashboard** | Today’s events, open tasks, birthday countdowns, family stats, and quick actions |
+| **Calendar** | Month/week view, recurring events, ICS import/export, and a focused day-detail panel |
+| **Tasks** | Priorities, due dates, assignees, recurring tasks, and overdue tracking |
+| **Shopping** | Multiple lists, tap-to-toggle interactions, progress bars, and real-time sync |
+| **Contacts** | Alphabetical card grid, colored avatars, CSV import/export, and birthday extraction |
+| **Birthdays** | 4-week lookahead, proximity-based countdown colors, and auto-sync from contacts |
+| **Notifications** | In-app reminders and alerts for upcoming events, overdue tasks, and household activity |
+
+### Extra Capabilities
+
+| Feature | Description |
+|---------|-------------|
+| **Rewards** | Family token economy with earning rules, reward catalog, child progress bars, and Lucide icons |
+| **Search** | Global search across events, tasks, shopping, contacts, and birthdays |
+| **Themes** | Morning Mist (light), Dark, and Midnight Glass |
+| **Demo mode** | Try the full UI with realistic sample data, no server setup required |
+| **Security** | httpOnly cookies, rate limiting, scoped PATs, and non-root containers |
 
 ---
 
@@ -28,70 +102,12 @@
 
 ---
 
-## Getting Started
-
-See the [README](https://github.com/itsDNNS/tribu#quick-start) for a copy-paste Docker Compose stack ready for Portainer, Dockge, or the CLI.
-
-Set two env vars (`JWT_SECRET`, `POSTGRES_PASSWORD`), deploy, open [localhost:3000](http://localhost:3000), register. Done.
-
-Want to explore first? Click **Try demo** on the login page -- no backend needed.
-
-For development setup (building from source), see [Contributing](Contributing).
-
----
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| **Dashboard** | Content-first bento grid with today's events, open tasks, birthday countdowns, and family stats |
-| **Calendar** | Month/week view, event dots, day-detail panel, FAB for quick event creation |
-| **Tasks** | Priorities, due dates, assignees, recurring tasks, overdue tracking, collapsible create form |
-| **Shopping** | Multiple lists, tap-to-toggle items with check animation, progress bars, checked section with bulk clear |
-| **Contacts** | Card grid with colored avatars, CSV import, birthday extraction |
-| **Birthdays** | 4-week lookahead with countdown, auto-synced from contacts |
-| **Rewards** | Family reward system with earn/spend rules, catalog, and child progress tracking |
-| **Search** | Global search overlay across all modules |
-| **Notifications** | Slide-in panel with time grouping, SSE real-time delivery, per-user preferences |
-| **Themes** | Morning Mist (light, default), Dark, Midnight Glass |
-| **i18n** | English and German out of the box, lazy-loaded per module |
-| **Demo mode** | Try the full UI with realistic sample data, no server setup required |
-| **Security** | httpOnly cookies, rate limiting, scoped PATs, non-root containers |
-
----
-
-## Themes
-
-Tribu ships with three themes you can switch in Settings:
-
-| Theme | Style |
-|-------|-------|
-| **Morning Mist** (default) | Warm light theme with solid card surfaces and subtle borders |
-| **Dark** | Subtle dark theme with solid surfaces |
-| **Midnight Glass** | Deep violet theme with glass effects on select elements |
-
-All content cards use solid `--void-surface` backgrounds for readability. The Midnight Glass theme applies glass effects only to specific UI elements (auth page, settings sections with `.glass` class).
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| Frontend | Next.js 16 (Turbopack), React 19, Lucide Icons, CSS custom properties |
-| Backend | FastAPI, SQLAlchemy, Python 3.13+ |
-| Database | PostgreSQL 16 |
-| Cache | Valkey 8 |
-| Deployment | Docker Compose, multi-arch images (amd64/arm64) on GHCR |
-
----
-
 ## Documentation
 
 | Document | Description |
 |----------|-------------|
 | [README](https://github.com/itsDNNS/tribu#readme) | Quick start, overview, and links |
-| [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, updating, troubleshooting |
+| [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, phone sync, updating, troubleshooting |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
 | [Roadmap](Roadmap) | Development phases and planned features |
