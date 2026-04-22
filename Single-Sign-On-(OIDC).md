@@ -2,6 +2,8 @@
 
 Tribu supports OpenID Connect, so you can delegate authentication to an existing identity provider such as Authentik, Zitadel, Keycloak, or any other standards-compliant OIDC provider.
 
+Use this page for the SSO feature itself. For the main deployment flow, reverse proxy examples, backups, and phone sync, use the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md).
+
 ## What this feature does
 
 - adds a dedicated **Admin > Single Sign-On** section

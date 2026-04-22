@@ -126,7 +126,7 @@ All notable changes to Tribu are documented here.
 ### Added
 
 - **Push notifications via SSE (#40)**: Server-Sent Events for real-time notification delivery, replacing polling-based approach
-- **Phone sync research**: Investigation into CalDAV/CardDAV bidirectional sync
+- **Phone sync via CalDAV / CardDAV**: Setup surface and documentation for syncing family calendars and contacts with compatible devices
 
 ---
 
@@ -259,7 +259,7 @@ All notable changes to Tribu are documented here.
 - **Auth**: Replaced JWT token response with httpOnly cookie authentication (SameSite=Lax)
 - **Auth**: Added `/auth/logout` endpoint to clear auth cookie
 - **Auth**: Cookie-first authentication with Bearer token fallback for API testing
-- **Auth**: Password minimum length of 8 characters enforced via Pydantic validation
+- **Auth**: Password validation enforced with a minimum of 8 characters plus an uppercase letter and digit
 - **CORS**: Restricted to localhost, 127.0.0.1, and 192.168.x.x via regex pattern
 - **CSV import**: Row limit (500), month/day range validation, email format check
 - **Environment**: `DATABASE_URL` and `JWT_SECRET` required without fallback defaults (backend refuses to start)
@@ -270,7 +270,7 @@ All notable changes to Tribu are documented here.
 - **Docker**: Non-root user (`tribu`) in both backend and frontend containers
 - **Docker**: Multi-stage frontend build (build step separated from runtime image)
 - **Docker**: `.dockerignore` files for both services
-- **Docker**: PostgreSQL and Redis ports no longer exposed to host
+- **Docker**: PostgreSQL and Valkey ports no longer exposed to host
 
 ### Added
 

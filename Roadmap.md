@@ -3,7 +3,7 @@
 ## Phase 0: Foundation
 
 - [x] Project scaffold (backend, frontend, infra)
-- [x] Docker Compose setup (PostgreSQL, Redis, FastAPI, Next.js)
+- [x] Docker Compose setup (PostgreSQL, Valkey-compatible cache, FastAPI, Next.js)
 - [x] Health endpoint
 
 ## Phase 1: Auth & Families
@@ -42,7 +42,7 @@
 - [x] Docker Compose secrets via .env (no hardcoded values)
 - [x] Non-root Docker containers (backend + frontend)
 - [x] Multi-stage frontend build
-- [x] PostgreSQL and Redis ports not exposed to host
+- [x] PostgreSQL and Valkey ports not exposed to host
 
 ## Phase 3.6: Frontend Refactor
 
@@ -160,7 +160,7 @@ Goal: Harden the backend before adding major features.
 Goal: Connect Tribu with external devices and standards.
 
 - [x] Push notifications via SSE (#40)
-- [x] Phone sync research (#39)
+- [x] Phone sync via CalDAV and CardDAV (#39)
 
 ## Release 0.9: Production Readiness ✅
 
@@ -183,7 +183,7 @@ Goal: Feature-complete family organizer ready for daily use.
 
 ## Release 1.1: Design Overhaul ✅
 
-Goal: Strip AI-generated glassmorphism, extract inline styles, add shared components, improve accessibility.
+Goal: remove the remaining glass-heavy styling, extract inline styles, add shared components, and improve accessibility.
 
 - [x] Solid card backgrounds replacing glassmorphism across all views
 - [x] ~600 inline styles extracted to CSS classes
@@ -204,4 +204,3 @@ Goal: Strip AI-generated glassmorphism, extract inline styles, add shared compon
 - [ ] Home Assistant integration (events as automation triggers)
 - [ ] Plugin registry and dynamic module loading
 - [ ] Optional MQTT for IoT scenarios
-- [ ] CalDAV and CardDAV bidirectional sync

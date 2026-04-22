@@ -2,7 +2,7 @@
 
 ## Overview
 
-Tribu is a self-hosted family organizer built as a modular monolith. The backend exposes a RESTful API consumed by a Next.js frontend. Everything runs in Docker Compose.
+Tribu is a self-hosted family organizer built as a modular monolith. The backend exposes a RESTful API consumed by a Next.js frontend. Everything runs as a Docker Compose stack.
 
 ```
 ┌─────────────┐     ┌──────────────┐     ┌──────────────┐
@@ -21,7 +21,7 @@ Tribu is a self-hosted family organizer built as a modular monolith. The backend
 - **Modular by design**: Each feature (calendar, contacts, birthdays, ...) is an isolated module with its own router, models, and schemas. Changes to one module do not affect others.
 - **Plugin manifests**: Every module, theme, and language pack declares itself through a `plugin.manifest.json`, enabling future dynamic registration and a plugin marketplace.
 - **Family isolation**: All data is scoped to a family. Users can belong to multiple families. Role-based access controls who can read and write.
-- **Self-hosted first**: No external dependencies, no cloud services. Everything runs on your hardware.
+- **Self-hosted first**: No required cloud services. Tribu runs on hardware you control.
 
 ## Backend
 
@@ -128,7 +128,7 @@ The backend requires the following environment variables and will not start with
 
 Optional:
 - `JWT_EXPIRE_HOURS`: Token expiration (default: 24)
-- `REDIS_URL`: Valkey/Redis connection string (prepared for future use)
+- `REDIS_URL`: Valkey-compatible cache connection string override
 - `SECURE_COOKIES`: Set to `true` when behind TLS reverse proxy (default: `false`)
 
 ## Frontend
@@ -278,7 +278,7 @@ All images support `linux/amd64` and `linux/arm64`. Multi-arch images are built 
 
 For local development, `docker compose build` uses the Dockerfiles in `backend/` and `frontend/` as fallback.
 
-PostgreSQL and Redis are only accessible within the Docker network. Persistent data is stored in the `tribu_pg_data` Docker volume.
+PostgreSQL and Valkey are only accessible within the Docker network. Persistent data is stored in the `tribu_pg_data` Docker volume.
 
 A `.env` file in `docker/` is required before starting. See [`docker/.env.example`](https://github.com/itsDNNS/tribu/blob/main/docker/.env.example) for the template.
 

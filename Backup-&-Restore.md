@@ -1,9 +1,12 @@
 # Backup and Restore
 
+This page covers backup-specific operations. For the main installation flow, reverse proxy, phone sync, and production setup, use the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md).
+
 ## Prerequisites
 
-- Docker and Docker Compose are installed and running
-- Tribu containers are managed via `docker/docker-compose.yml`
+- Docker with Compose v2 is installed and running
+- Tribu is checked out locally so you can run the repo-local scripts from the project root
+- Your running stack follows the standard compose setup from the README or self-hosting guide
 
 ## Creating a Backup
 
@@ -41,9 +44,9 @@ Backup complete!
 1. Clone the repository and configure your environment:
    ```bash
    git clone https://github.com/itsDNNS/tribu.git
-   cd tribu/docker
-   cp .env.example .env
-   # Edit .env -- set POSTGRES_PASSWORD and JWT_SECRET
+   cd tribu
+   cp docker/.env.example docker/.env
+   # Edit docker/.env and set POSTGRES_PASSWORD and JWT_SECRET
    ```
 
 2. Copy the backup archive to the server.
@@ -59,7 +62,7 @@ Backup complete!
 
 - **Secrets are NOT included in backups.** You must configure `.env` manually on the target server (`POSTGRES_PASSWORD`, `JWT_SECRET`).
 - **Changing `JWT_SECRET`** invalidates all existing sessions and tokens. Users will need to log in again.
-- **Redis is not backed up** because it only holds ephemeral session/cache data.
+- **Valkey is not backed up** because it only holds ephemeral cache data.
 - The backup uses PostgreSQL's custom dump format (`pg_dump -Fc`), which supports selective and parallel restore.
 
 ## Backup via UI
