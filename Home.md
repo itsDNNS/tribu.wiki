@@ -1,15 +1,15 @@
 # Tribu
 
-**Self-hosted family organizer for real everyday life.** Calendars, tasks, shopping lists, contacts, birthdays, and reminders — one place, your server, your data.
+**The self-hosted family organizer that makes a busy household feel under control.** Shared calendar, tasks, shopping lists, contacts, birthdays, and reminders in one calm home base, on your server, with your data.
 
 ---
 
 ## Start here
 
-- **Quick setup:** use the [README Quick Start](https://github.com/itsDNNS/tribu#quick-start)
+- **Product overview and quick start:** use the [README](https://github.com/itsDNNS/tribu#readme)
 - **Self-hosting details:** see the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md)
 - **Phone sync:** jump to the [CalDAV / CardDAV setup guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#phone-sync-caldav--carddav)
-- **Contributing:** read [Contributing](Contributing)
+- **Contributing and local dev workflow:** start with repo-local [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md)
 - **Roadmap:** see [Roadmap](Roadmap)
 
 ---
@@ -104,15 +104,17 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 
 ## Documentation
 
+Use the document that matches your intent:
+
 | Document | Description |
 |----------|-------------|
-| [README](https://github.com/itsDNNS/tribu#readme) | Quick start, overview, and links |
-| [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, phone sync, updating, troubleshooting |
+| [README](https://github.com/itsDNNS/tribu#readme) | Product overview, screenshots, positioning, and quick start |
+| [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md) | Local dev setup, testing, project boundaries, and PR expectations |
+| [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, phone sync, updating, and troubleshooting |
 | [Single Sign-On (OIDC)](Single-Sign-On-(OIDC)) | OIDC setup, provider presets, onboarding flow, and reverse-proxy notes |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
 | [Roadmap](Roadmap) | Development phases and planned features |
-| [Contributing](Contributing) | Dev setup, project structure, PR guidelines |
 | [Backup & Restore](Backup-&-Restore) | CLI scripts, UI scheduling, and external storage |
 | [Security](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md) | Security policy and responsible disclosure |
 | [Changelog](Changelog) | Release history |
