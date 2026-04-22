@@ -116,6 +116,7 @@ Use the document that matches your intent:
 | [Single Sign-On (OIDC)](Single-Sign-On-(OIDC)) | OIDC setup, provider presets, onboarding flow, and reverse-proxy notes |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
+| [Releases](https://github.com/itsDNNS/tribu/releases) | Versioned builds and release notes |
 | [Roadmap](Roadmap) | Development phases and planned features |
 | [Backup & Restore](Backup-&-Restore) | CLI scripts, UI scheduling, and external storage |
 | [Security](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md) | Security policy and responsible disclosure |
@@ -134,6 +135,7 @@ Need the right place?
 - **Questions and setup help:** use [Discussions Q&A](https://github.com/itsDNNS/tribu/discussions/categories/q-a)
 - **Ideas and early product feedback:** use [Discussions Ideas](https://github.com/itsDNNS/tribu/discussions/categories/ideas)
 - **Reproducible bugs or scoped feature requests:** open an [Issue](https://github.com/itsDNNS/tribu/issues)
+- **Want the latest packaged version:** check [Releases](https://github.com/itsDNNS/tribu/releases)
 - **Sensitive security reports:** follow the [Security Policy](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md)
 
 - [Ko-fi](https://ko-fi.com/itsdnns)
