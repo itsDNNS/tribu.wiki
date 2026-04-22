@@ -16,14 +16,16 @@
 
 ## Why Tribu?
 
-Most family organizer apps lock your data in their cloud, split everyday planning across too many tools, and charge monthly fees on top. Tribu runs on your own hardware, keeps your household data under your control, and gives your family one place to stay coordinated.
+Most family organizer apps split everyday life across too many places: one calendar here, a shopping app there, tasks in chat, birthdays somewhere else, and household knowledge spread across everyone’s heads. Tribu brings those moving parts together in one self-hosted home base your family can actually use.
 
-- **Your data stays at home** — no mandatory cloud, no third-party SaaS dependency
-- **Built for actual family workflows** — calendars, tasks, shopping, contacts, birthdays, and reminders in one place
-- **Works on desktop and mobile** — responsive interface with a clean, content-first layout
-- **Try before you install** — interactive demo mode with realistic sample data, no backend required
-- **Bilingual out of the box** — German and English, lazy-loaded per module
-- **Extensible when you need more** — modular plugin architecture for features, themes, and languages
+It is built for the real rhythm of household life: planning the week, sharing responsibility, keeping shopping in sync, and making sure important dates do not quietly disappear.
+
+- **Self-hosted and privacy-respecting:** keep your family data on hardware you control
+- **Covers the everyday essentials:** calendar, tasks, shopping, contacts, birthdays, reminders, and rewards in one place
+- **Designed for shared visibility:** the things your household needs are visible on both desktop and mobile
+- **Syncs with the devices people already use:** CalDAV and CardDAV support for phones and compatible clients
+- **Easy to explore before committing:** interactive demo mode with realistic sample data, no backend required
+- **Bilingual and extensible:** German and English out of the box, with plugin support for features, themes, and languages
 
 ## What Tribu helps with
 
@@ -54,7 +56,7 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 
 ## Features
 
-### Core Family Workflow
+### Everyday household essentials
 
 | Feature | Description |
 |---------|-------------|
@@ -66,13 +68,13 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 | **Birthdays** | 4-week lookahead, proximity-based countdown colors, and auto-sync from contacts |
 | **Notifications** | In-app reminders and alerts for upcoming events, overdue tasks, and household activity |
 
-### Extra Capabilities
+### Power-ups that make it feel complete
 
 | Feature | Description |
 |---------|-------------|
 | **Rewards** | Family token economy with earning rules, reward catalog, child progress bars, and Lucide icons |
 | **Search** | Global search across events, tasks, shopping, contacts, and birthdays |
-| **Themes** | Morning Mist (light), Dark, and Midnight Glass |
+| **Themes** | Morning Mist (light) and Dark |
 | **Demo mode** | Try the full UI with realistic sample data, no server setup required |
 | **Security** | httpOnly cookies, OIDC / SSO, rate limiting, scoped PATs, and non-root containers |
 
@@ -123,7 +125,9 @@ Use the document that matches your intent:
 
 ## Support
 
-If Tribu helps your family stay organized, consider supporting development:
+If Tribu helps your family stay organized, consider supporting development.
+
+If you are a self-hoster or contributor, starring the repo, opening issues, improving docs, or contributing code all help make the project stronger too.
 
 - [Ko-fi](https://ko-fi.com/itsdnns)
 - [PayPal](https://paypal.me/itsDNNS)
