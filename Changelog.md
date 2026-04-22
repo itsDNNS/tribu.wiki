@@ -2,6 +2,18 @@
 
 All notable changes to Tribu are documented here.
 
+## Unreleased
+
+### Authentication
+
+- **Generic OIDC / SSO support (#156)**: Tribu can now delegate login to standards-based OpenID Connect providers with PKCE-protected authorization code flow, provider presets for Authentik, Zitadel, Keycloak, and a generic fallback.
+- **Admin SSO settings**: New **Admin > Single Sign-On** section with provider presets, discovery testing, redirect URI guidance, optional password-login disable switch, and invitation-aware onboarding.
+- **User onboarding paths**: Existing users can be linked by verified email, returning users are matched by stored external identity, and new users can complete invite-based onboarding through SSO when the admin allows it.
+
+### Security
+
+- **OIDC hardening**: Discovery issuer cross-checking, redirect rejection, PKCE, nonce/state flow cookies, asymmetric-only ID token verification, and safe token-endpoint auth fallback for providers such as Keycloak.
+
 ## v1.1.0 -- 2026-03-28
 
 ### Design System

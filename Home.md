@@ -74,7 +74,7 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 | **Search** | Global search across events, tasks, shopping, contacts, and birthdays |
 | **Themes** | Morning Mist (light), Dark, and Midnight Glass |
 | **Demo mode** | Try the full UI with realistic sample data, no server setup required |
-| **Security** | httpOnly cookies, rate limiting, scoped PATs, and non-root containers |
+| **Security** | httpOnly cookies, OIDC / SSO, rate limiting, scoped PATs, and non-root containers |
 
 ---
 
@@ -108,6 +108,7 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 |----------|-------------|
 | [README](https://github.com/itsDNNS/tribu#readme) | Quick start, overview, and links |
 | [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, phone sync, updating, troubleshooting |
+| [Single Sign-On (OIDC)](Single-Sign-On-(OIDC)) | OIDC setup, provider presets, onboarding flow, and reverse-proxy notes |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
 | [Roadmap](Roadmap) | Development phases and planned features |
