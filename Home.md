@@ -9,6 +9,7 @@
 - **Product overview and quick start:** use the [README](https://github.com/itsDNNS/tribu#readme)
 - **Self-hosting details:** see the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md)
 - **Phone sync:** jump to the [CalDAV / CardDAV setup guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#phone-sync-caldav--carddav)
+- **Shared home display:** pair a kitchen tablet or wall display with a dedicated read-only device identity in [Shared Home Display](Shared-Home-Display)
 - **Contributing and local dev workflow:** start with repo-local [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md)
 - **Roadmap:** see [Roadmap](Roadmap)
 
@@ -22,13 +23,15 @@ It is built for the real rhythm of household life: planning the week, sharing re
 
 - **Self-hosted and privacy-respecting:** keep your family data on hardware you control
 - **Covers the everyday essentials:** calendar, tasks, shopping, contacts, birthdays, reminders, and rewards in one place
-- **Designed for shared visibility:** the things your household needs are visible on both desktop and mobile
+- **Designed for shared visibility:** the things your household needs are visible on phones, desktops, and shared home displays
+- **Safe for kitchen tablets and wall screens:** pair a dedicated display device instead of leaving a parent account signed in
 - **Syncs with the devices people already use:** CalDAV and CardDAV support for phones and compatible clients
 - **Easy to explore before committing:** interactive demo mode with realistic sample data, no backend required
 - **Bilingual and extensible:** German and English out of the box, with plugin support for features, themes, and languages
 
 ## What Tribu helps with
 
+- putting a shared dashboard on a kitchen tablet or hallway display without exposing a personal account
 - keeping appointments, school events, and family routines in one shared calendar
 - assigning tasks without losing track of who is responsible
 - managing shopping lists together in real time
@@ -54,6 +57,18 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 
 ---
 
+## Shared Home Display
+
+Tribu can turn a kitchen tablet, hallway screen, or wall display into a shared family dashboard without signing in as a real person.
+
+Admins can pair a dedicated display device that has a revocable, read-only token and a standalone `/display` view. The display does not load the normal app shell, user profile, settings, notification center, or admin flows.
+
+This is useful for always-visible household screens in shared spaces where nobody should have to expose a personal account.
+
+[See the shared display setup guide →](Shared-Home-Display)
+
+---
+
 ## Features
 
 ### Everyday household essentials
@@ -61,6 +76,7 @@ Tribu supports **CalDAV and CardDAV** for bidirectional phone sync, so calendars
 | Feature | Description |
 |---------|-------------|
 | **Dashboard** | Today’s events, open tasks, birthday countdowns, family stats, and quick actions |
+| **Shared Home Display** | Standalone, read-only wall display mode for kitchen tablets and shared household screens |
 | **Calendar** | Month/week view, recurring events, ICS import/export, and a focused day-detail panel |
 | **Tasks** | Priorities, due dates, assignees, recurring tasks, and overdue tracking |
 | **Shopping** | Multiple lists, tap-to-toggle interactions, progress bars, and real-time sync |
@@ -113,6 +129,7 @@ Use the document that matches your intent:
 | [README](https://github.com/itsDNNS/tribu#readme) | Product overview, screenshots, positioning, and quick start |
 | [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md) | Local dev setup, testing, project boundaries, and PR expectations |
 | [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, phone sync, updating, and troubleshooting |
+| [Shared Home Display](Shared-Home-Display) | Pairing, revocation, security model, and usage tips for kitchen tablets and wall displays |
 | [Single Sign-On (OIDC)](Single-Sign-On-(OIDC)) | OIDC setup, provider presets, onboarding flow, and reverse-proxy notes |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
