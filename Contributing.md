@@ -18,7 +18,7 @@ If you are already contributing and want more context, these pages are still use
 - [Plugin Manifest](Plugin-Manifest)
 - [Roadmap](Roadmap)
 - [Home](Home)
-- [Single Sign-On (OIDC)](Single-Sign-On-(OIDC))
+- [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29)
 - [Backup & Restore](Backup-&-Restore)
 
 ## Recommended path

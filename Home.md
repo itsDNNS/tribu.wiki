@@ -6,10 +6,15 @@
 
 ## Start here
 
-- **Product overview and quick start:** use the [README](https://github.com/itsDNNS/tribu#readme)
-- **Self-hosting details:** see the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md)
-- **Phone sync:** jump to the [CalDAV / CardDAV setup guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#phone-sync-caldav--carddav)
+The GitHub Wiki is the primary documentation entry point for Tribu users, self-hosters, operators, and integration setup. Repo-local Markdown stays focused on the project overview, contribution workflow, security policy, and small pointer pages that preserve important links.
+
+- **Install and operate Tribu:** start with the [Self-Hosting Guide](Self-Hosting)
+- **Phone sync:** jump to the [CalDAV / CardDAV setup guide](Self-Hosting#phone-sync-caldav--carddav)
+- **Home Assistant:** connect sensors, webhook automations, quick capture, and dashboards with [Home Assistant](Home-Assistant)
 - **Shared home display:** pair a kitchen tablet or wall display with a dedicated read-only device identity in [Shared Home Display](Shared-Home-Display)
+- **Backup and restore:** see [Backup & Restore](Backup-&-Restore)
+- **OIDC / SSO:** see [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29)
+- **Product overview:** use the repo [README](https://github.com/itsDNNS/tribu#readme)
 - **Contributing and local dev workflow:** start with repo-local [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md)
 - **Roadmap:** see [Roadmap](Roadmap)
 
@@ -122,15 +127,16 @@ This is useful for always-visible household screens in shared spaces where nobod
 
 ## Documentation
 
-Use the document that matches your intent:
+Use the Wiki as the source of truth for user-facing setup, operations, integrations, and troubleshooting. Repo-local docs are kept only when they need to live next to code or preserve stable links.
 
 | Document | Description |
 |----------|-------------|
 | [README](https://github.com/itsDNNS/tribu#readme) | Product overview, screenshots, positioning, and quick start |
 | [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md) | Local dev setup, testing, project boundaries, and PR expectations |
-| [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md) | Configuration, reverse proxy, backups, phone sync, updating, and troubleshooting |
+| [Self-Hosting Guide](Self-Hosting) | Configuration, reverse proxy, backups, phone sync, updating, and troubleshooting |
 | [Shared Home Display](Shared-Home-Display) | Pairing, revocation, security model, and usage tips for kitchen tablets and wall displays |
-| [Single Sign-On (OIDC)](Single-Sign-On-(OIDC)) | OIDC setup, provider presets, onboarding flow, and reverse-proxy notes |
+| [Home Assistant](Home-Assistant) | REST sensors, webhook automations, quick capture, dashboard example, and privacy notes |
+| [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | OIDC setup, provider presets, onboarding flow, and reverse-proxy notes |
 | [Architecture](Architecture) | Backend modules, frontend patterns, security, API reference |
 | [Plugin Manifest](Plugin-Manifest) | How to build feature, theme, and language plugins |
 | [Releases](https://github.com/itsDNNS/tribu/releases) | Versioned builds and release notes |
