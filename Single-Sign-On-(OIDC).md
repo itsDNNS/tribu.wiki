@@ -140,6 +140,60 @@ Check:
 - the invite token is still valid
 - the provider returned a verified email
 
+## Provider setup checklists
+
+### Authentik
+
+| Tribu field | Authentik value |
+|-------------|-----------------|
+| Provider preset | Authentik |
+| Issuer URL | OpenID Configuration Issuer from the provider page |
+| Client ID | Application client ID |
+| Client secret | Application client secret |
+| Redirect URI | `https://<your-tribu-domain>/auth/oidc/callback` |
+
+Keep the trailing slash in the issuer if Authentik shows one.
+
+### Zitadel
+
+| Tribu field | Zitadel value |
+|-------------|---------------|
+| Provider preset | Zitadel |
+| Issuer URL | Zitadel instance URL |
+| Client ID | Web application client ID |
+| Client secret | Web application secret |
+| Redirect URI | `https://<your-tribu-domain>/auth/oidc/callback` |
+
+Use a Web application and enable PKCE.
+
+### Keycloak
+
+| Tribu field | Keycloak value |
+|-------------|----------------|
+| Provider preset | Keycloak |
+| Issuer URL | `https://keycloak.example.com/realms/<realm>` |
+| Client ID | Confidential client ID |
+| Client secret | Client secret |
+| Redirect URI | `https://<your-tribu-domain>/auth/oidc/callback` |
+
+## Before disabling password login
+
+- [ ] Discovery test succeeds.
+- [ ] You can log in through SSO in a private browser window.
+- [ ] Your identity provider returns `email` and `email_verified=true`.
+- [ ] At least one admin can still access Tribu.
+- [ ] You understand how to re-enable password login if the IdP is unavailable.
+
+## Common errors
+
+| Symptom | Likely cause |
+|---------|--------------|
+| SSO button missing | OIDC not enabled, discovery failed, or required fields are missing |
+| Callback mismatch | Redirect URI in IdP does not exactly match `/auth/oidc/callback` |
+| Existing user not linked | Email differs or IdP did not return `email_verified=true` |
+| Password login still visible | Password login is not disabled, or SSO is not fully ready |
+| Invite signup fails | Invite expired, SSO account creation disabled, or email not verified |
+
 ## Related docs
 
 - [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#single-sign-on-oidc)

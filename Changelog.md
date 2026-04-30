@@ -2,6 +2,15 @@
 
 All notable changes to Tribu are documented here.
 
+For upgrade decisions, scan each release for:
+
+- highlights
+- setup or operations notes
+- breaking changes, if any
+- docs to read next
+
+Current setup and operations docs live in [Self-Hosting](Self-Hosting), [Backup & Restore](Backup-&-Restore), [Troubleshooting](Troubleshooting), [Home Assistant](Home-Assistant), and [Shared Home Display](Shared-Home-Display).
+
 ## v2026-04-30 -- 2026-04-30
 
 ### Dashboard and daily flow

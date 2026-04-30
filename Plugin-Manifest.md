@@ -1,20 +1,47 @@
 # Plugin Manifest Specification v1
 
-Tribu uses a plugin manifest system to declare modules, themes, and language packs. Each plugin is a self-contained package that hooks into the core.
+Tribu uses manifest files to describe modules, themes, and language packs. Today these manifests are mainly metadata and contributor guidance. They are not yet a full dynamic plugin marketplace.
 
-## File Convention
+## Current state
 
-Each plugin directory contains a `plugin.manifest.json` (or `<name>.plugin.manifest.json` for co-located manifests).
+Currently implemented:
 
-## Plugin Types
+- theme manifests in `frontend/themes/*.plugin.manifest.json`
+- selected backend module manifests in `backend/app/modules/*.plugin.manifest.json`
+- language and module metadata patterns used by the frontend and docs
 
-| Type | Description | Example |
-|------|-------------|---------|
-| `feature` | Full module with backend router, frontend view, and i18n | Calendar, Contacts |
-| `theme` | Design token set for the theme engine | Dark, Midnight Glass |
-| `language-pack` | Translation files for a locale | French language pack |
+Not implemented as a stable public extension runtime yet:
 
-## Feature Plugin
+- installing arbitrary third-party plugins at runtime
+- a public plugin registry
+- automatic marketplace distribution
+- hot-loading backend routers from external packages
+
+Use this page to understand the metadata shape and future extension direction.
+
+## File convention
+
+A plugin directory can contain `plugin.manifest.json` or a co-located `<name>.plugin.manifest.json` file.
+
+Examples in the current repo include:
+
+- `frontend/themes/light.plugin.manifest.json`
+- `frontend/themes/dark.plugin.manifest.json`
+- `frontend/themes/midnight-glass.plugin.manifest.json`
+- `backend/app/modules/calendar.plugin.manifest.json`
+- `backend/app/modules/contacts.plugin.manifest.json`
+- `backend/app/modules/dashboard.plugin.manifest.json`
+- `backend/app/modules/tasks.plugin.manifest.json`
+
+## Plugin types
+
+| Type | Current use | Future direction |
+|------|-------------|------------------|
+| `feature` | Describes built-in modules such as Calendar or Tasks | Could support richer module registration |
+| `theme` | Describes theme token files | Could support user-installed theme packs |
+| `language-pack` | Describes translation files | Could support additional community-maintained locales |
+
+## Feature plugin example
 
 ```json
 {
@@ -45,28 +72,20 @@ Each plugin directory contains a `plugin.manifest.json` (or `<name>.plugin.manif
 }
 ```
 
-### Fields
+## Fields
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `id` | yes | Unique plugin identifier (reverse domain style) |
+| `id` | yes | Unique identifier, usually reverse-domain style |
 | `type` | yes | `feature`, `theme`, or `language-pack` |
 | `name` | yes | Human-readable name |
-| `version` | yes | Semver version string |
-| `compatibility.tribu` | no | Minimum Tribu version required |
-| `entrypoints` | yes | Paths to plugin components |
-| `permissions` | no | Required permissions (for feature plugins) |
-| `menu` | no | Sidebar menu entry configuration |
+| `version` | yes | Semver-style version string |
+| `compatibility.tribu` | no | Minimum compatible Tribu version |
+| `entrypoints` | yes | Paths to module, theme, or translation files |
+| `permissions` | no | Permission hints for feature plugins |
+| `menu` | no | Sidebar or navigation metadata |
 
-### Menu Configuration
-
-| Field | Description |
-|-------|-------------|
-| `label_key` | i18n key for the menu label |
-| `icon` | Lucide icon name |
-| `order` | Sort order in sidebar (lower = higher) |
-
-## Theme Plugin
+## Theme plugin example
 
 ```json
 {
@@ -83,36 +102,20 @@ Each plugin directory contains a `plugin.manifest.json` (or `<name>.plugin.manif
 }
 ```
 
-Theme token files define design variables consumed by the frontend theme engine:
+Theme token files define design variables consumed by the frontend theme engine.
 
-```json
-{
-  "bg": "#090c18",
-  "surface": "#12182b",
-  "text": "#e8edff",
-  "muted": "#9aa4c7",
-  "border": "#2b3558",
-  "primary": "#7c3aed",
-  "primaryText": "#ffffff",
-  "sidebar": "#0f1426",
-  "sidebarActive": "#1b2440"
-}
-```
+## Contributor guidance
 
-## Language Pack Plugin
+If you want to add a new feature, theme, or language pack:
 
-```json
-{
-  "id": "tribu.lang.fr",
-  "type": "language-pack",
-  "name": "French",
-  "version": "1.0.0",
-  "entrypoints": {
-    "i18n": [
-      "frontend/i18n/core/fr.json",
-      "frontend/i18n/modules/calendar/fr.json",
-      "frontend/i18n/modules/contacts/fr.json"
-    ]
-  }
-}
-```
+1. Read [Architecture](Architecture) first.
+2. Keep the runtime implementation in the relevant backend/frontend areas.
+3. Add or update manifest metadata only when it reflects the real files.
+4. Do not imply external marketplace support unless that runtime exists.
+5. Add tests and docs for the user-facing behavior.
+
+## Related pages
+
+- [Architecture](Architecture)
+- [Contributing](Contributing)
+- [Roadmap](Roadmap)

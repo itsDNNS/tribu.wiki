@@ -56,6 +56,14 @@ The display route also avoids the normal `/auth/me` and `/families/me` bootstrap
 
 ---
 
+## Runtime flow
+
+```text
+Admin creates display -> one-time pairing link -> display stores token locally
+Display opens /display -> display token auth -> read-only household dashboard
+Admin revokes display -> token rejected -> display stops authenticating
+```
+
 ## How pairing works
 
 1. Sign in as a family admin.
@@ -161,6 +169,42 @@ Use a normal family member account when someone needs to:
 Use display mode when the device should only show a shared, read-only household overview.
 
 ---
+
+## Recommended setups
+
+| Device | Good fit | Tips |
+|--------|----------|------|
+| iPad or Android tablet | Kitchen or hallway command center | Use guided access, kiosk mode, or a dedicated browser profile |
+| Old laptop or mini PC display | Office or family planning screen | Keep the browser full-screen and prevent sleep during active hours |
+| E-ink style display | Quiet agenda view | Use compact layouts and longer refresh intervals |
+| Wall-mounted screen | Always-visible household status | Place it where display-safe information makes sense |
+
+## Troubleshooting
+
+### Pairing link was opened but display still asks for a token
+
+- Create a fresh pairing link from **Admin > Displays**.
+- Open it once on the display device.
+- Confirm the URL no longer shows the token after first load.
+- Use a dedicated browser profile if another user session is confusing the device.
+
+### Display stopped working after revocation
+
+That is expected. Revoked display devices must be paired again with a new token.
+
+### Display data is stale
+
+- Check the display device refresh interval.
+- Confirm backend and frontend versions match after an update.
+- Refresh the browser once.
+- Check reverse proxy caching if a proxy sits in front of Tribu.
+
+### Privacy checklist for shared spaces
+
+- Do not pair display mode on a personal browsing profile.
+- Avoid placing the screen where visitors can read private household context.
+- Revoke the device before selling or repurposing it.
+- Use display mode for read-only visibility, not for normal editing flows.
 
 ## Related docs
 

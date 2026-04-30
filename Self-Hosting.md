@@ -9,8 +9,27 @@ Everything you need to run Tribu on your own server.
 - connecting Home Assistant through REST sensors and Tribu webhooks
 - backups, updates, and troubleshooting in production-like setups
 
-If you want the public overview, start with the [README](https://github.com/itsDNNS/tribu#readme).
-If you want local development workflow, tests, and PR expectations, use [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md).
+If you want the public overview, start with the [README](https://github.com/itsDNNS/tribu#readme). If you want the product tour, start with [Getting Started](Getting-Started). If you want local development workflow, tests, and PR expectations, use [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md).
+
+## First-run checklist
+
+1. Copy `docker/.env.example` to `.env` and fill required secrets.
+2. Start the stack with `docker compose up -d`.
+3. Register the first user. This user becomes admin.
+4. Confirm login works before enabling `SECURE_COOKIES=true`.
+5. Add a reverse proxy and TLS if exposing Tribu beyond localhost.
+6. Enable backups and download one test archive.
+7. Add optional integrations only after the core app is healthy: phone sync, push, SSO, Home Assistant, wall display, webhooks.
+
+## Known good deployment paths
+
+| Path | Good for | Notes |
+|------|----------|-------|
+| Docker Compose CLI | Linux server, VM, mini PC | Most transparent for logs and troubleshooting |
+| Portainer | Users who manage stacks in a UI | Paste the Compose file and `.env` values carefully |
+| Dockge or Dockhand | Homelab stack management | Use the same Compose semantics as CLI |
+| NAS or external storage | Durable backups | Bind mount `/backups` to a path that survives container recreation |
+
 
 ## Prerequisites
 
@@ -432,12 +451,7 @@ It does not include deployment-level secrets or host files such as `JWT_SECRET`,
 
 ### Manual Backup
 
-Trigger a backup from the Admin panel or via API:
-
-```bash
-curl -X POST http://localhost:8000/admin/backup/trigger \
-  -H "Cookie: tribu_token=<your-jwt>"
-```
+Trigger a backup from the Admin panel. If you automate backup API calls, use an authenticated admin context and keep session cookies or tokens out of logs, screenshots, and shell history.
 
 ### Restore
 
@@ -473,9 +487,15 @@ docker compose pull
 docker compose up -d
 ```
 
-Database migrations run automatically on startup via Alembic. No manual migration steps needed.
+Database migrations run automatically on startup via Alembic. No manual migration steps are normally needed.
 
-> **Tip:** Check the [Changelog](https://github.com/itsDNNS/tribu/wiki/Changelog) before updating for any breaking changes.
+Before updating:
+
+1. Read the [Changelog](Changelog).
+2. Create or download a fresh backup.
+3. Keep a copy of `.env`, Compose overrides, reverse proxy config, and TLS material.
+4. Update during a time when the household can tolerate a short interruption.
+
 
 ## Troubleshooting
 
@@ -537,3 +557,24 @@ The backend applies rate limits to auth endpoints:
 | `POST /auth/register-with-invite` | 10 requests/minute |
 
 If you hit rate limits during testing, wait 60 seconds or restart the backend container (resets the in-memory rate limiter).
+
+
+## Production checklist
+
+- [ ] `JWT_SECRET` and `POSTGRES_PASSWORD` are unique and stored outside Git.
+- [ ] Reverse proxy provides HTTPS before `SECURE_COOKIES=true` is enabled.
+- [ ] `/api`, `/ws`, `/dav`, and DAV well-known paths route correctly.
+- [ ] Backups are enabled and one restore drill has been tested.
+- [ ] `.env`, Compose overrides, reverse proxy config, TLS material, and backup mount config are covered by server backup.
+- [ ] Push notifications are configured only if VAPID values are set and HTTPS works.
+- [ ] SSO is tested before password login is disabled.
+
+## Related guides
+
+- [Getting Started](Getting-Started)
+- [Backup & Restore](Backup-&-Restore)
+- [Troubleshooting](Troubleshooting)
+- [Notifications and Push](Notifications-and-Push)
+- [Home Assistant](Home-Assistant)
+- [Webhooks](Webhooks)
+- [Shared Home Display](Shared-Home-Display)

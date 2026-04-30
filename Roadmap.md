@@ -1,5 +1,29 @@
 # Roadmap
 
+This page combines product direction with release history. For current discussion and user feedback, use [Discussions Ideas](https://github.com/itsDNNS/tribu/discussions/categories/ideas). For scoped, reproducible work, use [Issues](https://github.com/itsDNNS/tribu/issues).
+
+## Now
+
+- Improve Wiki and user-support documentation so new families and self-hosters can succeed without guesswork.
+- Keep self-hosting, backup, phone sync, push, Home Assistant, and display documentation aligned with the current release.
+- Polish daily household workflows around dashboard, quick capture, calendar, tasks, shopping, meals, and activity.
+
+## Next
+
+- Continue native mobile API and app planning.
+- Improve setup guidance and first-week templates.
+- Expand integration examples for Home Assistant and webhooks.
+- Keep UI dense, readable, and mobile-friendly.
+
+## Later
+
+- Family chat.
+- Plugin registry and dynamic module loading.
+- Optional MQTT for IoT scenarios.
+- Additional community-maintained language and theme packs.
+
+---
+
 ## Phase 0: Foundation
 
 - [x] Project scaffold (backend, frontend, infra)

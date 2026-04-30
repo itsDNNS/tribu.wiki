@@ -4,6 +4,14 @@ Tribu can connect to Home Assistant without a cloud service. The first supported
 
 Use this when you want Home Assistant dashboards or automations to show family status from Tribu.
 
+## Flow overview
+
+```text
+Home Assistant sensors -> Tribu REST API -> household summary data
+Home Assistant button  -> Tribu quick capture -> inbox/task/shopping
+Tribu webhook event    -> Home Assistant webhook automation
+```
+
 ## What this provides
 
 The package in [`integrations/home-assistant/tribu_package.yaml`](https://github.com/itsDNNS/tribu/blob/main/integrations/home-assistant/tribu_package.yaml) provides these Home Assistant entities:
@@ -143,6 +151,59 @@ entities:
   - entity: sensor.tribu_open_shopping_items
   - entity: sensor.tribu_upcoming_birthdays
 ```
+
+
+## Complete example: Quick capture button
+
+After the package and secrets are configured, create a Home Assistant script or button action:
+
+```yaml
+action: rest_command.tribu_add_quick_capture
+data:
+  family_id: !secret tribu_family_id
+  text: "Buy oat milk"
+  destination: shopping
+```
+
+Expected result:
+
+- Home Assistant calls Tribu with the configured token.
+- Tribu creates a quick-capture item or routes it to the selected destination.
+- The item appears in Tribu without exposing the token in the dashboard YAML.
+
+## Complete example: Webhook to persistent notification
+
+Use this pattern while testing Tribu outbound webhooks:
+
+```yaml
+automation:
+  - alias: Tribu webhook received
+    trigger:
+      - platform: webhook
+        webhook_id: !secret tribu_webhook_id
+    action:
+      - service: persistent_notification.create
+        data:
+          title: "Tribu event received"
+          message: "A Tribu webhook reached Home Assistant."
+```
+
+Then create a Tribu webhook endpoint pointing at:
+
+```text
+https://home-assistant.example.com/api/webhook/<tribu_webhook_id>
+```
+
+Start with one event subscription and use the Tribu test button before adding real automations.
+
+## Expected sensor states
+
+| Entity | Expected value |
+|--------|----------------|
+| `sensor.tribu_next_event` | Name or summary of the next event, or an empty/idle state if none exists |
+| `sensor.tribu_open_tasks` | Count or summary of open tasks |
+| `sensor.tribu_open_shopping_items` | Count or summary of open shopping items |
+| `sensor.tribu_upcoming_birthdays` | Count or summary of upcoming birthdays |
 
 ## Privacy boundaries
 
