@@ -10,6 +10,7 @@
 |--------------|------------|--------------|
 | Understand Tribu in a few minutes | [Getting Started](Getting-Started) | A guided product tour and first-week checklist |
 | Install Tribu on my server | [Self-Hosting Guide](Self-Hosting) | Docker Compose, reverse proxy, updates, backups, troubleshooting |
+| Install Tribu as an app | [Install Tribu as an App](Install-Tribu-as-a-PWA) | PWA installation on Android, iOS, desktop, plus offline/update expectations |
 | Sync phones | [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav) | CalDAV calendars and CardDAV contacts for iPhone, iPad, Android, and DAV clients |
 | Use a kitchen tablet or wall display | [Shared Home Display](Shared-Home-Display) | A safe read-only household screen without logging in as a real person |
 | Connect Home Assistant | [Home Assistant](Home-Assistant) | Sensors, quick capture, webhook automations, and a dashboard card |
