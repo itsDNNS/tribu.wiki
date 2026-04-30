@@ -55,24 +55,15 @@ The backend refuses to start if these are missing.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SECURE_COOKIES` | `false` | Set to `true` when running behind a TLS reverse proxy. Enables the `Secure` flag on auth cookies. |
-| `BASE_URL` | *(auto-detect)* | Public URL of your instance (e.g. `https://tribu.example.com`). Used for push notification payloads. Auto-detected from request headers if not set. |
+| `BASE_URL` | *(auto-detect)* | Public URL of your instance, for example `https://tribu.example.com`. Used for push notification payloads and absolute links. Auto-detected from request headers if not set. |
 | `JWT_EXPIRE_HOURS` | `24` | Session lifetime in hours for Tribu's auth tokens and cookies. |
 | `ALLOW_OPEN_REGISTRATION` | `false` | Enables public registration after initial setup. Keep disabled for normal self-hosted instances and invite users instead. |
 | `SETUP_RESTORE_TOKEN` | empty | Required for initial setup restore. Leave empty to disable setup restore, or set a one-time secret and enter it in the restore screen. |
 | `SETUP_RESTORE_MAX_BYTES` | `104857600` | Maximum setup restore archive size in bytes. |
-| `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for push notifications. See [Push Notifications](#push-notifications-optional). |
-| `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for push notifications. |
-| `VAPID_CLAIMS_EMAIL` | *(empty)* | Contact email for VAPID claims (e.g. `mailto:admin@example.com`). |
-| `REDIS_URL` | `redis://valkey:6379/0` | Optional Valkey-compatible cache connection string override. |
-
-### Docker Compose Internals
-
-These variables are constructed in `docker-compose.yml` and normally don't need manual changes:
-
-| Variable | Value |
-|----------|-------|
-| `DATABASE_URL` | Built from `POSTGRES_PASSWORD`: `postgresql://tribu:<password>@postgres:5432/tribu` |
-| `REDIS_URL` | `redis://valkey:6379/0` (overridable, see above) |
+| `REDIS_URL` | `redis://valkey:6379/0` | Optional Valkey/Redis URL override for deployments that do not use the bundled `valkey` service name. |
+| `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
+| `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for browser push notifications. |
+| `VAPID_CLAIMS_EMAIL` | *(empty)* | Contact email for VAPID claims, for example `mailto:admin@example.com`. |
 
 ## Reverse Proxy
 

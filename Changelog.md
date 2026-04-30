@@ -2,17 +2,46 @@
 
 All notable changes to Tribu are documented here.
 
-## Unreleased
+## v2026-04-30 -- 2026-04-30
 
-### Authentication
+### Dashboard and daily flow
 
-- **Generic OIDC / SSO support (#156)**: Tribu can now delegate login to standards-based OpenID Connect providers with PKCE-protected authorization code flow, provider presets for Authentik, Zitadel, Keycloak, and a generic fallback.
-- **Admin SSO settings**: New **Admin > Single Sign-On** section with provider presets, discovery testing, redirect URI guidance, optional password-login disable switch, and invitation-aware onboarding.
-- **User onboarding paths**: Existing users can be linked by verified email, returning users are matched by stored external identity, and new users can complete invite-based onboarding through SSO when the admin allows it.
+- **Custom dashboard module layout**: Users can reorder the main dashboard modules and reset to the default layout. The saved layout is normalized server-side and scoped per user.
+- **Daily loop polish**: Dashboard cards are denser, top-aligned, and easier to scan on desktop. Daily check-in tiles now behave like direct entry points instead of static summaries.
+- **Household activity feed**: Recent household changes are now tracked outside the dashboard, including calendar activity, with a dedicated activity surface and API support.
+- **Quick capture inbox**: Families can capture quick notes and route them to the inbox, tasks, or shopping from Tribu and supported integrations.
 
-### Security
+### Calendar
 
-- **OIDC hardening**: Discovery issuer cross-checking, redirect rejection, PKCE, nonce/state flow cookies, asymmetric-only ID token verification, and safe token-endpoint auth fallback for providers such as Keycloak.
+- **Event icons**: Calendar events can store a curated icon key. Family-friendly icons such as sports, dentist, school, music, swimming, errands, and travel are available in create/edit flows.
+- **Calendar icon indicators**: Birthday and event icons are shown in the calendar month grid and day-detail cards so busy days are easier to understand at a glance.
+- **Locations and map links**: Events now support locations and safe map links for day-detail views.
+- **Birthday indicators**: Calendar month cells surface birthday indicators without changing the existing birthday data model.
+
+### Notifications and PWA
+
+- **Push notification categories**: Browser push can be enabled per event category, including calendar reminders, task reminders, birthdays, assignments, shopping, meal plans, and family changes.
+- **Cleaner push settings layout**: The push preference list is grouped into readable categories so users can understand and change the settings without a crowded wall of checkboxes.
+- **Push diagnostics fixes**: PWA push diagnostics and subscription handling were tightened for more reliable self-hosted troubleshooting.
+
+### Integrations and self-hosting
+
+- **Home Assistant package**: Tribu ships Home Assistant REST sensors, a quick-capture command, webhook automation examples, and a dashboard card.
+- **Outbound webhooks**: Admins can create webhook endpoints, subscribe to household events, send test deliveries, and review delivery status.
+- **Setup checklist and templates**: First-week setup guidance and household planning templates help new families get useful data into Tribu faster.
+- **Backup confidence panel**: The admin backup surface gives clearer operational status for backups and restores.
+- **Documentation source of truth**: The GitHub Wiki is now the primary user and operator documentation entry point.
+
+### Mobile and API
+
+- **Mobile daily snapshot API**: Mobile clients get a compact daily snapshot for upcoming events, tasks, shopping, birthdays, and household context.
+- **Phone sync visibility**: Phone sync health is easier to understand from settings.
+- **Shopping reuse**: Checked shopping items can be reused when quick-adding common household items.
+
+### Display mode
+
+- **Visual layout controls**: Shared Home Display devices now support display mode, refresh interval, layout preset, and normalized layout configuration.
+- **Home header widget**: The display layout can use a combined `home_header` widget while preserving compatibility with older `identity` and `clock` widgets.
 
 ## v1.1.0 -- 2026-03-28
 

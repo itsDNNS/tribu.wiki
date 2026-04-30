@@ -31,6 +31,7 @@ The display dashboard is meant for glanceable, household-safe information, for e
 - upcoming birthdays
 - family member display names
 - read-only household context that helps everyone know what is happening next
+- display-safe layout presets for tablet or e-ink style screens
 
 The exact layout can evolve, but the boundary is intentional: this is a calm public dashboard, not the full logged-in app.
 
@@ -66,6 +67,19 @@ The display route also avoids the normal `/auth/me` and `/families/me` bootstrap
 7. The tablet can now open `/display` directly.
 
 The token is only shown once when the display device is created. If it is lost, create a new display device and remove the old one.
+
+---
+
+## Layout and refresh controls
+
+Admins can tune each display device without creating a new token:
+
+- **Display mode:** tablet-style or e-ink-oriented rendering.
+- **Refresh interval:** how often the display should update its household snapshot.
+- **Layout preset:** a safe preset such as the default hearth layout or compact e-ink agenda.
+- **Layout config:** normalized widget slots for allowed display widgets only.
+
+The backend normalizes layout configuration before it reaches the display runtime. Unknown widget types are dropped, out-of-bounds widgets are rejected, and legacy `identity` / `clock` widgets remain compatible. Newer layouts can use the combined `home_header` widget for family identity plus clock content in one slot.
 
 ---
 
@@ -126,6 +140,7 @@ Placement tips:
 - Pairing links include the display token as a `token` query parameter.
 - After first load, the route removes the token from the URL and stores it locally in the browser.
 - The backend tracks when a display token is used so admins can see stale or unused devices.
+- Display mode, refresh interval, layout preset, and normalized layout config are stored with the display device and included in `/display/me` and `/display/dashboard`.
 - Back up the database normally. Display devices are regular persisted records and are included with the rest of Tribu data.
 
 If a display cannot load after a deployment, first check that the backend and frontend are on the same version and that migrations have run.

@@ -1,6 +1,6 @@
 # Tribu
 
-**The self-hosted family organizer that makes a busy household feel under control.** Shared calendar, tasks, shopping lists, contacts, birthdays, and reminders in one calm home base, on your server, with your data.
+**The self-hosted family organizer that makes a busy household feel under control.** Shared calendar, tasks, shopping lists, contacts, birthdays, reminders, quick capture, and household activity in one calm home base, on your server, with your data.
 
 ---
 
@@ -27,7 +27,7 @@ Most family organizer apps split everyday life across too many places: one calen
 It is built for the real rhythm of household life: planning the week, sharing responsibility, keeping shopping in sync, and making sure important dates do not quietly disappear.
 
 - **Self-hosted and privacy-respecting:** keep your family data on hardware you control
-- **Covers the everyday essentials:** calendar, tasks, shopping, contacts, birthdays, reminders, and rewards in one place
+- **Covers the everyday essentials:** calendar, tasks, shopping, contacts, birthdays, reminders, quick capture, activity, and rewards in one place
 - **Designed for shared visibility:** the things your household needs are visible on phones, desktops, and shared home displays
 - **Safe for kitchen tablets and wall screens:** pair a dedicated display device instead of leaving a parent account signed in
 - **Syncs with the devices people already use:** CalDAV and CardDAV support for phones and compatible clients
@@ -80,14 +80,14 @@ This is useful for always-visible household screens in shared spaces where nobod
 
 | Feature | Description |
 |---------|-------------|
-| **Dashboard** | Today’s events, open tasks, birthday countdowns, family stats, and quick actions |
-| **Shared Home Display** | Standalone, read-only wall display mode for kitchen tablets and shared household screens |
-| **Calendar** | Month/week view, recurring events, ICS import/export, and a focused day-detail panel |
+| **Dashboard** | Today’s events, open tasks, birthday countdowns, quick capture, activity, and customizable module layout |
+| **Shared Home Display** | Standalone, read-only wall display mode with device pairing, presets, refresh controls, and safe layout slots |
+| **Calendar** | Month/week view, recurring events, ICS import/export, event locations, family icons, birthday indicators, and a focused day-detail panel |
 | **Tasks** | Priorities, due dates, assignees, recurring tasks, and overdue tracking |
 | **Shopping** | Multiple lists, tap-to-toggle interactions, progress bars, and real-time sync |
 | **Contacts** | Alphabetical card grid, colored avatars, CSV import/export, and birthday extraction |
 | **Birthdays** | 4-week lookahead, proximity-based countdown colors, and auto-sync from contacts |
-| **Notifications** | In-app reminders and alerts for upcoming events, overdue tasks, and household activity |
+| **Notifications** | In-app reminders, browser push, quiet hours, and per-category push preferences |
 
 ### Power-ups that make it feel complete
 
@@ -97,7 +97,7 @@ This is useful for always-visible household screens in shared spaces where nobod
 | **Search** | Global search across events, tasks, shopping, contacts, and birthdays |
 | **Themes** | Morning Mist (light) and Dark |
 | **Demo mode** | Try the full UI with realistic sample data, no server setup required |
-| **Security** | httpOnly cookies, OIDC / SSO, rate limiting, scoped PATs, and non-root containers |
+| **Security** | httpOnly cookies, OIDC / SSO, rate limiting, scoped PATs, display tokens, and non-root containers |
 
 ---
 

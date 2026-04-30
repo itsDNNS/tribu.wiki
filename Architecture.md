@@ -44,8 +44,12 @@ backend/
 │       ├── 0008_add_nav_order.py
 │       ├── 0009_add_must_change_password.py
 │       ├── ...
-│       ├── 0019_emoji_currency_to_lucide.py
-│       └── 0030_add_oidc_support.py
+│       ├── 0030_add_oidc_support.py
+│       ├── 0040_add_household_activity.py
+│       ├── 0044_add_webhooks.py
+│       ├── 0046_add_dashboard_layout_preference.py
+│       ├── 0047_add_push_categories.py
+│       └── 0048_add_calendar_event_icon.py
 └── app/
     ├── main.py              # App factory, auth routes, rate limiting, module registration
     ├── models.py            # SQLAlchemy models
@@ -90,6 +94,9 @@ User ──┬── Membership ──── Family
        │   ├── scopes           ├── ShoppingList
        │   └── expires_at       │   └── ShoppingItem
        │                        ├── Notification
+       │                        ├── HouseholdActivity
+       │                        ├── QuickCaptureItem
+       │                        ├── WebhookEndpoint
        ├── NotificationPreference  ├── RewardRule
        ├── NotificationSentLog     ├── RewardCatalogItem
        │                           └── RewardTransaction
@@ -99,7 +106,7 @@ User ──┬── Membership ──── Family
 - First user to register becomes **admin** and **is_adult** automatically
 - Admins can create family members with temporary passwords (`must_change_password` flag forces password change on first login)
 - Users can also sign in through OIDC. External identities are linked per `(issuer, subject)` and can be matched to existing Tribu users by verified email.
-- Calendar events, birthdays, contacts, tasks, and shopping lists are always scoped to exactly one family
+- Calendar events, birthdays, contacts, tasks, shopping lists, quick-capture items, household activity, display devices, and webhooks are always scoped to exactly one family
 - Personal Access Tokens are user-scoped (not family-scoped) with granular permission scopes
 
 ### Security
@@ -130,6 +137,10 @@ Optional:
 - `JWT_EXPIRE_HOURS`: Token expiration (default: 24)
 - `REDIS_URL`: Valkey-compatible cache connection string override
 - `SECURE_COOKIES`: Set to `true` when behind TLS reverse proxy (default: `false`)
+- `BASE_URL`: Public instance URL for push payloads and absolute links
+- `ALLOW_OPEN_REGISTRATION`: Public registration toggle after setup
+- `SETUP_RESTORE_TOKEN` / `SETUP_RESTORE_MAX_BYTES`: guarded setup restore configuration
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_CLAIMS_EMAIL`: optional browser push configuration
 
 ## Frontend
 
@@ -149,21 +160,24 @@ The frontend uses a Context + Hooks + Views pattern:
 |-----------|-------------|
 | AppShell | Sidebar with brand, family switcher, nav items with badges, user area. Mobile: floating bottom nav pill + header. |
 | AuthPage | Login/register forms with glass card styling, demo mode entry, OIDC button, and callback error handling. |
-| DashboardView | Content-first bento grid (12-column CSS grid): events row, open tasks, birthday countdown, family stats. No welcome hero card. |
-| CalendarView | Month grid with event dots, today marker, DayDetailPanel (shared mobile/desktop), week view, FAB for event creation. |
+| DashboardView | Content-first bento grid with customizable module order, quick capture, activity feed entry points, events, tasks, birthdays, and family stats. |
+| CalendarView | Month grid with event dots, birthday and event icon indicators, event locations/map links, today marker, DayDetailPanel, week view, and FAB for event creation. |
 | TasksView | Collapsible create form (title-only default, "More options" expands), filter tabs (all/open/done), task cards with priority/overdue/recurring badges. |
 | ContactsView | Responsive card grid with colored avatars, FormModal for create/edit, CSV import section. |
 | ShoppingView | 2-column layout (lists panel + items), tap-to-toggle with check animation, progress bars, checked section with bulk clear. |
 | RewardsView | Earn/spend rules, reward catalog, transaction history, child progress bars. Segmented control tabs. |
 | SearchOverlay | Global search across all modules, keyboard accessible. |
-| NotificationCenter | Slide-in panel (380px desktop, bottom-sheet mobile) with time grouping, type icons, mark read/delete, focus trap. |
+| NotificationCenter | Slide-in panel (380px desktop, bottom-sheet mobile) with time grouping, type icons, mark read/delete, focus trap, push diagnostics, and per-category push settings. |
 | ConfirmDialog | Shared confirmation dialog with focus trap, Escape handling, backdrop click, loading state. Replaces all browser `confirm()` calls. |
 | FormModal | Shared modal for contacts and birthdays with focus trap and a11y. |
 | DayDetailPanel | Deduplicated calendar day detail component shared between mobile and desktop layouts. |
 | CurrencyIcon | Lucide-based currency icon component with sr-only labels. |
 | DeleteButton | Shared inline delete confirmation pattern. |
-| SettingsView | Profile section, visual theme picker cards, language toggle, notification preferences, PAT management, privacy info. |
+| SettingsView | Profile section, visual theme picker cards, language toggle, notification and push preferences, PAT management, phone sync, webhooks, privacy info. |
 | SsoSection | Admin-only settings panel for provider presets, issuer/client settings, discovery testing, and password-login policy. |
+| DisplaysSection | Admin-only display-device pairing, revocation, display mode, refresh interval, and layout preset/config controls. |
+| QuickCaptureCard | Dashboard card for fast capture into inbox, tasks, or shopping. |
+| HouseholdActivityFeed | Timeline of recent household changes such as calendar, task, shopping, birthday, quick-capture, and webhook-related events. |
 | ForcePasswordChange | Full-screen overlay forcing password change for admin-created members on first login. |
 
 ### CSS Design System

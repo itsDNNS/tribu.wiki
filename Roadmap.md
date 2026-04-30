@@ -198,9 +198,24 @@ Goal: remove the remaining glass-heavy styling, extract inline styles, add share
 
 ---
 
+
+## Release 2026-04-30: Household Command Center ✅
+
+Goal: Make the daily household loop faster, more glanceable, and easier to connect to the rest of a self-hosted home.
+
+- [x] Quick capture inbox for notes that become tasks, shopping items, or kept household notes
+- [x] Household activity feed outside the dashboard
+- [x] Customizable dashboard module layout
+- [x] Calendar event locations and map links
+- [x] Birthday and event icon indicators in the calendar
+- [x] Browser push preferences grouped by notification category
+- [x] Home Assistant package with sensors, quick capture, webhook automation, and dashboard card
+- [x] Outbound webhooks with endpoint subscriptions and delivery status
+- [x] Shared Home Display layout presets, refresh controls, and safe widget normalization
+
 ## Future
 
 - [ ] Family chat (text, images)
-- [ ] Home Assistant integration (events as automation triggers)
 - [ ] Plugin registry and dynamic module loading
 - [ ] Optional MQTT for IoT scenarios
+- [ ] Native iOS and Android app MVP
