@@ -38,14 +38,15 @@ Household admins can add Apprise-backed destinations from **Settings → Notific
 Important behavior:
 
 - In-app notifications and browser push state are persisted before any external destination send runs.
-- Saved destination URLs are not shown back in Settings after creation.
+- Saved destination URLs are encrypted for storage and are not shown back in Settings after creation.
+- Destination hosts must resolve to globally routable addresses unless an admin explicitly allows a private host for a trusted self-hosted service.
 - Use **Test** on each destination before relying on it.
 - If Apprise is missing or a destination fails, Tribu keeps first-party notifications working and records the destination result for troubleshooting.
 
 Privacy notes:
 
 - External platforms can receive household reminder text and delivery metadata.
-- Database backups can contain raw destination secrets, so protect backups like application secrets.
+- Backups can include encrypted destination URLs, so protect backups like application secrets.
 - Public docs and screenshots should use placeholder URLs such as `ntfy://ntfy.sh/family-topic`, not real tokens.
 
 ## Troubleshooting

@@ -80,6 +80,11 @@ The backend refuses to start if these are missing.
 | `SETUP_RESTORE_TOKEN` | empty | Required for initial setup restore. Leave empty to disable setup restore, or set a one-time secret and enter it in the restore screen. |
 | `SETUP_RESTORE_MAX_BYTES` | `104857600` | Maximum setup restore archive size in bytes. |
 | `REDIS_URL` | `redis://valkey:6379/0` | Optional Valkey/Redis URL override for deployments that do not use the bundled `valkey` service name. |
+| `NOTIFICATION_DESTINATION_SECRET_KEY` | `JWT_SECRET` fallback | Secret used to encrypt saved Apprise destination URLs. Keep it stable across upgrades and restores. |
+| `NOTIFICATION_DESTINATION_ALLOWED_HOSTS` | *(empty)* | Comma-separated hostnames or IP addresses that may point to private notification destinations. Prefer this over the global private-host switch. |
+| `NOTIFICATION_DESTINATION_ALLOW_PRIVATE_HOSTS` | `false` | Allows private, loopback, link-local, shared, reserved, or unresolved destination hosts for fully trusted single-household deployments. |
+| `NOTIFICATION_DESTINATION_CONNECT_TIMEOUT_SECONDS` | `4` | Connect timeout for external notification delivery, clamped between 0.5 and 30 seconds. |
+| `NOTIFICATION_DESTINATION_READ_TIMEOUT_SECONDS` | `4` | Read timeout for external notification delivery, clamped between 0.5 and 30 seconds. |
 | `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
 | `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for browser push notifications. |
 | `VAPID_CLAIMS_EMAIL` | *(empty)* | Contact email for VAPID claims, for example `mailto:admin@example.com`. |
@@ -378,7 +383,11 @@ gotify://host.example/token
 
 External destinations are another place where household data is visible. Message content and delivery metadata may be stored by the destination platform, depending on that service.
 
-Tribu does not show saved destination URLs back in Settings after creation. Database backups can still contain raw Apprise destination secrets under the app's existing backup model, so protect backups like application secrets.
+Tribu stores destination URLs encrypted with `NOTIFICATION_DESTINATION_SECRET_KEY` when set, otherwise `JWT_SECRET`. Keep that secret stable across upgrades and restores. Existing legacy plaintext rows remain readable for upgrade compatibility, but newly saved or updated destinations are encrypted.
+
+Tribu does not show saved destination URLs back in Settings after creation. Backups can include encrypted destination URLs, so protect backups like application secrets.
+
+By default Tribu only allows destination URLs that resolve to globally routable addresses. Unresolved hostnames, loopback, link-local, private, shared, multicast, reserved, or unspecified addresses are blocked at save time and checked again during delivery. If a self-hosted Gotify, ntfy, Matrix, or SMTP server is intentionally private, allow it explicitly with `NOTIFICATION_DESTINATION_ALLOWED_HOSTS=gotify.lan,192.168.1.10` or, for fully trusted single-household deployments, `NOTIFICATION_DESTINATION_ALLOW_PRIVATE_HOSTS=true`. Prefer the host allowlist over the global switch.
 
 If Apprise is unavailable or a destination fails, Tribu keeps in-app and browser push notifications working and records the destination delivery result for troubleshooting.
 
