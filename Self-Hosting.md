@@ -369,8 +369,8 @@ Admins can add Apprise-backed destinations for household reminders and notificat
 
 1. Open **Settings → Notifications**.
 2. Add a destination with a human-readable name and an Apprise URL.
-3. Choose which notification events should be sent there.
-4. Use **Test** before relying on the destination for real reminders.
+3. Choose which notification events should be sent there. Shopping-specific choices are **Shopping list changed** and **Shopping item changed**.
+4. Use **Test** before relying on the destination for real reminders or shopping updates.
 
 Use placeholder examples in public docs and screenshots, not real tokens:
 

@@ -28,6 +28,15 @@ Shopping mutations use HTTP as the source of truth. WebSocket messages notify ot
 
 If WebSocket is unavailable, the app still has HTTP fallback behavior, but live updates may feel slower.
 
+## Notification destinations
+
+Household admins can opt a notification destination into shopping updates from **Settings → Notifications**:
+
+- **Shopping list changed** covers list-level changes such as create, rename, delete, clear, and template application.
+- **Shopping item changed** covers item-level changes such as add, update, check, uncheck, and delete.
+
+Shopping destination messages are sent after the shopping change has been saved. If the external service is unavailable, the list or item change still remains saved. Quiet hours suppress these sends only when all household members are currently in quiet hours.
+
 ## Troubleshooting
 
 ### Updates do not appear on another device

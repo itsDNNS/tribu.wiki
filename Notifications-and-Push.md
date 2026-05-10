@@ -33,11 +33,21 @@ On iPhone and iPad, Web Push works for installed Home Screen apps on supported i
 
 ## External notification destinations
 
-Household admins can add Apprise-backed destinations from **Settings → Notifications**. Use them when reminders should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
+Household admins can add Apprise-backed destinations from **Settings → Notifications**. Use them when reminders and household changes should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
+
+Destination event choices include:
+
+- calendar reminders and event changes
+- task reminders, assignments, and task changes
+- birthdays and meal planning reminders
+- shopping list changes and shopping item changes
+- family membership or household changes
 
 Important behavior:
 
 - In-app notifications and browser push state are persisted before any external destination send runs.
+- Shopping destination messages are sent only after the list or item change has been saved.
+- Quiet hours suppress shopping destination sends only when every household member is currently in quiet hours.
 - Saved destination URLs are encrypted for storage and are not shown back in Settings after creation.
 - Destination hosts must resolve to globally routable addresses unless an admin explicitly allows a private host for a trusted self-hosted service.
 - Use **Test** on each destination before relying on it.
