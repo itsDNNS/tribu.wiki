@@ -9,6 +9,7 @@ Tribu has an in-app notification center and optional browser push notifications 
 - mark read, read all, and delete
 - SSE stream for real-time notification delivery
 - browser push through VAPID keys
+- external notification destinations through Apprise
 - per-category push preferences
 - push diagnostics in settings
 
@@ -30,6 +31,23 @@ On iPhone and iPad, Web Push works for installed Home Screen apps on supported i
 4. Open Settings and run the push diagnostics.
 5. Enable push per category instead of turning on everything at once.
 
+## External notification destinations
+
+Household admins can add Apprise-backed destinations from **Settings → Notifications**. Use them when reminders should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
+
+Important behavior:
+
+- In-app notifications and browser push state are persisted before any external destination send runs.
+- Saved destination URLs are not shown back in Settings after creation.
+- Use **Test** on each destination before relying on it.
+- If Apprise is missing or a destination fails, Tribu keeps first-party notifications working and records the destination result for troubleshooting.
+
+Privacy notes:
+
+- External platforms can receive household reminder text and delivery metadata.
+- Database backups can contain raw destination secrets, so protect backups like application secrets.
+- Public docs and screenshots should use placeholder URLs such as `ntfy://ntfy.sh/family-topic`, not real tokens.
+
 ## Troubleshooting
 
 ### Settings says server push is not configured
@@ -49,6 +67,7 @@ Install Tribu to the Home Screen and try from the installed app. Confirm your iO
 ## Related pages
 
 - [Self-Hosting: Push Notifications](Self-Hosting#push-notifications-optional)
+- [Self-Hosting: Household Notification Destinations](Self-Hosting#household-notification-destinations-optional)
 - [Calendar and Events](Calendar-and-Events)
 - [Tasks and Responsibilities](Tasks-and-Responsibilities)
 - [Troubleshooting](Troubleshooting)

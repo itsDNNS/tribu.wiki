@@ -61,7 +61,7 @@ It is built for the real rhythm of household life: planning the week, sharing re
 | [Tasks and Responsibilities](Tasks-and-Responsibilities) | Task ownership, priorities, recurring tasks, child restrictions, and household routines |
 | [Shopping Lists](Shopping-Lists) | Shared lists, live sync, reusable items, templates, and common shopping workflows |
 | [Contacts and Birthdays](Contacts-and-Birthdays) | Contact storage, birthday extraction, CSV import/export, and CardDAV notes |
-| [Notifications and Push](Notifications-and-Push) | In-app feed, SSE, browser push, VAPID setup, quiet expectations, and troubleshooting |
+| [Notifications and Push](Notifications-and-Push) | In-app feed, SSE, browser push, external destinations, VAPID setup, quiet expectations, and troubleshooting |
 | [Quick Capture and Activity](Quick-Capture-and-Activity) | Capture inbox, converting notes into action, and household activity history |
 | [Rewards](Rewards) | Family token economy, earning rules, rewards, child progress, and when to use it |
 | [Meal Planning and Recipes](Meal-Planning-and-Recipes) | Weekly meal planning, recipes, ingredients, and pushing meal ingredients to shopping |

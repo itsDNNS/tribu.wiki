@@ -350,6 +350,38 @@ docker compose up -d
 
 Users can then enable push notifications from their profile settings. Push notifications require HTTPS (a reverse proxy with TLS). On iPhone and iPad, Web Push only works for the installed Home Screen app on supported iOS/Safari versions, not from a normal browser tab. If Settings says server push is not configured, verify all three VAPID variables are set and restart the backend.
 
+## Household Notification Destinations (Optional)
+
+Admins can add Apprise-backed destinations for household reminders and notifications, such as Gotify, ntfy, Telegram, Matrix, Pushover, or email. This is separate from browser push: in-app notifications and browser push are saved first, then Tribu attempts the external destination delivery.
+
+### Requirements
+
+- The backend image must include the `apprise` Python package.
+- The destination platform must be reachable from the backend container.
+- Only household admins can create, update, test, or delete destinations.
+
+### Setup
+
+1. Open **Settings → Notifications**.
+2. Add a destination with a human-readable name and an Apprise URL.
+3. Choose which notification events should be sent there.
+4. Use **Test** before relying on the destination for real reminders.
+
+Use placeholder examples in public docs and screenshots, not real tokens:
+
+```text
+ntfy://ntfy.sh/family-topic
+gotify://host.example/token
+```
+
+### Privacy and reliability notes
+
+External destinations are another place where household data is visible. Message content and delivery metadata may be stored by the destination platform, depending on that service.
+
+Tribu does not show saved destination URLs back in Settings after creation. Database backups can still contain raw Apprise destination secrets under the app's existing backup model, so protect backups like application secrets.
+
+If Apprise is unavailable or a destination fails, Tribu keeps in-app and browser push notifications working and records the destination delivery result for troubleshooting.
+
 ## Phone Sync (CalDAV / CardDAV)
 
 Tribu can sync calendars and contacts with phones and DAV-compatible clients via **CalDAV** and **CardDAV**.
