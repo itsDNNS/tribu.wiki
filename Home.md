@@ -15,7 +15,7 @@
 | Use a kitchen tablet or wall display | [Shared Home Display](Shared-Home-Display) | A safe read-only household screen without logging in as a real person |
 | Connect Home Assistant | [Home Assistant](Home-Assistant) | Sensors, quick capture, webhook automations, and a dashboard card |
 | Set up SSO | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | Authentik, Zitadel, Keycloak, or generic OIDC login |
-| Back up or restore | [Backup & Restore](Backup-&-Restore) | UI and CLI backup flows, restore drills, retention, and external storage notes |
+| Back up or restore | [Backup & Restore](Backup-&-Restore) | Admin backups, setup restore, Compose backup and restore commands, retention, and external storage notes |
 | Contribute | [Contributing](Contributing) | Contributor routing, architecture links, and docs contribution ideas |
 
 Need help or want to share a setup?
@@ -75,7 +75,7 @@ It is built for the real rhythm of household life: planning the week, sharing re
 | Topic | Use it for |
 |-------|------------|
 | [Self-Hosting Guide](Self-Hosting) | Installation, reverse proxy, config, updates, phone sync, push, and troubleshooting |
-| [Backup & Restore](Backup-&-Restore) | Backup contents, UI schedules, CLI scripts, restore drills, and external storage |
+| [Backup & Restore](Backup-&-Restore) | Backup contents, Admin schedules, setup restore, Compose commands, restore drills, and external storage |
 | [Shared Home Display](Shared-Home-Display) | Pairing and operating display devices |
 | [Home Assistant](Home-Assistant) | REST sensors, quick capture, webhooks, and dashboard example |
 | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | OIDC provider setup and login behavior |

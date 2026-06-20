@@ -35,7 +35,7 @@ Frontend (Next.js) -> Backend (FastAPI) -> PostgreSQL
 | SSE | Notification stream | Real-time notification updates |
 | Webhooks | Outbound integration events | Admin-managed endpoints and subscriptions |
 | Home Assistant | Sensors, quick capture, automation | Uses PATs and optional webhook receiver |
-| Backup system | Database backup and restore | UI, API, and CLI flows |
+| Backup system | Database backup and restore | UI, API, setup restore, and documented Compose operations |
 
 ## Backend modules
 

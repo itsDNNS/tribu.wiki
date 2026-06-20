@@ -470,7 +470,7 @@ Once connected, you can:
 
 ## Backup & Restore
 
-Tribu has a built-in backup system accessible from the Admin panel.
+Tribu has a built-in backup system accessible from the Admin panel. For the full supported runbook, including copy/paste Docker Compose backup and restore commands, use [Backup and Restore](Backup-&-Restore).
 
 ### Automatic Backups
 
@@ -481,7 +481,7 @@ Configure automatic backups in **Settings > Admin > Backup**:
 
 ### Backup Format
 
-Each backup is a `tribu-backup-YYYY-MM-DD-HHMMSS.tar.gz` archive containing:
+Each Admin backup is a `tribu-backup-YYYY-MM-DD-HHMMSS.tar.gz` archive containing:
 
 - `database.dump`: PostgreSQL dump (`pg_dump -Fc` custom format)
 - `metadata.json`: backup version, Alembic revision, PostgreSQL version, timestamp
@@ -496,7 +496,7 @@ Trigger a backup from the Admin panel. If you automate backup API calls, use an 
 
 ### Restore
 
-Backups can be restored during the **Setup Wizard** on a fresh installation. Upload a backup archive and Tribu restores the database and runs any pending migrations automatically.
+Backups can be restored during the **Setup Wizard** on a fresh installation. Upload a backup archive and Tribu restores the database and runs any pending migrations automatically. Use [Backup and Restore](Backup-&-Restore) for the operator-level Compose restore drill.
 
 ### External Backup Storage
 
