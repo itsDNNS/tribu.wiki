@@ -45,6 +45,7 @@ Destination event choices include:
 
 Important behavior:
 
+- The API always creates Apprise destinations. It still returns `provider: "apprise"` for compatibility, and ignores legacy `provider` values sent on create.
 - In-app notifications and browser push state are persisted before any external destination send runs.
 - Shopping destination messages are sent only after the list or item change has been saved.
 - Quiet hours suppress shopping destination sends only when every household member is currently in quiet hours.

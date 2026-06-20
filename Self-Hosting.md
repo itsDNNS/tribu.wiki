@@ -357,7 +357,7 @@ Users can then enable push notifications from their profile settings. Push notif
 
 ## Household Notification Destinations (Optional)
 
-Admins can add Apprise-backed destinations for household reminders and notifications, such as Gotify, ntfy, Telegram, Matrix, Pushover, or email. This is separate from browser push: in-app notifications and browser push are saved first, then Tribu attempts the external destination delivery.
+Admins can add Apprise-backed destinations for household reminders and notifications, such as Gotify, ntfy, Telegram, Matrix, Pushover, or email. This is separate from browser push: in-app notifications and browser push are saved first, then Tribu attempts the external destination delivery. The destination API always uses Apprise for new destinations; `provider: "apprise"` is still returned for compatibility, and any legacy `provider` value sent on create is ignored.
 
 ### Requirements
 
