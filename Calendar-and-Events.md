@@ -5,7 +5,7 @@ Use the calendar for school events, appointments, training, routines, family pla
 ## What the calendar supports
 
 - month and week views
-- event create, edit, and delete
+- event create, duplicate, edit, and delete
 - recurring events with RRULE-compatible rules
 - event colors and categories
 - event locations and map links
@@ -23,6 +23,17 @@ Use the calendar for school events, appointments, training, routines, family pla
 4. Add locations when the event requires leaving the house.
 5. Add recurring rules only for routines that are stable.
 6. Add contacts with birthdays so birthday indicators appear automatically.
+
+## Duplicating an event
+
+Use **Duplicate event** on an event card when a new event should start with the same details.
+
+1. Open the source event in the month or week view.
+2. Select **Duplicate event**.
+3. Adjust the prefilled title, date, time, location, assignment, color, or icon.
+4. Select **Create event** to save the copy.
+
+Opening the duplicate form does not create an event. The new event is saved only after confirmation and remains independent from the source event. Imported calendar events can be used as templates, but the copy is created as a local Tribu event. Recurrence is not copied automatically.
 
 ## Phone sync expectations
 
