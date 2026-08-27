@@ -393,7 +393,7 @@ If Apprise is unavailable or a destination fails, Tribu keeps in-app and browser
 
 ## Phone Sync (CalDAV / CardDAV)
 
-Tribu can sync calendars and contacts with phones and DAV-compatible clients via **CalDAV** and **CardDAV**.
+Tribu can sync calendars, contacts, and optionally tasks with phones and DAV-compatible clients. Calendar events use **CalDAV VEVENT**, contacts use **CardDAV**, and tasks use a separate **CalDAV VTODO** collection.
 
 ### Requirements
 
@@ -401,18 +401,19 @@ Tribu can sync calendars and contacts with phones and DAV-compatible clients via
 - HTTPS if you want to connect phones outside a trusted local-only setup
 - A user account that already belongs to the relevant family
 - A **Personal Access Token (PAT)** for DAV login
+- For Android tasks, DAVx5 plus a compatible task app such as Tasks.org or OpenTasks
 
-### Where to find the sync URLs
+### Where to find the sync details
 
 After signing in to Tribu:
 
 1. Open **Settings**
 2. Go to **Phone sync**
-3. Copy the **CalDAV** and **CardDAV** URLs for the family you want to sync
+3. Copy the shared **Server URL** and your username
 
-Tribu shows one calendar URL and one address book URL per family.
+The server discovers the calendars, address books, and enabled task collections for every family you belong to. Select the collections you want in iOS or DAVx5.
 
-### Authentication
+### Authentication and opt-in task access
 
 DAV clients use **HTTP Basic Auth** with:
 
@@ -421,37 +422,47 @@ DAV clients use **HTTP Basic Auth** with:
 
 Recommended PAT scopes:
 
-- `calendar:read` / `calendar:write`
-- `contacts:read` / `contacts:write`
+- Calendar: `calendar:read` / `calendar:write`
+- Contacts: `contacts:read` / `contacts:write`
+- Tasks: `tasks:read` / `tasks:write`
 
-Use read-only scopes if you only want a subscription-style setup. Use write scopes if events and contacts should sync back into Tribu.
+Use read-only scopes for subscription-style access and write scopes for two-way sync. Task sync is deliberately opt-in: the task collection appears only when the PAT contains an explicit `tasks:read` or `tasks:write` scope. An existing wildcard (`*`) token does not enable DAV task access. **Settings → Phone sync** can create a dedicated two-way task token; advanced users can create a read-only task token under **API tokens**.
 
 ### iPhone / iPad setup
 
 For calendars:
 
 1. Open **Settings → Apps → Calendar → Calendar Accounts → Add Account → Other → Add CalDAV Account**
-2. Paste the CalDAV URL from **Settings → Phone sync** in Tribu
-3. Enter your Tribu email address and PAT
-4. Save and allow the device to sync
+2. Enter the shared Server URL from **Settings → Phone sync**
+3. Enter your Tribu email address and a PAT with calendar scopes
+4. Save and enable the family calendars you want
+
+For tasks in Apple Reminders, add a separate CalDAV account with the same Server URL and the dedicated task-sync PAT. Enable **Reminders** for that account and select the Tribu task lists you want. Keeping the task PAT separate makes the opt-in boundary explicit and leaves existing calendar accounts unchanged.
 
 For contacts:
 
 1. Open **Settings → Apps → Contacts → Contacts Accounts → Add Account → Other → Add CardDAV Account**
-2. Paste the CardDAV URL from Tribu
-3. Enter your Tribu email address and PAT
-4. Save and allow the device to sync
+2. Enter the same Server URL
+3. Enter your Tribu email address and a PAT with contact scopes
+4. Save and enable the family address books you want
 
 ### Android setup
 
-The most common setup is **DAVx5**:
+Use **DAVx5** for DAV discovery and sync:
 
-1. Install **DAVx5**
-2. Add a new account
-3. Choose login with URL and credentials
-4. Paste the CalDAV/CardDAV URL from Tribu
-5. Sign in with your Tribu email address and PAT
-6. Select the collections you want to sync
+1. Install DAVx5 and a compatible task app such as Tasks.org or OpenTasks
+2. In DAVx5, add an account using **Login with URL and user name**
+3. Enter the shared Server URL, your Tribu email address, and the appropriate PAT
+4. Enable the desired calendars, address books, and task collections
+5. Open the task app and enable its DAVx5 integration if required
+
+A dedicated PAT containing `tasks:read,tasks:write` is recommended for two-way task sync.
+
+### Task field behavior
+
+Tribu synchronizes task title, notes, due date or due time, open/completed state, completion time, and priority. Client-only VTODO properties such as categories, URLs, relations, alarms, and non-reserved extension fields are preserved where possible, but they are not shown in the Tribu task editor.
+
+Family, assignee, creator, reward amount, reward confirmation, and internal IDs remain Tribu-only. A DAV client cannot clear or reassign them. Tribu remains the recurrence engine: recurring tasks appear as individual VTODO resources, and completing one creates the next occurrence in Tribu. Uploaded RRULE-based VTODO recurrence is rejected instead of being accepted with different semantics.
 
 ### What to expect
 
@@ -459,14 +470,15 @@ Once connected, you can:
 
 - create and edit events on your phone and see them in Tribu
 - create and edit contacts on your phone and keep them in sync
-- use Tribu as the shared source of truth for family calendars and contacts
-
-Phone Sync currently covers calendars and contacts only. Tribu Tasks, Apple Reminders, and VTODO are not synced.
+- create, edit, complete, reopen, and delete tasks through an enabled VTODO task collection
+- keep calendar, contact, and task access on separate least-privilege tokens
 
 ### Troubleshooting
 
-- Make sure the PAT has the scopes required for the DAV collection you want to use
+- Make sure the PAT has the literal scopes required for the DAV collection you want to use; `*` does not opt a token into task sync
 - If login works in the browser but not in the DAV client, double-check that you are using the **PAT**, not your normal account password
+- If task collections do not appear, confirm the account uses a PAT with `tasks:read` or `tasks:write`, then refresh collection discovery
+- On Android, confirm both DAVx5 and a compatible task app are installed and connected
 - If you are exposing Tribu through a reverse proxy, confirm HTTPS is working correctly and the public URL is stable
 - If the client appears stale after reconnecting, force a refresh/resync in the DAV app once before troubleshooting deeper
 
