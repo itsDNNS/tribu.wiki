@@ -461,6 +461,8 @@ Once connected, you can:
 - create and edit contacts on your phone and keep them in sync
 - use Tribu as the shared source of truth for family calendars and contacts
 
+Phone Sync currently covers calendars and contacts only. Tribu Tasks, Apple Reminders, and VTODO are not synced.
+
 ### Troubleshooting
 
 - Make sure the PAT has the scopes required for the DAV collection you want to use
