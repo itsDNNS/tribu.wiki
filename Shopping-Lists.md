@@ -13,6 +13,7 @@ Use shopping lists for shared grocery and household lists that need to stay in s
 - quick capture conversion into shopping items
 - ingredients pushed from meal planning
 - shopping templates
+- optional family-configured store searches
 
 ## Good first setup
 
@@ -21,6 +22,21 @@ Use shopping lists for shared grocery and household lists that need to stay in s
 3. Check items while shopping.
 4. Clear checked items after the trip.
 5. Add a second list only when it has a clear purpose, such as pharmacy, hardware store, or school supplies.
+
+## Store searches
+
+Adults can add search addresses for any retailer under **Settings → Store searches**. Each entry needs a store name and an address containing the literal `{query}` placeholder.
+
+To create one:
+
+1. Open the retailer website and search for any item.
+2. Copy the resulting address from the browser address bar.
+3. Replace the searched word in that address with `{query}`.
+4. Add the store name and edited address in Tribu.
+
+Tribu then shows a **Search online** action beside each shopping item. The picker displays the store name and hostname before opening the search in a new browser tab. Only the item name is placed into the address.
+
+Store searches are available to adults only. Children do not see the settings or receive store-link data. Tribu does not contact the retailer server itself; the search opens only after an adult selects the link in their browser.
 
 ## Real-time sync
 
