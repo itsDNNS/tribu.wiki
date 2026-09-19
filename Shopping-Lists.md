@@ -6,7 +6,10 @@ Use shopping lists for shared grocery and household lists that need to stay in s
 
 - multiple lists
 - add, rename, delete, and clear checked items
-- tap-to-toggle checked state
+- explicit check controls with a short-lived Undo action
+- newest checked items first
+- category suggestions and consistent category spelling
+- a hideable category overview showing only open items
 - progress indicators
 - real-time sync through WebSocket
 - reusable checked items for common household purchases
@@ -19,9 +22,17 @@ Use shopping lists for shared grocery and household lists that need to stay in s
 
 1. Create one main grocery list.
 2. Add common items your family buys every week.
-3. Check items while shopping.
-4. Clear checked items after the trip.
+3. Use the check control beside an item while shopping. Tapping its name does not check it off.
+4. Keep checked items to reuse them on the next trip, or use **Clear checked** if you no longer need them.
 5. Add a second list only when it has a clear purpose, such as pharmacy, hardware store, or school supplies.
+
+## Categories and checking items
+
+Start typing a category when adding or editing an item to see existing family categories. Choose a suggestion, or enter a new category. Matching ignores capitalization and surrounding spaces, so variants such as `Dairy` and ` dairy ` use the existing spelling. Older items are grouped together without rewriting their saved category text.
+
+The category overview counts only open items. Categories disappear from the overview when their last open item is checked. Use **Hide category overview** or **Show category overview** to hide or restore the overview. Individual category groups can still be collapsed separately.
+
+Checked items appear with the most recently checked first. After changing an item's checked state, **Undo** briefly lets you reverse that action. Switching lists or a conflicting update can dismiss Undo; it does not overwrite a newer checked state. You can always use an item's check control to change its current state explicitly.
 
 ## Store searches
 
