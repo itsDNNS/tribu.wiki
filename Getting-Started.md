@@ -61,6 +61,17 @@ Settings starts with four cards. Change the theme, language, and first day of th
 - **Notification badge** shows or hides unread notification counts. It does not disable notifications or push delivery, and the choice is saved in this browser.
 - Existing account, security, export, and sync controls remain in their detail sections. Full backup administration remains an admin function.
 
+## Manage your family
+
+Family admins can open **Admin** for six sections: Members, Invitations, Displays, Single Sign-On, Backups, and Audit Log.
+
+- **Members:** search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation; child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. Name and email are shown read-only; this dialog does not edit them.
+- **Invitations:** create a link from **Invite** and filter existing invitations by status. Copy new links before leaving the section.
+- **Displays:** pair a shared screen or edit its existing layout and refresh settings. See [Shared Home Display](Shared-Home-Display).
+- **Audit Log:** search and filter loaded entries; use the load-more action for older activity.
+
+The overview shows member, admin, invitation, and display counts, with a retry action when summary data cannot be loaded. Member and display dialogs adapt to phone screens. Failed member saves keep the draft open so you can correct the problem and retry.
+
 ## First-week checklist
 
 | Day | Suggested setup |
