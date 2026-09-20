@@ -74,6 +74,16 @@ Chrome, Edge and some other desktop browsers can install Tribu.
 
 ---
 
+## Navigation on a phone
+
+The mobile navigation offers **Home**, **Calendar**, **New**, **Shopping**, and **More**. **More** opens the other areas and keeps family switching, theme, notifications, sign-out, and dashboard customization accessible. The header also provides search and a menu button. Task and shopping counters remain visible in the menu; unread notifications also appear on the menu entry points unless notification badges are disabled in your preferences.
+
+**New** provides quick entry points for events, tasks, shopping, and meals. Child accounts retain their existing restrictions and cannot use quick creation. Shopping uses its own navigation and focused trip mode rather than showing a second navigation bar.
+
+Calendar, weekly, and meal planning adapt to the width available to their content. A tablet with its sidebar open can therefore use the compact planner even when the app itself uses desktop navigation. Phone forms open as bottom panels; wide-screen forms remain centered.
+
+---
+
 ## Offline behavior
 
 Tribu includes an offline fallback and connection status banners, but the current PWA should be treated as **online-first**.

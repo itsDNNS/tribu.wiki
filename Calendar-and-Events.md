@@ -4,14 +4,15 @@ Use the calendar for school events, appointments, training, routines, family pla
 
 ## What the calendar supports
 
-- a six-week month grid and a seven-column week view
+- responsive month and week views, plus a chronological agenda
 - event create, duplicate, edit, and delete
 - recurring events with RRULE-compatible rules
 - automatic family-member colors and manual event-color overrides
 - event locations and map links
 - curated family-friendly event icons
 - birthday indicators in the calendar
-- day and event details in centered dialogs
+- complete selected-day event cards on compact screens
+- centered desktop dialogs and bottom panels on phones
 - ICS import/export
 - CalDAV sync through [Phone Sync](Self-Hosting#phone-sync-caldav--carddav)
 
@@ -26,9 +27,18 @@ Use the calendar for school events, appointments, training, routines, family pla
 
 ## Navigating and editing
 
-Switch between **Month** and **Week**, move to the previous or next period, or return to **Today**. The calendar follows your week-start preference; faded days at the edges of the month remain usable. Member filters help focus on one person's events.
+Switch between **Month**, **Week**, and **Agenda**, move to the previous or next period, or return to **Today**. Use **Choose date** to jump directly to a date. The calendar follows your week-start preference; faded days at the edges of the month remain usable. Member filters help focus on one person's events.
 
-Select a day to open its details, or select an event to inspect it. Creating and editing use a dialog with title, date, time, participants, location, color, and notes. **More options** contains recurrence, an end date for multi-day events, all-day context, whole-family assignment, and event icons. A failed save leaves the draft open for correction or retry.
+The layout follows the available calendar width, not just the device type:
+
+- In compact **Month**, all seven weekdays remain visible with colored event dots. Select a date to read its complete event cards below the grid.
+- In compact **Week**, select a day from the day strip. **One day** focuses on that date; **Whole week** lists the week vertically.
+- On wide screens, month and week retain their larger grids with event titles. Month view uses the complete week rows needed for that month.
+- **Agenda** groups events by date, starting at the selected day. **Load another 14 days** extends the range.
+
+Changing the window size preserves the selected date and an open form draft. Keyboard arrow navigation in the compact month can move across month boundaries.
+
+Select a day to see its details, or select an event to inspect it. Creating and editing use a dialog with title, date, time, participants, location, color, and notes. New events start on the selected date. On phones, the editor opens as a bottom panel with a scrolling form and reachable actions. **More options** contains recurrence, an end date for multi-day events, all-day context, whole-family assignment, and event icons. A failed save leaves the draft open for correction or retry.
 
 Deletion requires confirmation. For a recurring event, choose whether to remove only the selected occurrence or the whole series. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
 
