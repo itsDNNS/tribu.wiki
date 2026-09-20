@@ -43,6 +43,16 @@ Demo mode uses local sample data and does not require a backend.
    - SSO
    - backups
 
+## Your family dashboard
+
+The dashboard brings together the next event, today's overview, quick capture, tasks, meals, routines, birthdays, rewards, and recent household activity.
+
+- **Today's meals** reads the family meal plan. Open the card to plan meals; loading and connection errors are shown separately from an empty day. Meal illustrations represent meal slots, not the exact recipe.
+- **Tasks and daily routines** can be completed directly where your account has permission. Routine progress uses actual task completion, not sample counters.
+- **Customize layout** lets you reorder cards. Existing saved layouts are preserved. Resetting restores the current default arrangement.
+
+The dashboard adapts to phone, tablet, and desktop widths and supports light and dark themes. See [Quick Capture and Activity](Quick-Capture-and-Activity), [Tasks and Responsibilities](Tasks-and-Responsibilities), and [Meal Planning and Recipes](Meal-Planning-and-Recipes) for the underlying workflows.
+
 ## First-week checklist
 
 | Day | Suggested setup |

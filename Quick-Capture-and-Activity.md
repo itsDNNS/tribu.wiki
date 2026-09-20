@@ -4,7 +4,9 @@ Quick capture is for household thoughts that should not get lost. Activity shows
 
 ## Quick capture
 
-Use quick capture when someone needs to save a note fast and decide later what it becomes.
+The dashboard provides a compact input with destination actions. **Task** creates a task, **Shopping** adds a shopping item, and **Note** saves a household note in the inbox. The event and meal actions open their planning views.
+
+Use a note when someone needs to save a thought fast and decide later what it becomes.
 
 A captured note can stay in the inbox or become:
 

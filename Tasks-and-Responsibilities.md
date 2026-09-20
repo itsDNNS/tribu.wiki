@@ -22,6 +22,12 @@ Use tasks for shared household responsibilities, routines, and one-off to-dos.
 - Use priorities sparingly so high priority still means something.
 - Convert quick-capture notes into tasks when they need follow-up.
 
+## Completing tasks from the dashboard
+
+The task preview and daily routines card offer direct completion controls when your account is allowed to complete the task. Selecting the task title opens the Tasks view instead. A successful completion refreshes the task list and dashboard; a failed request is reported rather than presented as completed.
+
+The routines card shows recurring responsibilities and their completion progress for the current day. Use the full Tasks view to create, edit, assign, or inspect a recurring task.
+
 ## Child accounts
 
 Child members can see household context but have restricted write access. They can interact with selected task states where allowed, but adult/admin flows stay protected.
