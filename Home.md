@@ -101,7 +101,7 @@ It is built for the real rhythm of household life: planning the week, sharing re
 
 | Contacts | Settings |
 |----------|----------|
-| ![Contacts Light](images/contacts-light.png) | ![Settings](images/settings.png) |
+| ![Contacts Light](images/contacts-light.png) | ![Settings](https://raw.githubusercontent.com/itsDNNS/tribu/7fed7f907c6aebf0a853d2bc7af9d71d72e9410f/docs/assets/settings-1440-light.png) |
 
 ### Mobile (390px)
 
@@ -110,6 +110,10 @@ It is built for the real rhythm of household life: planning the week, sharing re
 | ![Mobile Dashboard](images/mobile-dashboard.png) | ![Mobile Shopping](images/mobile-shopping.png) | ![Mobile Calendar](images/mobile-calendar.png) |
 
 ---
+
+![Settings, mobile dark theme](https://raw.githubusercontent.com/itsDNNS/tribu/7fed7f907c6aebf0a853d2bc7af9d71d72e9410f/docs/assets/settings-390-dark.png)
+
+The settings screenshots use a local production build with synthetic family data; the mobile view uses Chromium device emulation.
 
 ## Support and community
 

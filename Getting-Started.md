@@ -53,6 +53,14 @@ The dashboard brings together the next event, today's overview, quick capture, t
 
 The dashboard adapts to phone, tablet, and desktop widths and supports light and dark themes. See [Quick Capture and Activity](Quick-Capture-and-Activity), [Tasks and Responsibilities](Tasks-and-Responsibilities), and [Meal Planning and Recipes](Meal-Planning-and-Recipes) for the underlying workflows.
 
+## Make Settings your own
+
+Settings starts with four cards. Change the theme, language, and first day of the week directly from the overview, or open a detail section for account, navigation, notifications, sync, integrations, and data controls. Use **All settings** to return to the overview, or the section selector to switch between details. Children and demo users see only the sections available to them.
+
+- **Compact view** reduces dashboard spacing. The choice is saved in this browser.
+- **Notification badge** shows or hides unread notification counts. It does not disable notifications or push delivery, and the choice is saved in this browser.
+- Existing account, security, export, and sync controls remain in their detail sections. Full backup administration remains an admin function.
+
 ## First-week checklist
 
 | Day | Suggested setup |

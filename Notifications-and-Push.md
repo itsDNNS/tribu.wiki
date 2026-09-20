@@ -28,12 +28,16 @@ On iPhone and iPad, Web Push works for installed Home Screen apps on supported i
 1. Start with in-app notifications only.
 2. Add VAPID keys to `.env`.
 3. Restart the backend.
-4. Open Settings and run the push diagnostics.
+4. Open **Settings → Everything in its place → Notifications** and run the push diagnostics.
 5. Enable push per category instead of turning on everything at once.
+
+## Notification badge visibility
+
+**Settings → Your Tribu → Notification badge** controls unread-count indicators on the notification bell. This browser-local choice does not mark notifications as read or change in-app or push delivery. Use the Notifications detail section for delivery preferences.
 
 ## External notification destinations
 
-Household admins can add Apprise-backed destinations from **Settings → Notifications**. Use them when reminders and household changes should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
+Household admins can add Apprise-backed destinations from **Settings → Everything in its place → Household notifications**. Use them when reminders and household changes should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
 
 Destination event choices include:
 

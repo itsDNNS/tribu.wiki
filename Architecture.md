@@ -115,7 +115,7 @@ Important user-facing views include:
 - Admin sections for invites, backups, SSO, audit log, and displays
 - Shared Display dashboard
 
-Settings includes focused tabs for account, navigation, notifications, phone sync, API tokens, webhooks, data/security, and about information.
+Settings opens with a four-card overview for appearance and family, date and display, data, and additional settings. Account, navigation, notifications, phone sync, API tokens, webhooks, household notifications, store searches, and data/security or about information remain available as detail pages with back navigation and a section selector. Available sections depend on the user's role and demo mode. Compact dashboard spacing and notification-count visibility are stored in the current browser, not in the family database.
 
 ## Authentication and security
 
