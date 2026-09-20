@@ -4,14 +4,14 @@ Use the calendar for school events, appointments, training, routines, family pla
 
 ## What the calendar supports
 
-- month and week views
+- a six-week month grid and a seven-column week view
 - event create, duplicate, edit, and delete
 - recurring events with RRULE-compatible rules
-- event colors and categories
+- automatic family-member colors and manual event-color overrides
 - event locations and map links
 - curated family-friendly event icons
 - birthday indicators in the calendar
-- day detail panel for focused daily planning
+- day and event details in centered dialogs
 - ICS import/export
 - CalDAV sync through [Phone Sync](Self-Hosting#phone-sync-caldav--carddav)
 
@@ -24,6 +24,20 @@ Use the calendar for school events, appointments, training, routines, family pla
 5. Add recurring rules only for routines that are stable.
 6. Add contacts with birthdays so birthday indicators appear automatically.
 
+## Navigating and editing
+
+Switch between **Month** and **Week**, move to the previous or next period, or return to **Today**. The calendar follows your week-start preference; faded days at the edges of the month remain usable. Member filters help focus on one person's events.
+
+Select a day to open its details, or select an event to inspect it. Creating and editing use a dialog with title, date, time, participants, location, color, and notes. **More options** contains recurrence, an end date for multi-day events, all-day context, whole-family assignment, and event icons. A failed save leaves the draft open for correction or retry.
+
+Deletion requires confirmation. For a recurring event, choose whether to remove only the selected occurrence or the whole series. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
+
+## Family colors
+
+New events use the assigned members' current profile colors by default. Events with several participants show a segmented accent, and whole-family assignments use all members. The member legend uses the same colors. Events with no known participants use the calendar's default color.
+
+Choosing a color in the editor overrides automatic coloring for that event. Select **Family colors** to restore automatic coloring. Updating a member's profile color also updates the appearance of events that use automatic colors.
+
 ## Duplicating an event
 
 Use **Duplicate event** on an event card when a new event should start with the same details.
@@ -31,7 +45,7 @@ Use **Duplicate event** on an event card when a new event should start with the 
 1. Open the source event in the month or week view.
 2. Select **Duplicate event**.
 3. Adjust the prefilled title, date, time, location, assignment, color, or icon.
-4. Select **Create event** to save the copy.
+4. Select **Save** to create the copy.
 
 Opening the duplicate form does not create an event. The new event is saved only after confirmation and remains independent from the source event. Imported calendar events can be used as templates, but the copy is created as a local Tribu event. Recurrence is not copied automatically.
 
