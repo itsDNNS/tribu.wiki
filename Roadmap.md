@@ -2,18 +2,24 @@
 
 This page combines product direction with release history. For current discussion and user feedback, use [Discussions Ideas](https://github.com/itsDNNS/tribu/discussions/categories/ideas). For scoped, reproducible work, use [Issues](https://github.com/itsDNNS/tribu/issues).
 
+This page is a direction, not a promise. Items under Next and Later are being considered, not scheduled.
+
+## Shipped recently
+
+The September 2026 releases (v2026-09-27 to v2026-09-30) reshaped the web app around the family's day: Today instead of the dashboard, navigation in four areas, one capture field, children's Today and suggestions, the family hub, family areas, settings in three levels, the redesigned shared display, gifts and rewards around people, and contacts that carry birthdays. See the [Changelog](Changelog).
+
 ## Now
 
-- Improve Wiki and user-support documentation so new families and self-hosters can succeed without guesswork.
-- Keep self-hosting, backup, phone sync, push, Home Assistant, and display documentation aligned with the current release.
-- Polish daily household workflows around dashboard, quick capture, calendar, tasks, shopping, meals, and activity.
+- Keep the Wiki aligned with the current release, so new families and self-hosters can succeed without guesswork.
+- Polish the daily loop around Today, capture, calendar, tasks, shopping, meals, and the family hub.
+- Keep self-hosting, backup, phone sync, push, Home Assistant, and display documentation current.
 
 ## Next
 
-- Continue native mobile API and app planning.
+- Keep the backend APIs stable for the web app, the PWA, and integrations.
 - Improve setup guidance and first-week templates.
 - Expand integration examples for Home Assistant and webhooks.
-- Keep UI dense, readable, and mobile-friendly.
+- Areas under evaluation: family documents, household notes, budget tracking, calendar attachments, and richer calendar source management. Each needs clear access-control, privacy, and backup rules first.
 
 ## Later
 
@@ -237,9 +243,27 @@ Goal: Make the daily household loop faster, more glanceable, and easier to conne
 - [x] Outbound webhooks with endpoint subscriptions and delivery status
 - [x] Shared Home Display layout presets, refresh controls, and safe widget normalization
 
+## Releases 2026-09-27 to 2026-09-30: Tribu 2.0 ✅
+
+Goal: Put the family's day first and make Tribu calmer to use on phones, for children, and on shared screens.
+
+- [x] Today as one timeline instead of the dashboard
+- [x] Navigation in four areas: Today, Plan, Lists, Family
+- [x] One capture field that understands what the family types
+- [x] Today for children, and children's suggestions that adults confirm
+- [x] Family hub, family areas, and settings in three levels
+- [x] Tasks grouped by due date, swipes, and undo; offline check-offs
+- [x] Shopping categories, shopper presence, and item sources
+- [x] Reminder buttons and meal reminders
+- [x] Home Family Display 2.0 with layouts, layout editor, e-ink picture, and weather
+- [x] Contacts that carry birthdays, duplicates, and family member links
+- [x] Gifts around people and occasions; rewards with goals and praise
+- [x] Two backend workers, server health, and a `stable` image tag
+
 ## Future
 
 - [ ] Family chat (text, images)
 - [ ] Plugin registry and dynamic module loading
 - [ ] Optional MQTT for IoT scenarios
-- [ ] Native iOS and Android app MVP
+
+This roadmap covers the self-hosted backend, the web app, and the PWA. It does not promise a native app.

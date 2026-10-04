@@ -13,7 +13,7 @@ The mobile snapshot is meant to give a client the most useful household context 
 - household summary data
 - small daily planning cues
 
-Exact request and response schemas are available from your instance at `/docs` and `/redoc`.
+The endpoint is `GET /mobile/daily` on the backend (`/api/mobile/daily` through the frontend). Exact request and response schemas are in the backend's API documentation; see [Self-Hosting: API documentation](Self-Hosting#api-documentation) for how to open it.
 
 ## When to use it
 
@@ -44,7 +44,7 @@ Good mobile clients should:
 
 - Confirm the authenticated user belongs to the selected family.
 - Add real calendar, task, shopping, or birthday data first.
-- Check the live API docs for required query parameters.
+- Check the [API documentation](Self-Hosting#api-documentation) for required query parameters.
 
 ### Mobile client sees stale data
 

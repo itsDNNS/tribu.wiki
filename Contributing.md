@@ -26,11 +26,13 @@ If you are already contributing and want more context, these pages are useful:
 Docs improvements are useful even without code changes. Good contributions include:
 
 - fixing unclear setup steps
-- adding screenshots that explain a real flow
+- adding screenshots that explain a real flow, taken from the current app with synthetic family data
 - improving troubleshooting notes
 - adding safe, redacted examples
 - linking related pages
 - documenting common self-hosting setups
+
+Before changing a topic page, check [Wiki Topic Audit](Wiki-Topic-Audit) for the source version it was last checked against and the drift checks to repeat.
 
 If you are unsure whether a docs change belongs in the Wiki or repo, open a [Discussions Ideas](https://github.com/itsDNNS/tribu/discussions/categories/ideas) thread first.
 

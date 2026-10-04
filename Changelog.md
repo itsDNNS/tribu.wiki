@@ -11,6 +11,106 @@ For upgrade decisions, scan each release for:
 
 Current setup and operations docs live in [Self-Hosting](Self-Hosting), [Backup & Restore](Backup-&-Restore), [Troubleshooting](Troubleshooting), [Home Assistant](Home-Assistant), and [Shared Home Display](Shared-Home-Display).
 
+The entries below describe what changed at the time of each release. For how Tribu works today, use the topic pages linked from [Home](Home). Releases between v2026-04-30 and v2026-09-27 (v2026-05-11 to v2026-08-21) are listed only on [GitHub Releases](https://github.com/itsDNNS/tribu/releases).
+
+## Not yet released
+
+Changes on `main` after v2026-09-30 that are not part of a tagged release at the time of this update. Images tagged `latest` follow `main`.
+
+- **Family switch:** contacts and the quick-capture inbox no longer show late responses from the family you switched away from (#576).
+- **Missing texts:** the gifts overview, delete buttons, and the phone sync loading state showed raw text keys; they now read normally. Spanish "close" is corrected.
+
+## v2026-09-30
+
+### Highlights
+
+- **Contacts and birthdays in one place:** every person is a contact that carries the birthday and year. Coming birthdays on top, a contacts/birthdays filter, a detail pane, duplicate detection with merge, and CSV import that completes existing contacts (#571). See [Contacts and Birthdays](Contacts-and-Birthdays).
+- **Contacts linked to family members:** Tribu suggests linking a contact to the member it is; members' own birthdays now appear in the birthday list, on Today, displays, reminders, and search (#574).
+- **Gifts around people and occasions:** ideas hidden from the recipient, wishes for everyone including children, "I'll take care of it", occasions with optional budgets, product links that fill in name, picture, and price, and a reminder a week before a birthday without a gift (#575). See [Gifts](Gifts).
+- **Rewards with goals and praise:** stars from tasks and praise, a wish each person saves for, family goals everyone chips into, and praise with or without stars (#573). See [Rewards](Rewards).
+- **Recipes to cook from:** a cooking view with servings scaling and tick-off, and import from a recipe link (#564).
+- **Week at a glance:** the weekly plan becomes a day board to plan from; entries open where they come from, with **+** per day (#565, #566). See [Week at a Glance and School Timetables](Weekly-Plan-and-School-Timetables).
+- **School timetables show the plan first**, with editing behind **Edit** (#559).
+- **Shopping categories:** built-in categories in every language, a family-wide switch to turn categories off, and renaming or deleting your own categories (#563). The product catalog shows English names to readers of languages other than German (#567).
+- **Shared displays:** four layouts (Standard, Large bottom, Tall right, Timetable only), a week timetable card, a graphical layout editor, a theme choice (Dim at night, Always light, Always dark), and a full-screen timetable mode (#552, #560, #561).
+- **Share into Tribu:** the installed app can receive text and links from other apps where the platform supports share targets (#555).
+- **Tasks:** an **Every 2 weeks** repetition (#556).
+- **Phone sync:** incremental sync with sync tokens; alarms, links, and other details calendar apps add to events are kept; locations, multi-day, and counted events survive sync; contact edits made in Tribu reach phones (#569, #570).
+- **Sign-in page:** a calmer page with a preview of a day in Tribu, one demo button, and show/hide for the password (#572).
+- **Translations:** remaining English texts translated and mixed French rewritten (#558, #568).
+
+### Upgrade notes
+
+- Migrations `0069` to `0075` run on start.
+- `0069` removes saved dashboard layouts, and the `/nav/dashboard-layout` endpoints are gone (#557).
+- `0070` folds translated built-in shopping categories into one stored name per category.
+- `0072` turns stand-alone birthday entries into contacts.
+- Older images cannot start on a database migrated by this release, and these conversions cannot be undone. To go back to an earlier release, restore the backup taken before the update. See [Self-Hosting: Rolling back](Self-Hosting#rolling-back).
+- Webhooks: `birthday.created` is now sent only for birthdays created through the `/birthdays` API, not for contacts added in the web app.
+- Displays that used the earlier "Shows: timetable" setting continue as the **Timetable only** layout.
+
+## v2026-09-29
+
+### Highlights
+
+- **Today replaces the dashboard:** the family's day as one timeline with a now marker, overdue tasks folded under **Still open**, the week ahead, a person filter, and hints only when they help. Dashboard cards and layout editing are gone (#522, #524). See [Today and Navigation](Today-and-Navigation).
+- **Navigation in four areas:** Today, Plan, Lists, and Family, with a tab bar and **+** on phones, one header on every page, and settings and admin behind the avatar (#525, #526).
+- **One capture field:** **+** understands entries such as `Tomorrow 3 pm dentist Max` or `2 kg apples` and creates several entries at once (#521). See [Quick Capture and Activity](Quick-Capture-and-Activity).
+- **Children:** their own Today (#541), and suggestions that adults confirm (#540).
+- **Family hub:** everyone's day, the coming birthdays with gift ideas, and recent activity under **Family → Overview**; activity moved there (#533). Activity is phrased in the reader's language (#531).
+- **Family areas:** admins switch optional areas off for the whole family (#534).
+- **Settings in three levels:** this device, my account, and family, with a **Match device** appearance (#530). See [Settings and Administration](Settings-and-Administration).
+- **Tasks:** groups by due date, swipe to finish or postpone, Undo instead of confirmation, and "Done · next on …" for recurring tasks (#519, #546).
+- **Shopping:** compact rows by default, swipes, Undo instead of a delete confirmation, shopper presence ("Anna is shopping right now"), and items that say which recipe or meal they are for (#520, #538, #544, #548). One-time tips explain the swipes (#553).
+- **Offline check-offs:** shopping check-offs, finished tasks, and deleted tasks wait for the network and are sent once online, while the page stays open (#547).
+- **Calendar:** agenda under a week strip on phones and person chips (#527); events open their details over Today (#549). ICS import keeps changed occurrences and supports more repetition rules (#513).
+- **Meal plan:** the week as the content, an ingredient preview before adding to shopping, and suggestions from favourites and recent meals (#529, #545).
+- **Notifications:** **Done** and **Remind me in 1 hour** on reminders (#537), and meal reminders with **Add to list** (#551).
+- **PWA shortcuts:** Start shopping, New shopping item, New event, and Today (#536).
+- **Design tokens** drive colours, type, space, and radii; the Dark theme moves to a calmer neutral (#518). Plain page titles across the remaining pages (#542). Counted texts read correctly for one (#543).
+
+### Upgrade notes
+
+- Migrations `0062` to `0068` run on start. Going back to v2026-09-27 afterwards needs the backup taken before the update; see [Self-Hosting: Rolling back](Self-Hosting#rolling-back).
+- The dashboard and its customizable layout are replaced by Today. Saved layouts are no longer used.
+- Reminder language now follows each person's chosen language, which the web app saves to the account.
+
+## v2026-09-27.1
+
+- **Admin page with ad blockers:** the admin page stays visible when an ad blocker is active (#509).
+- No database migrations; v2026-09-27 and v2026-09-27.1 can be switched by changing the image tags.
+
+## v2026-09-27
+
+### Highlights
+
+- **Home Family Display 2.0:** a stage with clock, weather, Next up, and a timeline, plus rotating areas for meals, shopping, reminders, school, countdowns, stars, birthdays, people, and the week; times of day; offline copy on the device (#486). A stage editor and a family weather place replace the old presets and widget grid (#487, #506).
+- **E-ink frames without a browser** can fetch the display as a PNG at `/display/image.png` (#488). Tablet displays also show their pairing link as a **QR code** (#489).
+- **Displays explain loading problems** and retry every 15 seconds (#505).
+- **Server health:** **Manage your family → System** shows version, memory, and unexpected restarts; repeated crashes notify the instance admin (#501).
+- **Two backend workers** with Valkey, so one crash no longer takes Tribu down (#502).
+- **Photos:** profile pictures are stored and served in fitting sizes, and profile and shopping photos are stored without metadata such as the camera location (#492, #504).
+- **Image tags:** a new `stable` tag follows tagged releases only; versions and rollback are documented (#507). See [Self-Hosting: Image tags](Self-Hosting#image-tags).
+- **Shopping:** redesigned lists with tiles, product details and photos, favourites, Recent, shopping mode, and completed-shopping history (#473, #478).
+- **Calendar and planning:** dialog-based calendar with family colours, responsive planning, and agenda (#475, #479).
+- **Settings and admin:** refreshed settings overview and responsive family administration (#477, #480).
+- **Reminders:** calendar reminders are sent on time with high urgency, and Android notification icons are corrected (#471).
+- **Dashboard and phone sheets:** a refreshed family overview dashboard and redesigned **More** and **New** sheets on phones (#474, #483, #484). These were replaced by Today and the four-area navigation in v2026-09-29.
+- **Translations:** remaining phone navigation and planner texts are translated in all languages (#485).
+
+### Fixes
+
+- Leap-day birthdays no longer crash the family summary or displays (#490).
+- Displays with school timetables no longer exhaust backend memory (#491).
+- The misleading DAV storage folder warning at startup is gone; DAV data lives in the database (#500).
+
+### Upgrade notes
+
+- Migrations `0057` to `0061` run on start. Going back to an earlier release afterwards needs the backup taken before the update; see [Self-Hosting: Rolling back](Self-Hosting#rolling-back).
+- `0058` moves every display to the default stage layout; earlier display layouts are not kept.
+- `0061` converts stored profile and product photos in place and cannot be undone.
+- The backend now runs two workers when `REDIS_URL` is set, which needs more memory. Set `TRIBU_WORKERS=1` on very small machines.
+
 ## v2026-04-30 -- 2026-04-30
 
 ### Dashboard and daily flow

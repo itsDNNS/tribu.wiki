@@ -1,76 +1,56 @@
 # Getting Started
 
-Use this page when you are new to Tribu and want the shortest path from “what is this?” to a useful family setup.
+Use this page when you are new to Tribu and want the shortest path from "what is this?" to a useful family setup.
 
 ## What Tribu is for
 
 Tribu is a shared home base for a household. It keeps the everyday planning loop in one place:
 
-- calendar events and family routines
-- tasks and responsibility
-- shopping lists
-- contacts and birthdays
-- reminders and notifications
-- quick capture and household activity
-- rewards, meal planning, recipes, gifts, and templates
-- self-hosted operation with optional phone sync, Home Assistant, and wall display mode
+- **Today**: the family's day as one timeline
+- **Plan**: calendar, meal plan, recipes, school timetables, and the week at a glance
+- **Lists**: shopping, tasks, and templates
+- **Family**: the family overview, contacts and birthdays, rewards, and gifts
+- reminders, push notifications, and one **+** field to capture anything
+- self-hosted operation with optional phone sync, Home Assistant, and shared home displays
 
 ## Fastest way to explore
 
 1. Open Tribu.
-2. Click **Try demo** on the login page.
-3. Walk through the dashboard, calendar, tasks, shopping, contacts, rewards, and settings.
+2. Select **Try demo** on the sign-in page.
+3. Walk through Today, Plan, Lists, and Family.
 4. Decide whether you want to install it locally or on a server.
 
-Demo mode uses local sample data and does not require a backend.
+Demo mode uses local sample data and does not need a backend. A few features that need a server, such as school timetables, recipes, templates, and the capture field, are not available in the demo.
 
 ## First install path
 
 1. Follow [Self-Hosting](Self-Hosting) and start the Docker Compose stack.
-2. Open the frontend URL.
-3. Register the first account. The first user becomes the family admin.
-4. Create or review the family name.
-5. Add at least one item in each core area:
+2. Open the frontend URL. The setup wizard starts on a fresh installation.
+3. Choose **Start fresh**, or **Restore from backup** to bring back an existing Tribu. Restoring requires `SETUP_RESTORE_TOKEN` in `.env`; see [Backup & Restore](Backup-&-Restore#restore-through-the-setup-wizard).
+4. **Create your account**. The first user becomes the family admin and the instance admin.
+5. **Name your family**.
+6. Under **Preferences**, choose the appearance, the language, and which optional areas your family uses. You can change all of this later.
+7. Add at least one item in each core area:
    - one calendar event
    - one task
    - one shopping list item
    - one contact with a birthday
-6. Visit Settings and decide whether to enable:
+8. Invite the rest of the family under **Manage your family → Invitations**.
+9. Decide whether to set up:
    - phone sync
    - push notifications
+   - a shared home display
    - Home Assistant
-   - wall display mode
    - SSO
    - backups
 
-## Your family dashboard
+Today shows a **Setup** hint with the first-week checklist until it is done.
 
-The dashboard brings together the next event, today's overview, quick capture, tasks, meals, routines, birthdays, rewards, and recent household activity.
+## Find your way around
 
-- **Today's meals** reads the family meal plan. Open the card to plan meals; loading and connection errors are shown separately from an empty day. Meal illustrations represent meal slots, not the exact recipe.
-- **Tasks and daily routines** can be completed directly where your account has permission. Routine progress uses actual task completion, not sample counters.
-- **Customize layout** lets you reorder cards. Existing saved layouts are preserved. Resetting restores the current default arrangement.
-
-The dashboard adapts to phone, tablet, and desktop widths and supports light and dark themes. See [Quick Capture and Activity](Quick-Capture-and-Activity), [Tasks and Responsibilities](Tasks-and-Responsibilities), and [Meal Planning and Recipes](Meal-Planning-and-Recipes) for the underlying workflows.
-
-## Make Settings your own
-
-Settings starts with four cards. Change the theme, language, and first day of the week directly from the overview, or open a detail section for account, navigation, notifications, sync, integrations, and data controls. Use **All settings** to return to the overview, or the section selector to switch between details. Children and demo users see only the sections available to them.
-
-- **Compact view** reduces dashboard spacing. The choice is saved in this browser.
-- **Notification badge** shows or hides unread notification counts. It does not disable notifications or push delivery, and the choice is saved in this browser.
-- Existing account, security, export, and sync controls remain in their detail sections. Full backup administration remains an admin function.
-
-## Manage your family
-
-Family admins can open **Admin** for six sections: Members, Invitations, Displays, Single Sign-On, Backups, and Audit Log.
-
-- **Members:** search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation; child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. Name and email are shown read-only; this dialog does not edit them.
-- **Invitations:** create a link from **Invite** and filter existing invitations by status. Copy new links before leaving the section.
-- **Displays:** pair a shared screen or edit its existing layout and refresh settings. See [Shared Home Display](Shared-Home-Display).
-- **Audit Log:** search and filter loaded entries; use the load-more action for older activity.
-
-The overview shows member, admin, invitation, and display counts, with a retry action when summary data cannot be loaded. Member and display dialogs adapt to phone screens. Failed member saves keep the draft open so you can correct the problem and retry.
+- [Today and Navigation](Today-and-Navigation) explains the four areas, the header, Today, the children's Today, and the family overview.
+- [Quick Capture and Activity](Quick-Capture-and-Activity) explains the **+** field.
+- [Settings and Administration](Settings-and-Administration) explains the settings levels, family areas, and **Manage your family**.
 
 ## First-week checklist
 
@@ -82,16 +62,16 @@ The overview shows member, admin, invitation, and display counts, with a retry a
 | Day 4 | Enable backups and test downloading one archive |
 | Day 5 | Pair a shared display if you have a kitchen tablet or hallway screen |
 | Day 6 | Connect Home Assistant if you want sensors or automations |
-| Day 7 | Review what actually helped and clean up unused modules |
+| Day 7 | Review what actually helped and switch off areas you do not use |
 
 ## Recommended setup order
 
 1. **Core household data:** calendar, contacts, birthdays, tasks, shopping.
 2. **Confidence:** backups, update habit, reverse proxy, secure cookies.
-3. **Convenience:** phone sync, push notifications, quick capture.
-4. **Shared visibility:** wall display and dashboard layout.
+3. **Convenience:** phone sync, push notifications, installing the app.
+4. **Shared visibility:** a shared home display.
 5. **Integrations:** Home Assistant and webhooks.
-6. **Optional planning layers:** rewards, meal planning, recipes, gifts, templates.
+6. **Optional planning layers:** rewards, meal planning, recipes, gifts, school timetables, templates.
 
 ## When to ask for help
 
@@ -108,8 +88,8 @@ Never paste tokens, passwords, private URLs, real family data, or screenshots co
 ## Related pages
 
 - [Self-Hosting](Self-Hosting)
+- [Today and Navigation](Today-and-Navigation)
+- [Settings and Administration](Settings-and-Administration)
 - [Troubleshooting](Troubleshooting)
-- [Calendar and Events](Calendar-and-Events)
-- [Shopping Lists](Shopping-Lists)
 - [Shared Home Display](Shared-Home-Display)
 - [Home Assistant](Home-Assistant)

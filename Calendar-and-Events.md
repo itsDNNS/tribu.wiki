@@ -1,63 +1,105 @@
 # Calendar and Events
 
-Use the calendar for school events, appointments, training, routines, family plans, and anything that needs a date or time.
+Use the calendar for school events, appointments, training, routines, family plans, and anything that needs a date or time. The calendar lives under **Plan → Calendar**.
 
 ## What the calendar supports
 
-- responsive month and week views, plus a chronological agenda
+- an agenda under a week strip on phones; month, week, and agenda views on wide screens
 - event create, duplicate, edit, and delete
-- recurring events with RRULE-compatible rules
-- automatic family-member colors and manual event-color overrides
+- recurring events, including several weekdays per week and rules such as the 2nd Thursday of a month or the last Monday of May
+- multi-day and all-day events
+- automatic family-member colours and manual event-colour overrides
 - event locations and map links
 - curated family-friendly event icons
-- birthday indicators in the calendar
-- complete selected-day event cards on compact screens
-- centered desktop dialogs and bottom panels on phones
-- ICS import/export
+- birthday indicators
+- ICS import and export, and ICS feed subscriptions
 - CalDAV sync through [Phone Sync](Self-Hosting#phone-sync-caldav--carddav)
 
 ## Good first setup
 
 1. Add the next few real household events.
-2. Use categories and colors for quick scanning.
-3. Add event icons for common family events such as sports, dentist, school, music, swimming, errands, or travel.
-4. Add locations when the event requires leaving the house.
-5. Add recurring rules only for routines that are stable.
-6. Add contacts with birthdays so birthday indicators appear automatically.
+2. Use colours and icons for quick scanning, for example for sports, dentist, school, music, swimming, errands, or travel.
+3. Add locations when the event requires leaving the house.
+4. Add recurring rules only for routines that are stable.
+5. Add contacts with birthdays so birthday indicators appear automatically.
 
-## Navigating and editing
+## Navigating
 
-Switch between **Month**, **Week**, and **Agenda**, move to the previous or next period, or return to **Today**. Use **Choose date** to jump directly to a date. The calendar follows your week-start preference; faded days at the edges of the month remain usable. Member filters help focus on one person's events.
+**On a phone**, the calendar opens on the agenda under a week strip:
 
-The layout follows the available calendar width, not just the device type:
+- Swipe the strip, or use the arrows, to move by week. Each day in the strip shows dots for its events.
+- Pull the strip down, or use its **Month** toggle, to open the month. **Week** closes it again.
+- Select a day to jump the agenda to it. **Load another 14 days** extends the agenda.
 
-- In compact **Month**, all seven weekdays remain visible with colored event dots. Select a date to read its complete event cards below the grid.
-- In compact **Week**, select a day from the day strip. **One day** focuses on that date; **Whole week** lists the week vertically.
-- On wide screens, month and week retain their larger grids with event titles. Month view uses the complete week rows needed for that month.
-- **Agenda** groups events by date, starting at the selected day. **Load another 14 days** extends the range.
+**On wide screens**, switch between **Month**, **Week**, and **Agenda**. Month and week show event titles in their day cells; month uses as many full week rows as the month needs.
 
-Changing the window size preserves the selected date and an open form draft. Keyboard arrow navigation in the compact month can move across month boundaries.
+In every layout:
 
-Select a day to see its details, or select an event to inspect it. Creating and editing use a dialog with title, date, time, participants, location, color, and notes. New events start on the selected date. On phones, the editor opens as a bottom panel with a scrolling form and reachable actions. **More options** contains recurrence, an end date for multi-day events, all-day context, whole-family assignment, and event icons. A failed save leaves the draft open for correction or retry.
+- **Today** returns to the current day, and **Choose date** jumps to any date.
+- The person chips filter the calendar to one family member, or **All**.
+- The calendar follows your week-start setting in **Settings → This device**.
 
-Deletion requires confirmation. For a recurring event, choose whether to remove only the selected occurrence or the whole series. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
+The layout follows the width available to the calendar, not just the device type, so a tablet with an open sidebar can use the phone layout.
 
-## Family colors
+## Creating and editing
 
-New events use the assigned members' current profile colors by default. Events with several participants show a segmented accent, and whole-family assignments use all members. The member legend uses the same colors. Events with no known participants use the calendar's default color.
+Create events with **+** (in the phone tab bar, or **+ New** in the header on wide screens). The one-line field understands entries such as `Saturday 10 am football Lena`; see [Quick Capture and Activity](Quick-Capture-and-Activity). **Or use a form** opens the event editor.
 
-Choosing a color in the editor overrides automatic coloring for that event. Select **Family colors** to restore automatic coloring. Updating a member's profile color also updates the appearance of events that use automatic colors.
+The editor has a title, date, time, **Who is joining?**, **Location**, colour, and **Notes**. **More options** contains recurrence, an **End date** for multi-day events, all-day, **The whole family**, and event icons. On phones the editor opens as a bottom panel. A failed save keeps the draft open for correction or retry.
+
+Select an event to see its details. On Today, tapping an event opens the same details in place, with **Show in calendar**.
+
+Deletion requires confirmation. For a recurring event, choose **Only this event** or **All events**. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
+
+## Recurring events
+
+In **More options**, **Recurring** offers:
+
+- **Daily**
+- **Weekly** and **Every 2 weeks**, with **Repeat on** to choose several weekdays
+- **Monthly**, **Monthly on the same weekday** (for example the 2nd Thursday), and **Monthly on the last same weekday** (for example the last Friday)
+- **Yearly**, **Yearly on the same weekday** (for example the 4th Thursday of November), and **Yearly on the last same weekday** (for example the last Monday of May)
+
+**Repeat until** sets an end date, or choose **Forever**.
+
+## Family colours
+
+New events use the assigned members' current profile colours by default. Events with several participants show a segmented accent, and whole-family events use all members. Events with no known participants use the calendar's default colour.
+
+Choosing a colour in the editor overrides automatic colouring for that event. Select **Family colors** to restore automatic colouring. Changing a member's profile colour also updates events that use automatic colours.
 
 ## Duplicating an event
 
-Use **Duplicate event** on an event card when a new event should start with the same details.
+Use **Duplicate event** when a new event should start with the same details.
 
-1. Open the source event in the month or week view.
+1. Open the source event.
 2. Select **Duplicate event**.
-3. Adjust the prefilled title, date, time, location, assignment, color, or icon.
+3. Adjust the prefilled title, date, time, location, assignment, colour, or icon.
 4. Select **Save** to create the copy.
 
-Opening the duplicate form does not create an event. The new event is saved only after confirmation and remains independent from the source event. Imported calendar events can be used as templates, but the copy is created as a local Tribu event. Recurrence is not copied automatically.
+Opening the duplicate form does not create an event. The copy is independent from the source event. Imported events can be used as templates, but the copy is a local Tribu event. Recurrence is not copied.
+
+## Import, export, and feeds
+
+Adults find calendar import, export, and feeds under **Settings → Family → Data**:
+
+- **Import** reads an ICS file once. Re-importing the same file updates its events in place.
+- **Export** downloads the family calendar as ICS.
+- **Subscriptions** add an external ICS feed. **Subscribe / refresh feed** fetches a feed once. Feeds saved with **Save and refresh feed** appear under **Managed feeds**; the server refreshes active managed feeds about every six hours, and **Refresh** fetches one immediately.
+
+Feeds are one-way: changes in Tribu do not go back to the feed.
+
+What imports keep:
+
+- changed single occurrences of a recurring series, such as one moved or cancelled training
+- series that change from one date onward
+- weekly rules on several days, and monthly or yearly rules by weekday
+- series with a fixed number of occurrences, which end after the last one
+- multi-day all-day events, events that use a duration instead of an end time, and locations
+
+An event with a repetition rule Tribu cannot represent, such as every third week, is imported once without repetition and listed as a warning, instead of repeating on wrong dates.
+
+By default, feeds must use public addresses. Self-hosters can allow feeds on the local network with `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS`; see [Self-Hosting](Self-Hosting#optional).
 
 ## Phone sync expectations
 
@@ -66,8 +108,10 @@ Tribu supports CalDAV for calendar sync. Use a Personal Access Token as the DAV 
 Expected behavior:
 
 - events created in Tribu can appear in a compatible phone calendar
-- events created on a connected phone can sync back into Tribu when write scopes are enabled
-- one family has one calendar URL
+- events created on a connected phone sync back into Tribu when the token has write scopes
+- alarms, links, and other details a calendar app adds to an event are kept and come back to the phone; Tribu itself shows title, time, place, notes, and repetition
+- phones that support incremental sync only download what changed since their last sync
+- one family has one calendar
 - reverse proxy rules must forward `/dav` and `/.well-known/caldav`
 
 See [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav).
@@ -76,24 +120,30 @@ See [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav).
 
 ### Events do not appear on the phone
 
-- Check that the DAV URL is copied from **Settings > Phone sync**.
+- Check that the server URL is copied from **Settings → My account → Phone sync**.
 - Use your Tribu email as username and a Personal Access Token as password.
 - Confirm the token has `calendar:read` or `calendar:write` scopes.
 - Confirm your reverse proxy forwards `/dav` and `/.well-known/caldav` to the backend.
 
+### An imported feed shows warnings
+
+The feed contains repetition rules Tribu cannot represent. Those events are imported once, without repetition. Imported events are read-only in Tribu, so change the rule in the source calendar if you need it to repeat in Tribu.
+
 ### Calendar looks too busy
 
+- Use the person chips to look at one person.
 - Use icons only for event types that need fast recognition.
-- Keep colors consistent by category.
 - Prefer recurring events for stable routines, not temporary plans.
 
 ### Birthdays look different from events
 
-Birthdays come from the birthday/contact data model and are surfaced as calendar indicators. Normal events can use event icons and colors, but they remain calendar events.
+Birthdays come from contacts and member profiles and appear as calendar indicators. They are not calendar events. See [Contacts and Birthdays](Contacts-and-Birthdays).
 
 ## Related pages
 
+- [Today and Navigation](Today-and-Navigation)
 - [Contacts and Birthdays](Contacts-and-Birthdays)
+- [Week at a Glance and School Timetables](Weekly-Plan-and-School-Timetables)
 - [Notifications and Push](Notifications-and-Push)
 - [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav)
 - [Troubleshooting](Troubleshooting)

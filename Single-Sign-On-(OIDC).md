@@ -2,11 +2,11 @@
 
 Tribu supports OpenID Connect, so you can delegate authentication to an existing identity provider such as Authentik, Zitadel, Keycloak, or any other standards-compliant OIDC provider.
 
-Use this page for the SSO feature itself. For the main deployment flow, reverse proxy examples, backups, and phone sync, use the [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md).
+Use this page for the SSO feature itself. For the main deployment flow, reverse proxy examples, backups, and phone sync, use the [Self-Hosting Guide](Self-Hosting).
 
 ## What this feature does
 
-- adds a dedicated **Admin > Single Sign-On** section
+- adds a dedicated **Single Sign-On** section to **Manage your family**
 - supports **OIDC discovery** instead of provider-specific hardcoding
 - includes presets for **Authentik**, **Zitadel**, **Keycloak**, and a **Generic** fallback
 - can show an SSO button on the login page once the provider is fully configured
@@ -36,7 +36,7 @@ The `email` and `email_verified` claims are important because Tribu only links a
 
 ## 2. Enable SSO in Tribu
 
-Sign in as an admin and open **Admin > Single Sign-On**.
+Sign in as the instance admin (the first registered owner account) and open **Manage your family → Single Sign-On**, from the account menu behind your avatar or from **Settings → Family → Single Sign-On**.
 
 Fill in these fields:
 
@@ -69,9 +69,9 @@ If **Allow new accounts via SSO** is enabled, invite links can carry a new famil
 
 Typical flow:
 
-1. Admin creates an invitation in **Admin > Invitations**
+1. Admin creates an invitation in **Manage your family → Invitations**
 2. New user opens the invitation link
-3. User clicks **Continue with SSO**
+3. User selects the SSO button, for example **Continue with Authentik**
 4. Tribu carries the invite token through the OIDC flow
 5. After the callback, Tribu creates the new account, applies the invitation preset, and signs the user in
 
@@ -110,7 +110,7 @@ That follows the same trust model as `JWT_SECRET` in your `.env` file:
 
 Check all of the following:
 
-- OIDC is enabled in **Admin > Single Sign-On**
+- OIDC is enabled in **Manage your family → Single Sign-On**
 - issuer URL, client ID, and client secret are set
 - discovery succeeds
 - the login page is reloaded after saving
@@ -196,6 +196,6 @@ Use a Web application and enable PKCE.
 
 ## Related docs
 
-- [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md#single-sign-on-oidc)
+- [Self-Hosting Guide](Self-Hosting#single-sign-on-oidc)
 - [Architecture](Architecture)
 - [Home](Home)

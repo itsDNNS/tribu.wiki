@@ -1,0 +1,91 @@
+# Settings and Administration
+
+Open **Settings** from the account menu behind your avatar. Settings are grouped by who they affect: this device, your account, or the whole family. Each row says what it changes.
+
+## Settings levels
+
+### This device
+
+Applies only to the browser or installed app you are using:
+
+- **Appearance**: **Match device** (follows the device's light or dark mode), **Light**, **Dark**, or **Midnight Glass**
+- **Language**: the interface language; it is also saved to your account so reminders reach you in this language
+- **Week starts on**: Monday or Sunday
+- **Compact view**: a little less spacing on Today
+- **Notification badge**: shows or hides the unread count on the bell; it does not turn notifications off
+
+### My account
+
+Applies to you on all your devices:
+
+- **Account**: profile, personal colour, profile picture, and security
+- **Notifications**: reminders, quiet hours, and browser push. See [Notifications and Push](Notifications-and-Push).
+- **Navigation**: the order of the pages within each area
+- **Phone sync** and **API Tokens**: see [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav). Not shown to children.
+
+### Family
+
+Applies to everyone in the current family. What you see depends on your role:
+
+| Row | Who sees it | What it opens |
+|-----|-------------|---------------|
+| **Members** | family admins | Manage your family → Members |
+| **Your family** | other members | Contacts |
+| **Areas** | family admins | which optional areas the family uses |
+| **Data** | adults | calendar and contact import, export, and feeds |
+| **Store searches** | adults | retailer search links for the shopping list |
+| **Displays**, **Single Sign-On**, **Backups**, **System** | family admins | the matching section of Manage your family |
+| **Automation Webhooks** | adults | [Webhooks](Webhooks) |
+| **Household notifications** | family admins | external notification destinations |
+| **Audit Log** | family admins | Manage your family → Audit Log |
+
+**About & Support** shows the running version, help links, and the people behind Tribu.
+
+Open a row with **Open**. In a detail page, **All settings** returns to the overview and the section menu switches between details. The demo shows a reduced set of settings.
+
+## Areas
+
+Family admins choose which optional areas the family uses under **Settings → Family → Areas**. The same switches appear in the setup wizard.
+
+Optional areas: **Week at a glance**, **Meal plan**, **Recipes**, **School timetables**, **Templates**, **Rewards**, and **Gifts**.
+
+When an area is off:
+
+- it disappears for the whole family from navigation, search, and the **+** forms
+- the family overview drops stars or gift ideas that belong to it
+- a bookmark to the area opens Today instead
+- its content is kept and comes back when the area is switched on again
+
+## Manage your family
+
+Family admins open **Manage your family** from the account menu, or from a family admin row in Settings. It has seven sections: **Members**, **Invitations**, **Displays**, **Single Sign-On**, **Backups**, **System**, and **Audit Log**.
+
+- **Members**: search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation. Child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. Name and email are set when an account is created and cannot be changed afterwards, so the dialog shows them read-only. A failed save keeps the draft open so you can retry.
+- **Invitations**: create a link and filter existing invitations by status. Copy a new link before leaving the section.
+- **Displays**: pair and configure shared screens. See [Shared Home Display](Shared-Home-Display).
+- **Single Sign-On**: see [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29).
+- **Backups**: see [Backup & Restore](Backup-&-Restore).
+- **System**: server health. See [System health](#system-health).
+- **Audit Log**: search and filter loaded entries; load more for older activity.
+
+The overview shows member, admin, invitation, and display counts, with a retry action when they cannot be loaded.
+
+Some sections affect the whole server, not just one family. **Single Sign-On**, **Backups**, **System**, and the server address setting under **Invitations** need the instance admin, which is the first registered owner account and a family admin.
+
+## System health
+
+**Manage your family → System** shows how the backend is doing:
+
+- **Version**: the running backend version and when it started
+- **Memory**: memory use of the backend against the container limit, if one is set
+- **Unexpected restarts**: backend processes that stopped without shutting down in the last 7 days, for example after running out of memory
+
+When the backend crashes three times within an hour, the instance admin gets a notification, and a push message if push is enabled. This happens at most once every six hours. The backend log shows the cause; see [Self-Hosting: Server health](Self-Hosting#server-health).
+
+## Related pages
+
+- [Today and Navigation](Today-and-Navigation)
+- [Getting Started](Getting-Started)
+- [Notifications and Push](Notifications-and-Push)
+- [Shared Home Display](Shared-Home-Display)
+- [Self-Hosting](Self-Hosting)

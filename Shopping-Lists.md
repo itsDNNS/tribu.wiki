@@ -1,44 +1,74 @@
 # Shopping Lists
 
-Use shopping lists for shared grocery and household purchases that stay in sync while family members are in different places.
+Use shopping lists for shared grocery and household purchases that stay in sync while family members are in different places. Shopping lives under **Lists → Shopping**.
 
 ## Start a shopping list
 
 1. Create a main grocery list. Add another only when it has a clear purpose, such as pharmacy or school supplies.
-2. Add products through quick add, the catalog, favorites, or recent purchases. Quick add understands quantities such as `2 kg Äpfel` and `½ l Milch`.
-3. Tap a product tile to check it off. Checked products move into **Already in the basket**, newest first. Tap again to return one to the open list.
-4. Use **Undo** within six seconds after a status change if needed. Switching lists or families, removing a product, completing a trip, or a conflicting update invalidates the previous Undo; it must not overwrite someone else's newer change.
-5. Complete the trip to move checked products into history without losing their details. **Recent** restores a purchased product from the selected list with its saved details. Ordinary quick add and templates do not reuse archived products. Clearing the current basket leaves completed-trip history intact.
+2. Add products through quick add, the catalog, favourites, or **Recent**. Quick add understands quantities such as `2 kg apples` and `½ l Milch`. You can also add from **+** anywhere in the app.
+3. Tap a product to check it off. Checked products move into **Already in the basket**, newest first. Tap again to put one back on the list.
+4. Use **Undo** within six seconds after a status change if needed. Switching lists or families, removing a product, completing shopping, or a conflicting update from someone else makes that Undo unavailable, so it never overwrites a newer change.
+5. Select **Complete shopping** to move checked products into history without losing their details. **Recent** restores a purchased product from the selected list with its saved details. Ordinary quick add and templates do not reuse archived products.
 
-## Product details and categories
+## Rows, tiles, and swipes
 
-Open the three-dot button or long-press a product to edit its name, quantity, unit, category, note, photo, urgency, or destination list. An edit and move are saved together. Adults can also delete products from their details.
+Lists show compact rows by default, grouped by category. Switch to illustrated tiles with the **Tile view** button above the list, and back with **List view**. The choice is saved in this browser.
 
-Category suggestions use the family's existing vocabulary. Matching ignores capitalization and surrounding spaces, so variants such as `Dairy` and ` dairy ` use the existing spelling. Older category values are grouped without silently rewriting them. Categories without open products are hidden. Save a department order for each list to match your usual route through the shop.
+In the list view on a touch screen:
 
-Photos may be JPEG, PNG, or WebP. The browser resizes uploads up to 5 MB; the stored photo is limited to 700,000 characters. Product details and history are stored in the family database and require the existing family access permissions. They are not public image links.
+- swipe a row to the right to put it **Into the basket**, or **Back on the list**
+- swipe a row to the left to remove it; **Undo** brings it back within six seconds
+- press and hold a row to open its details
 
-## Views and shopping mode
+A one-time tip explains the swipes; select **Got it** to hide it on this device. Swipes are off in shopping mode and for children.
 
-- Switch between illustrated tiles and a compact list.
-- Use **Shopping mode** to focus on the checklist and hide normal app navigation. Exit it to return to the regular shopping screen.
-- Each list stores its own icon and department order.
-- Favorites and display preferences stay in the current browser, scoped to the signed-in family and user. They are not synchronized account settings.
-- The bundled product catalog uses German product names. New interface copy is available in German and English, with English fallback where a translation is not yet available.
+Removing a product no longer asks for confirmation. It disappears at once with **Undo** and is deleted on the server when the undo time has passed.
 
-Children can check and uncheck current products but cannot edit details, manage lists, complete a trip, or restore history.
+## Shopping mode
 
-## Recipes, templates, and sharing
+Select **Go shopping** to focus on the checklist. A **Shopping mode** banner shows the list and how many items are still to buy, and the screen stays on where the browser allows it. **Finish** returns to the regular page.
 
-The recipe card matches today's planned meal name to a family recipe. Select the ingredients to add; ingredients already on the list, including products in the basket, start deselected. You can change the selection before submitting.
+While you are in shopping mode, the rest of the family sees **Anna is shopping right now** on the list and in Today's shopping hint, with your name instead of Anna. **Finish**, leaving the Shopping page, or **Complete shopping** ends it, and it ends by itself after three hours.
 
-Shopping templates remain available from list options. Quick Capture and recipe/meal-plan actions can also add products to a list.
+Today also offers **Start shopping** in the afternoon and on Saturdays when the list has open items. The installed app's **Start shopping** shortcut opens shopping mode directly.
+
+## Product details
+
+Open the three-dot button or long-press a product to edit its name, quantity, unit, category, note, photo, urgency, or destination list. An edit and a move are saved together. Adults can also delete products from their details.
+
+Products added from a recipe or a meal say what they are for, for example **for Pancakes, Lasagne**. Restoring a bought product from **Recent** starts without that note.
+
+Photos may be JPEG, PNG, or WebP up to 5 MB. Tribu stores them as WebP of at most 1024 pixels on the longest side, upright and without metadata such as the camera location. Product details and history are stored in the family database and need the usual family access. They are not public image links.
+
+## Categories
+
+Adults select **Categories** above the list to manage how the family sorts products:
+
+- **Sort by category**: switch off to show every list as one flat list without category fields and filters, for the whole family. Products keep their categories for later.
+- **Your own categories**: rename a category (renaming to an existing name merges both), or delete it (its products move to **Other**).
+- the order of the departments for this list, to match your route through the shop
+
+Built-in categories, such as **Fruit & vegetables** or **Chilled**, appear in each reader's language and are stored once, so they do not grow per language. Categories without open products are hidden.
+
+## Catalog and language
+
+The bundled product catalog shows product names in German to German readers and in English to everyone else. Quick add and **+** understand either language, for example `Milch` or `Milk`. Your own products and categories keep the names you gave them.
+
+Favourites and the tile or list choice stay in the current browser, scoped to the signed-in family and user. They are not synchronized account settings.
+
+## Recipes, meals, templates, and sharing
+
+The recipe card on the shopping page matches today's planned meal name to a family recipe. Select the ingredients to add; ingredients already on the list, including products in the basket, start deselected.
+
+Recipes, the meal plan's **This week's ingredients**, and meal reminders can also add products. See [Meal Planning and Recipes](Meal-Planning-and-Recipes).
+
+Shopping templates remain available from **List options**.
 
 **Share list** copies or downloads a text snapshot of the open products. It is not a live public link and does not grant access to the family account. Share the snapshot only with the intended recipient.
 
 ## Store searches
 
-Adults can configure retailer searches under **Settings → Everything in its place → Store searches**. Each entry needs a store name and an address containing the literal `{query}` placeholder.
+Adults can configure retailer searches under **Settings → Family → Store searches**. Each entry needs a store name and an address containing the literal `{query}` placeholder.
 
 1. Open the retailer website and search for an item.
 2. Copy the resulting address.
@@ -49,20 +79,22 @@ Open a product's details to use **Search online**. The picker shows the store na
 
 Store searches are adult-only. Children do not see the settings or receive store-link data.
 
-## Real-time sync and notifications
+## Live sync, offline check-offs, and notifications
 
-HTTP mutations are the source of truth. WebSocket messages update other connected family clients. The connection indicator reflects the actual live connection; demo mode remains local. If live updates are unavailable, reload to check the saved HTTP state.
+Saved changes reach other family devices live over a WebSocket connection. The demo stays local. If live updates are unavailable, reload to see the saved state.
 
-Household admins can opt notification destinations into shopping updates from **Settings → Everything in its place → Household notifications**:
+Checking off a product without a network keeps it checked on screen, shows **Waiting for network**, and sends it once the connection is back. Keep Tribu open until then. Other changes, such as adding, editing, or removing products, need a connection. See [Install Tribu as an App: Offline behavior](Install-Tribu-as-a-PWA#offline-behavior).
+
+Household admins can send shopping updates to notification destinations from **Settings → Family → Household notifications**:
 
 - **Shopping list changed** covers list-level changes.
 - **Shopping item changed** covers item-level changes such as add, update, check, uncheck, archive, restore, and delete.
 
 Messages are sent after the shopping change is saved. An unavailable external service does not undo the saved change. Quiet hours suppress destination sends only when all household members are in quiet hours.
 
-## Upgrading
+## Children
 
-This shopping update requires Alembic migration `0057_shopping_visual_details`. Run the normal database migration before serving the updated API. Existing lists and products receive compatible defaults. Keep a backup before upgrading; downgrading removes the new metadata and history flags.
+Children can check and uncheck current products but cannot edit details, manage lists or categories, complete shopping, or restore history. They can suggest a product through **+**; an adult confirms it.
 
 ## Troubleshooting
 
@@ -72,13 +104,17 @@ This shopping update requires Alembic migration `0057_shopping_visual_details`. 
 - Check that the reverse proxy forwards `/ws/*` with WebSocket upgrade headers.
 - Reload the second device to verify the saved data.
 
-### A child cannot edit details or complete a trip
+### A check-off shows Waiting for network
+
+The device has no connection to Tribu. It is sent automatically when the connection returns while Tribu stays open. If you closed Tribu in between, check the product again.
+
+### A child cannot edit details or complete shopping
 
 This is expected. Child accounts have check-only shopping access.
 
-### A favorite does not appear on another browser
+### A favourite does not appear on another browser
 
-Favorites and display preferences are browser-local. Shared product data, notes, photos, and history are stored in the family database.
+Favourites and display preferences are browser-local. Shared product data, notes, photos, and history are stored in the family database.
 
 ## Related pages
 

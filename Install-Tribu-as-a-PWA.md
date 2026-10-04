@@ -1,8 +1,10 @@
 # Install Tribu as an App
 
-Tribu is a Progressive Web App. You can install it from the browser and use it from the home screen without waiting for a separate Android or iOS app.
+Tribu is a Progressive Web App (PWA). You can install it from the browser and use it from the home screen.
 
 Use this guide when you want the everyday Tribu experience on a phone, tablet, kitchen device, or desktop launcher.
+
+This wiki covers the self-hosted backend, the web app, and this installable PWA. It does not describe or promise a native app.
 
 ---
 
@@ -12,18 +14,17 @@ Installed Tribu opens in a focused app window and keeps the same self-hosted ser
 
 Good fits:
 
-- quick access to the family dashboard
-- calendar, tasks, shopping, contacts, rewards, meals, recipes, and gifts
+- quick access to Today, the calendar, lists, and the family areas
+- home screen shortcuts for shopping and new entries
+- sharing text and links from other apps into Tribu, where the platform supports it
 - browser push notifications when your server and browser support them
-- a clear offline/update banner when connectivity or app version changes
-- one shared web codebase across Android, iOS, desktop, and tablets
+- shopping check-offs and finished or deleted tasks that wait for the network while the app stays open
 
-Not the same as a native app yet:
+Limits:
 
-- there is no app-store package
-- background sync is browser-dependent
-- full offline editing is not promised yet
-- iOS installation and push behavior depends on Safari and the installed home-screen app mode
+- no background sync and no full offline editing; see [Offline behavior](#offline-behavior)
+- shortcuts, sharing into Tribu, and push depend on the browser and operating system
+- iOS installation and push depend on Safari and the installed Home Screen app
 
 ---
 
@@ -35,7 +36,7 @@ Chrome and many Chromium-based Android browsers support PWA installation.
 2. Sign in normally.
 3. If Chrome offers **Install app**, use it.
 4. If no banner appears, open the browser menu and choose **Add to Home screen** or **Install app**.
-5. Launch Tribu from the new home-screen icon.
+5. Launch Tribu from the new home screen icon.
 
 Tips:
 
@@ -53,19 +54,19 @@ Safari installs PWAs manually through the share sheet.
 2. Tap **Share**.
 3. Choose **Add to Home Screen**.
 4. Confirm the name and tap **Add**.
-5. Open Tribu from the home-screen icon.
+5. Open Tribu from the home screen icon.
 
 Notes for iOS:
 
 - The Chromium-style install prompt is not available on iOS.
-- Push notifications require a supported iOS/iPadOS version and the installed home-screen web app.
+- Push notifications require a supported iOS or iPadOS version and the installed Home Screen web app.
 - iOS may reclaim local browser storage under pressure, so do not treat the device as the only copy of important family data.
 
 ---
 
 ## Install on desktop
 
-Chrome, Edge and some other desktop browsers can install Tribu.
+Chrome, Edge, and some other desktop browsers can install Tribu.
 
 1. Open your Tribu URL.
 2. Use the browser install icon in the address bar, or open the browser menu.
@@ -76,48 +77,73 @@ Chrome, Edge and some other desktop browsers can install Tribu.
 
 ## Navigation on a phone
 
-The mobile navigation offers **Home**, **Calendar**, **New**, **Shopping**, and **More**. **More** opens the other areas and keeps family switching, theme, notifications, sign-out, and dashboard customization accessible. The header also provides search and a menu button. Task and shopping counters remain visible in the menu; unread notifications also appear on the menu entry points unless notification badges are disabled in your preferences.
+The tab bar at the bottom shows **Today**, **Plan**, **+**, **Lists**, and **Family**. An area opens the page you used last; switch between its pages with the chips below the header. Your avatar in the header opens the account menu with **Settings**, family switching, dark mode, and **Log out**. See [Today and Navigation](Today-and-Navigation).
 
-**New** provides quick entry points for events, tasks, shopping, and meals. Child accounts retain their existing restrictions and cannot use quick creation. Shopping uses its own navigation and focused trip mode rather than showing a second navigation bar.
+**+** opens the capture sheet. Children get **Suggest something** instead.
 
-Calendar, weekly, and meal planning adapt to the width available to their content. A tablet with its sidebar open can therefore use the compact planner even when the app itself uses desktop navigation. Phone forms open as bottom panels; wide-screen forms remain centered.
+Calendar, Week at a glance, and the meal plan adapt to the width available to their content. A tablet with an open sidebar can therefore use the phone layout. Phone forms open as bottom panels; wide-screen forms stay centered.
+
+---
+
+## Shortcuts and sharing
+
+### Home screen shortcuts
+
+Where the browser and operating system support app shortcuts, for example a long press on the app icon of a Chrome-installed app on Android, the installed app offers:
+
+- **Start shopping**: opens the shopping list in shopping mode
+- **New shopping item**: opens **+** with shopping selected
+- **New event**: opens **+** with an event selected
+- **Today**: opens Today
+
+The shortcut runs once the family has loaded. For children, the **New** shortcuts only open the app.
+
+### Share into Tribu
+
+The installed app registers as a share target. Where the platform supports this, Tribu appears in the system share sheet of other apps. Sharing text or a link opens **+** with the shared title, text, and link filled in, up to 2000 characters. Children get the text in their suggestion sheet.
+
+Support depends on the browser and the operating system:
+
+- On Android, it works for Tribu installed from Chrome or another Chromium-based browser that supports share targets.
+- Safari, on iPhone, iPad, and Mac, and Firefox do not support share targets for installed web apps.
+- On desktop, availability depends on the browser and on whether the operating system offers a share sheet for installed apps. Install Tribu from a supporting Chromium-based browser to try it.
+
+For current browser details, see MDN's [share_target compatibility table](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/share_target#browser_compatibility). If Tribu does not appear in the share sheet, copy the text and paste it into **+**.
 
 ---
 
 ## Offline behavior
 
-Tribu includes an offline fallback and connection status banners, but the current PWA should be treated as **online-first**.
+Tribu is **online-first**. It keeps a few actions working through short connection drops, but it is not an offline app.
 
-What to expect today:
+What works without a network:
 
-- The app shell and offline page can load when the network drops.
-- The app shows an offline banner when the browser reports no connectivity.
-- It shows a back-online banner when the browser reconnects.
-- Data already visible in the current session may remain visible while the page stays open.
-- Some actions require the server and will fail or wait until connectivity returns.
+- The app shell and an offline page load when the network drops.
+- Data already visible in the open page stays visible.
+- **Checking off a shopping product** and **finishing a task** stay done on screen, show **Waiting for network**, and are sent automatically once the connection is back.
+- **Deleting a task** also waits for the network after its six-second undo time. The task stays hidden, but there is no **Waiting for network** marker for it.
+- An offline banner appears after a few seconds without a connection, so a short dropout stays quiet. **Back online** follows when the connection returns.
 
-What is not promised yet:
+Limits:
 
-- full offline editing
-- guaranteed offline access to all family data
-- conflict resolution for edits made by several family members while offline
-- background sync across all browsers
+- Waiting actions live in the open page. Keep Tribu open until it reconnects. If you close the app or reload the page first, they are not sent: check the item again, finish the task again, or delete the task again.
+- Only these actions wait. Everything else, including adding or editing tasks, events, and shopping products, and removing shopping products, needs a connection and does not wait for it.
+- A server that answers with an error does not count as offline; the action fails right away.
+- There is no background sync, no full offline copy of family data, and no conflict resolution for edits several people make while offline.
 
-If offline-first behavior becomes a priority, it should be implemented with explicit local storage, sync state, retry handling, conflict handling, and private data cleanup on logout.
+The [Shared Home Display](Shared-Home-Display) keeps its own offline copy of the last family day.
 
 ---
 
 ## Updates
 
-When a new Tribu version is available, the PWA can show an update banner.
-
-Recommended behavior:
+When a new Tribu version is available, the app shows **New version available** with **Update**.
 
 1. Finish the current action if you are editing something.
-2. Tap the update action in the banner.
+2. Select **Update**.
 3. The app reloads into the newer version.
 
-If something looks stale after a server update, close all Tribu tabs/windows and reopen the installed app.
+If something looks stale after a server update, close all Tribu tabs and windows and reopen the installed app.
 
 ---
 
@@ -127,24 +153,17 @@ Browser push needs three things:
 
 1. A browser and platform that supports Web Push.
 2. Server-side push configuration, including VAPID settings.
-3. User permission for notifications on the current device/browser.
+3. User permission for notifications on the current device and browser.
 
-See [Notifications and Push](Notifications-and-Push) for setup and troubleshooting.
+See [Notifications and Push](Notifications-and-Push) for setup, reminder buttons, and troubleshooting.
 
-Good notification use cases:
-
-- event reminders
-- tasks assigned to you
-- due or overdue household work
-- important family updates
-
-Avoid noisy notifications for every small shopping-list or activity change. Lock screens are visible to people nearby, so notification text should stay useful but conservative.
+Lock screens are visible to people nearby, so keep notification categories conservative.
 
 ---
 
 ## Shared home displays are different
 
-The [Shared Home Display](Shared-Home-Display) is intentionally isolated from normal personal-session PWA behavior.
+The [Shared Home Display](Shared-Home-Display) is intentionally isolated from normal personal-session PWA behavior. It installs as its own full-screen app from the display page.
 
 A kitchen tablet or wall display should use display pairing, not a parent account left signed in. Display routes avoid the normal personal app bootstrap so they do not accidentally load user sessions, notifications, or private account state.
 
@@ -159,6 +178,11 @@ A kitchen tablet or wall display should use display pairing, not a parent accoun
 - On iOS, use Safari and the Share menu.
 - Make sure the browser supports PWA installation.
 
+### Shortcuts or sharing do not appear
+
+- Check that your platform supports app shortcuts and share targets for installed web apps.
+- Browsers pick up shortcut and share changes from the app manifest at their own pace. Reinstalling the app can help.
+
 ### The installed app opens the wrong server
 
 - Remove the installed app icon.
@@ -169,7 +193,7 @@ A kitchen tablet or wall display should use display pairing, not a parent accoun
 
 - Confirm the server has Web Push configured.
 - Check browser notification permissions.
-- On iOS, confirm you are using the installed home-screen app on a supported version.
+- On iOS, confirm you are using the installed Home Screen app on a supported version.
 - See [Notifications and Push](Notifications-and-Push) and [Troubleshooting](Troubleshooting).
 
 ### The app says I am offline but the network works elsewhere

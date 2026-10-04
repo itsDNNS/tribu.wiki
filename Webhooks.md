@@ -2,9 +2,11 @@
 
 Webhooks let Tribu notify another system when selected household events happen.
 
+Adults manage webhooks under **Settings → Family → Automation Webhooks**. Children do not see this section.
+
 ## What webhooks support
 
-- admin-managed webhook endpoints
+- adult-managed webhook endpoints
 - event subscriptions
 - test deliveries
 - delivery status
@@ -14,7 +16,7 @@ Webhooks let Tribu notify another system when selected household events happen.
 ## Recommended setup
 
 1. Create a receiving endpoint in the target system.
-2. Create a webhook endpoint in Tribu.
+2. Create a webhook endpoint in Tribu with **Add webhook**.
 3. Subscribe only to the events you need.
 4. Send a test delivery.
 5. Check delivery status in Tribu and logs in the receiving system.
@@ -45,6 +47,10 @@ See [Home Assistant](Home-Assistant) for the package path.
 - Confirm TLS certificates are valid if using HTTPS.
 - Confirm the receiving system expects the method and payload Tribu sends.
 - Check whether a reverse proxy or firewall blocks the request.
+
+### A birthday event does not arrive
+
+`birthday.created` is sent only when a client creates a birthday through the `/birthdays` API. Adding a contact with a birthday in the web app does not send it.
 
 ### Events arrive too often
 

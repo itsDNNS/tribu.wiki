@@ -10,6 +10,14 @@ Templates and the setup checklist help a new household get useful data into Trib
 - common starter items and routines
 - progress-oriented onboarding
 
+## Where to find them
+
+- **Setup checklist:** Today shows a **Setup** hint, such as **Setup: 2 of 5 done**, until the first-week checklist is finished or dismissed. Select **Continue** to see the steps. Children do not see it.
+- **Templates:** **Lists → Templates**, with **New template** beside the title. Templates are for adults and are not available in the demo.
+- **Shopping templates:** in the list options on the Shopping page.
+
+A family admin can switch the Templates area off under [Settings → Family → Areas](Settings-and-Administration#areas).
+
 ## Good first setup
 
 1. Use the setup checklist after the first admin account is created.

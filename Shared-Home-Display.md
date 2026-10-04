@@ -1,6 +1,6 @@
 # Shared Home Display
 
-Tribu can run on a kitchen tablet, hallway screen, office display, or wall-mounted dashboard without signing in as a real family member.
+Tribu can run on a kitchen tablet, hallway screen, wall display, or e-ink frame without signing in as a real family member.
 
 This mode is built for shared household spaces where anyone nearby can see the screen. The display is treated as a **device identity**, not as a user account.
 
@@ -21,19 +21,47 @@ Shared Home Display solves that by pairing the tablet as its own display device.
 
 ---
 
-## What the display can show
+## What the display shows
 
-The display dashboard is meant for glanceable, household-safe information, for example:
+Every display uses the same layout, called the stage:
 
-- today's family overview
-- upcoming calendar events
-- open household tasks
-- upcoming birthdays
-- family member display names
-- read-only household context that helps everyone know what is happening next
-- display-safe layout presets for tablet or e-ink style screens
+- **Fixed parts** stay in place so the screen can be read in passing: the clock and date, a greeting for the time of day, today's weather, **Next up** (the current or next event with who, when, and where), and a **timeline** with one lane per person.
+- **Rotating areas** show one card at a time.
 
-The exact layout can evolve, but the boundary is intentional: this is a calm public dashboard, not the full logged-in app.
+Cards for the areas on the right:
+
+| Card | Shows |
+|------|-------|
+| **Meals** | today's planned meals, tomorrow's in the evening |
+| **Shopping list** | unchecked items across lists |
+| **Weather today** | the next hours and the first likely rain |
+| **Don't forget** | one-off tasks that are overdue or due today or tomorrow; in the evening also routines that are still open |
+| **Timetable (today)** | today's lessons with the current one marked, tomorrow's in the evening |
+| **Coming up** | countdowns to birthdays and all-day events in the next 60 days |
+| **Stars** | reward balances and the next reward for each child |
+| **Birthdays** | birthdays in the next four weeks |
+
+Cards for the wide area at the bottom: **People** (what is next for each person, and their routine progress or due tasks) and **This week**. The **Large bottom** layout adds **Timetable (week)**.
+
+### Layouts
+
+| Layout | What it does |
+|--------|--------------|
+| **Standard** | the stage as described above |
+| **Large bottom** | the timeline makes room for a large bottom area, big enough for the week's timetable |
+| **Tall right** | one tall area on the right instead of two, good for long lists |
+| **Timetable only** | one school timetable fills the whole screen |
+
+With **Large bottom**, **Keep the timetable up in the morning** shows only the week's timetable in the large area on school days between two times (default 06:30 to 08:00).
+
+### Times of day
+
+| Part | Default | What changes |
+|------|---------|--------------|
+| Morning | 05:30 to 09:00 | greeting and a focus on heading out |
+| Day | 09:00 to 18:00 | today's plan |
+| Evening | 18:00 to 22:00 | Next up, timeline, meals, and school look at tomorrow |
+| Night | from 22:00 | like the evening, dimmed when the theme is **Dim at night** |
 
 ---
 
@@ -46,11 +74,13 @@ It does not expose:
 - email addresses
 - user IDs
 - user roles or admin flags
-- profile/settings flows
+- profile and settings flows
 - notification center content
 - calendar source URLs
 - assignment internals and private metadata
 - a normal authenticated app shell
+
+People are referenced by their position in the member list. Profile pictures are sent as small 192 px images without camera metadata.
 
 The display route also avoids the normal `/auth/me` and `/families/me` bootstrap calls, so a browser that happens to have a user session cookie does not silently fall back to that account.
 
@@ -64,30 +94,78 @@ Display opens /display -> display token auth -> read-only household dashboard
 Admin revokes display -> token rejected -> display stops authenticating
 ```
 
-## How pairing works
+## Pair a display
 
 1. Sign in as a family admin.
-2. Open **Admin → Displays**.
-3. Create a new display device, for example `Kitchen Tablet` or `Hallway Display`.
-4. Copy the one-time pairing link.
-5. Open that link on the tablet or wall display.
-6. The display stores the device token locally and removes the token from the visible URL.
-7. The tablet can now open `/display` directly.
+2. Open **Manage your family → Displays**, from the account menu behind your avatar or from **Settings → Family → Displays**.
+3. Select **Add display**, enter a **Display name** such as `Kitchen Tablet`, and choose the **Display mode**: **Tablet** or **E-Ink**.
+4. Copy the pairing link. It is shown only once.
+5. Open that link on the display device. The device stores the token locally and removes it from the visible address.
+6. Install the page as an app from the browser menu (**Install app** or **Add to Home screen**) so it opens full screen straight into `/display`.
 
-The token is only shown once when the display device is created. If it is lost, create a new display device and remove the old one.
+For tablet displays, the confirmation also shows the link as a QR code. Its hint mentions a Tribu app; this wiki does not cover any native app. On a tablet browser, open the pairing link directly.
+
+For e-ink displays, the confirmation also shows the ready-made picture address for frames without a browser. See [E-ink frames without a browser](#e-ink-frames-without-a-browser).
+
+If the link is lost, add a new display and remove the old one.
 
 ---
 
-## Layout and refresh controls
+## Configure a display
 
-Admins can tune each display device without creating a new token:
+Select **Configure layout** on a display to open its editor. Changes apply without pairing again.
 
-- **Display mode:** tablet-style or e-ink-oriented rendering.
-- **Refresh interval:** how often the display should update its household snapshot.
-- **Layout preset:** a safe preset such as the default hearth layout or compact e-ink agenda.
-- **Layout config:** normalized widget slots for allowed display widgets only.
+- **Device**: **Display mode**, **Refresh interval** (on e-ink, **Turn page and refresh**), **Language** (**Device language** or a fixed language), **E-ink size**, and **Theme**: **Dim at night**, **Always light**, or **Always dark**
+- **Layout**: the four layouts above, shown as small screens with a preview. For **Timetable only**, choose **Which timetable?** (**The first one** by default). With **Large bottom**, the **Timetable (week)** card shows one timetable per round, and **Keep the timetable up in the morning** sets the morning times.
+- **Rotating areas**: tap an area to see its cards in order. Use **Add card**, move or remove cards, and set how often the area changes (15 seconds to 10 minutes, default every 60 seconds).
+- **Behaviour**:
+  - **Change one area at a time**: areas take turns so the screen stays calm
+  - **Skip empty cards**: cards without content are left out
+  - **Hold on touch**: tapping an area holds it for a minute; swiping turns it
+- **Times of day**: when morning, evening, and night start
 
-The backend normalizes layout configuration before it reaches the display runtime. Unknown widget types are dropped, out-of-bounds widgets are rejected, and legacy `identity` / `clock` widgets remain compatible. Newer layouts can use the combined `home_header` widget for family identity plus clock content in one slot.
+The cards change by the clock, so several displays in one home change together and a reload does not reset the rhythm. The clock follows the family's **Time format** (24 h or 12 h) on the **Manage your family** overview.
+
+## Weather
+
+Weather is optional and off until a family admin chooses a place under **Manage your family → Displays → Weather on displays**. The place applies to all displays of the family. If a display uses the **Weather today** card without a place, its editor says so and offers the place search right there.
+
+Forecasts come from [Open-Meteo](https://open-meteo.com/). Tribu sends only the place's coordinates; the place search sends what you type. Forecasts are cached for 15 minutes, and a failed forecast simply hides the weather.
+
+---
+
+## E-ink
+
+In **E-Ink** mode the display is black and white, without animation or photos. Instead of rotating on a timer, every area turns one card per refresh (default every 10 minutes, at least 5). Small panels up to 900 px wide show the clock, Next up, the timeline, and two areas; larger panels show the full stage. The **Updated** time in a corner shows how fresh the data is.
+
+This mode runs in any browser on the device, for example on e-readers with a browser.
+
+### E-ink frames without a browser
+
+Frames that download a picture instead of running a browser can fetch the same stage as a black-and-white PNG:
+
+```text
+GET /display/image.png
+Authorization: Bearer <display token>
+```
+
+- **Token**: use the picture address shown when the e-ink display was created, or the token from the pairing link (the part after `?token=`). Prefer the `Authorization` header. Devices that cannot send headers may use `/display/image.png?token=...`, but query strings can end up in proxy logs.
+- **Size**: `?format=compact` is 800 × 480, `?format=large` is 1200 × 825. Without it, the **E-ink size** from the editor is used.
+- **Language**: the display language, otherwise `?lang=` or the request's `Accept-Language`, otherwise English.
+- **Rhythm**: let the frame fetch once per refresh interval. The response carries it in the `X-Tribu-Refresh-Seconds` header.
+- **Status**: `200` with a picture. A removed or unknown display gets a picture that explains it. A missing token returns `401`. If the frontend cannot reach the backend it returns `502`, so the frame keeps its last picture.
+
+The picture is rendered by the frontend container and loads nothing from the internet. The path sits outside `/api`, so reverse proxies that send `/api` to the backend still reach it through the frontend.
+
+---
+
+## When the display cannot load
+
+- **Offline or server unavailable**: the display keeps the last family day it loaded and marks it **Offline · last update …**. A server error never unpairs the device.
+- **No saved data yet**: the display says whether Tribu is not answering or reports a server error, with its status, and tries again every 15 seconds until the family day shows.
+- **Removed or invalid**: only a removed display or an unknown token clears the screen, and only once the device reaches Tribu and gets that answer. It then asks for a new pairing link. See [Revoking a display](#revoking-a-display).
+
+Tablets stay awake while the display is visible, where the browser supports the Screen Wake Lock API. Portrait screens stack the stage vertically.
 
 ---
 
@@ -96,11 +174,17 @@ The backend normalizes layout configuration before it reaches the display runtim
 To remove access:
 
 1. Sign in as a family admin.
-2. Open **Admin → Displays**.
+2. Open **Manage your family → Displays**.
 3. Find the display device.
-4. Click **Remove**.
+4. Select **Remove**.
 
-Revocation takes effect immediately. The paired screen stops authenticating and shows a removed-device state instead of falling back to a user session.
+The server rejects the display's token immediately, and it never falls back to a user session. What the screen shows depends on whether it can reach Tribu:
+
+- **Online:** at its next refresh, the display learns that it was removed, deletes its saved copy of the family day, and shows a removed-device message.
+- **Offline:** the display cannot hear about the removal. It keeps showing the last family day it saved, marked **Offline · last update …**, until it reaches Tribu again. Removing a display cannot remotely wipe that saved copy.
+- **E-ink frames without a browser** keep their last downloaded picture until they fetch a new one. The next fetch returns a picture that explains the display was removed.
+
+Before you sell, give away, or repurpose a device, remove the display in Tribu **and** clear Tribu's site data in the device's browser (or reset the device or frame). On a frame, also delete the stored picture and the picture address.
 
 ---
 
@@ -118,40 +202,37 @@ Important properties:
 - **Revocable:** admins can remove a display without touching any real user's account.
 - **Hashed at rest:** display tokens are stored hashed in the database. The plaintext token is returned only once.
 
-This keeps a wall tablet useful without making it a hidden admin session.
+Anyone with the pairing link or picture address can show the family dashboard until you remove the display. Treat both like passwords.
 
 ---
 
-## Recommended devices and placement
+## Recommended setups
 
-Good fits:
-
-- kitchen tablet
-- hallway wall screen
-- family command center display
-- office or mudroom dashboard
-- repurposed tablet in kiosk mode
+| Device | Good fit | Tips |
+|--------|----------|------|
+| iPad or Android tablet | Kitchen or hallway command center | Install the display page as an app, use guided access or kiosk mode, keep it on the charger |
+| Old laptop or mini PC display | Office or family planning screen | Keep the browser full screen and prevent sleep during active hours |
+| E-reader with a browser | Quiet agenda view | Use **E-Ink** mode and a longer refresh interval |
+| E-ink frame without a browser | Low-power wall frame | Use the picture address with the `Authorization` header |
 
 Placement tips:
 
 - use a dedicated browser profile on the device
-- enable the operating system's kiosk or guided-access mode if available
 - keep the screen in a shared area where display-safe information makes sense
 - avoid pairing on devices used for personal browsing
-- revoke and re-pair when repurposing or selling the device
+- remove the display and clear the device's Tribu site data before repurposing or selling it
 
 ---
 
 ## Operational notes for self-hosters
 
-- The display page is served at `/display`.
-- Pairing links include the display token as a `token` query parameter.
-- After first load, the route removes the token from the URL and stores it locally in the browser.
-- The backend tracks when a display token is used so admins can see stale or unused devices.
-- Display mode, refresh interval, layout preset, and normalized layout config are stored with the display device and included in `/display/me` and `/display/dashboard`.
-- Back up the database normally. Display devices are regular persisted records and are included with the rest of Tribu data.
+- The display page is served at `/display`; the e-ink picture at `/display/image.png`.
+- Pairing links include the display token as a `token` query parameter. After first load, the page removes it from the URL and stores it locally.
+- The backend tracks when a display token is used, so admins can see stale or unused devices (**Last used**).
+- Display settings are stored with the display device. The server normalizes them: unknown or misplaced cards are dropped, intervals are clamped, and missing values fall back to defaults. Exact fields are in the backend's API documentation; see [Self-Hosting: API documentation](Self-Hosting#api-documentation).
+- Back up the database normally. Display devices are regular records and are included with the rest of Tribu data.
 
-If a display cannot load after a deployment, first check that the backend and frontend are on the same version and that migrations have run.
+If a display cannot load after an update, first check that the backend and frontend run the same version and that migrations have run.
 
 ---
 
@@ -170,45 +251,45 @@ Use display mode when the device should only show a shared, read-only household 
 
 ---
 
-## Recommended setups
-
-| Device | Good fit | Tips |
-|--------|----------|------|
-| iPad or Android tablet | Kitchen or hallway command center | Use guided access, kiosk mode, or a dedicated browser profile |
-| Old laptop or mini PC display | Office or family planning screen | Keep the browser full-screen and prevent sleep during active hours |
-| E-ink style display | Quiet agenda view | Use compact layouts and longer refresh intervals |
-| Wall-mounted screen | Always-visible household status | Place it where display-safe information makes sense |
-
 ## Troubleshooting
 
-### Pairing link was opened but display still asks for a token
+### Pairing link was opened but the display still asks for a token
 
-- Create a fresh pairing link from **Admin > Displays**.
+- Create a fresh pairing link under **Manage your family → Displays**.
 - Open it once on the display device.
 - Confirm the URL no longer shows the token after first load.
 - Use a dedicated browser profile if another user session is confusing the device.
 
+### The display says Tribu is not answering
+
+Check that the server is running and reachable from the display's network. The display retries every 15 seconds on its own.
+
+### The weather card is empty
+
+Choose a place under **Weather on displays**. If a place is set, the forecast service may be unreachable; the card returns when it answers.
+
 ### Display stopped working after revocation
 
-That is expected. Revoked display devices must be paired again with a new token.
+That is expected. Removed display devices must be paired again with a new link.
 
 ### Display data is stale
 
-- Check the display device refresh interval.
+- Check the display's refresh interval.
 - Confirm backend and frontend versions match after an update.
-- Refresh the browser once.
+- Reload the page once.
 - Check reverse proxy caching if a proxy sits in front of Tribu.
 
 ### Privacy checklist for shared spaces
 
 - Do not pair display mode on a personal browsing profile.
 - Avoid placing the screen where visitors can read private household context.
-- Revoke the device before selling or repurposing it.
+- Remove the display in Tribu and clear its site data before selling or repurposing the device; removal alone does not erase a copy saved on an offline device.
 - Use display mode for read-only visibility, not for normal editing flows.
 
-## Related docs
+## Related pages
 
-- [README](https://github.com/itsDNNS/tribu#shared-home-display)
-- [Self-Hosting Guide](https://github.com/itsDNNS/tribu/blob/main/docs/self-hosting.md)
+- [Week at a Glance and School Timetables](Weekly-Plan-and-School-Timetables)
+- [Settings and Administration](Settings-and-Administration)
+- [Self-Hosting](Self-Hosting)
 - [Architecture](Architecture)
 - [Security Policy](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md)

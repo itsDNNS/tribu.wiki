@@ -43,34 +43,27 @@ Examples in the current repo include:
 
 ## Feature plugin example
 
+This is `backend/app/modules/calendar.plugin.manifest.json` as it is in the repository:
+
 ```json
 {
   "id": "tribu.calendar",
   "type": "feature",
-  "name": "Calendar",
+  "name": "Kalender",
   "version": "1.0.0",
-  "compatibility": {
-    "tribu": ">=0.3.0"
-  },
+  "compatibility": { "tribu": ">=0.3.0" },
   "entrypoints": {
     "backend_router": "backend/app/modules/calendar_router.py",
-    "frontend_view": "frontend/modules/calendar/view.js",
     "i18n": [
-      "frontend/i18n/modules/calendar/de.json",
-      "frontend/i18n/modules/calendar/en.json"
+      "frontend/i18n/de.json",
+      "frontend/i18n/en.json"
     ]
   },
-  "permissions": [
-    "family:read",
-    "family:write"
-  ],
-  "menu": {
-    "label_key": "module.calendar.name",
-    "icon": "CalendarDays",
-    "order": 20
-  }
+  "menu": { "label_key": "module.calendar.name", "icon": "CalendarDays", "order": 20 }
 }
 ```
+
+The `menu` order is metadata only. The web app's navigation areas are defined in `frontend/lib/navigation.js`.
 
 ## Fields
 

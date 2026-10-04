@@ -52,7 +52,7 @@ If you only want read-only sensors, do not grant write scopes.
 
 ### 1. Create a Tribu token
 
-In Tribu, create a personal access token for Home Assistant and copy it once. Store it in Home Assistant `secrets.yaml`, not in the package file.
+In Tribu, open **Settings → My account → API Tokens**, create a personal access token for Home Assistant with **Create token**, and copy it once. Store it in Home Assistant `secrets.yaml`, not in the package file.
 
 Example `secrets.yaml` values:
 
@@ -138,6 +138,8 @@ Subscribe that endpoint to useful Tribu events, for example:
 
 The package includes a simple persistent notification automation so you can verify that Home Assistant receives events. Replace it with your own automations when the connection works.
 
+`birthday.created` is sent when a client creates a birthday through the `/birthdays` API. Since birthdays became part of contacts in September 2026, adding a contact with a birthday in the web app does not send it.
+
 ## Dashboard example
 
 The dashboard example is intentionally small. Start with this first, then build your own room dashboard or family overview once the sensors update correctly.
@@ -203,7 +205,7 @@ Start with one event subscription and use the Tribu test button before adding re
 | `sensor.tribu_next_event` | Name or summary of the next event, or an empty/idle state if none exists |
 | `sensor.tribu_open_tasks` | Count or summary of open tasks |
 | `sensor.tribu_open_shopping_items` | Count or summary of open shopping items |
-| `sensor.tribu_upcoming_birthdays` | Count or summary of upcoming birthdays |
+| `sensor.tribu_upcoming_birthdays` | Count or summary of upcoming birthdays, including family members' own birthdays |
 
 ## Privacy boundaries
 

@@ -4,40 +4,79 @@ Tribu has an in-app notification center and optional browser push notifications 
 
 ## What notifications support
 
-- in-app notification feed
-- unread count
-- mark read, read all, and delete
-- SSE stream for real-time notification delivery
-- browser push through VAPID keys
+- in-app notification feed behind the bell in the header
+- unread count, mark read, **Mark all as read**, and delete
+- real-time delivery to open apps through a server-sent event stream
+- browser push through VAPID keys, per category
+- reminder buttons in push messages: done, snooze, and add to list
+- reminders in each person's chosen language
 - external notification destinations through Apprise
-- per-category push preferences
 - push diagnostics in settings
 
 ## Browser push requirements
 
 - HTTPS in normal production use
 - VAPID public key, private key, and claims email set in the backend environment
-- backend restarted after changing VAPID variables
+- backend recreated with `docker compose up -d` after changing VAPID variables
 - browser permission granted by the user
-- user enabled push in settings
+- push enabled in **Settings → My account → Notifications**
 
-On iPhone and iPad, Web Push works for installed Home Screen apps on supported iOS/Safari versions, not from every normal browser tab.
+On iPhone and iPad, Web Push works for installed Home Screen apps on supported iOS and Safari versions, not from every normal browser tab.
 
 ## Recommended setup
 
 1. Start with in-app notifications only.
 2. Add VAPID keys to `.env`.
-3. Restart the backend.
-4. Open **Settings → Everything in its place → Notifications** and run the push diagnostics.
+3. Apply the change with `docker compose up -d`, which recreates the backend with the new environment. `docker compose restart` does not apply `.env` changes.
+4. Open **Settings → My account → Notifications** and run the push diagnostics.
 5. Enable push per category instead of turning on everything at once.
+
+## Push categories
+
+| Category | Covers | Default |
+|----------|--------|---------|
+| **Calendar reminders** | upcoming events, based on your reminder time | on |
+| **Task due reminders** | tasks that are due soon or overdue | on |
+| **Birthdays** | birthday reminders, and a week before when no gift is planned yet | on |
+| **Meal reminders** | the evening before a planned meal, what is not on the shopping list yet | on |
+| **Rewards** | praise you receive, and wishes waiting for a grown-up | on |
+| **Event assignments** | events where someone assigns you | off |
+| **Shopping changes** | shopping list updates | off |
+| **Meal plan changes** | updates to planned meals | off |
+| **Family changes** | important household and member updates, including children's suggestions | off |
+
+Some reminders are only for grown-ups: meal reminders, gift reminders, children's suggestions, and wishes waiting for a yes.
+
+## Reminder buttons
+
+Some push reminders carry buttons that work from the lock screen, without opening Tribu:
+
+| Reminder | Buttons |
+|----------|---------|
+| Overdue task | **Done**, **Remind me in 1 hour** |
+| Event | **Remind me in 1 hour** |
+| Meal with missing ingredients | **Add to list** |
+
+- **Remind me in 1 hour** delivers the reminder again an hour later. Quiet hours are respected, and a task that was finished or an item that was deleted in the meantime stays quiet.
+- **Add to list** puts the missing ingredients on the family's first shopping list.
+- Children can only finish their own tasks this way.
+- Buttons expire after two days. Signing out everywhere also retires them.
+
+The buttons only appear in push messages, not in the in-app notification center. Not every browser shows notification buttons; where they are missing, open the reminder in Tribu instead.
+
+## Reminder timing and language
+
+Calendar reminders are checked once per minute in the server's time zone (`TZ`). They are sent with high urgency, expire when the event starts, and show the absolute start time, so a delayed message never shows an outdated countdown.
+
+Reminders and their buttons use the language each person chose in **Settings → This device → Language**, which Tribu also saves to their account.
 
 ## Notification badge visibility
 
-**Settings → Your Tribu → Notification badge** controls unread-count indicators on the notification bell. This browser-local choice does not mark notifications as read or change in-app or push delivery. Use the Notifications detail section for delivery preferences.
+**Settings → This device → Notification badge** controls the unread count on the bell. This choice is stored in the current browser. It does not mark notifications as read or change in-app or push delivery.
 
 ## External notification destinations
 
-Household admins can add Apprise-backed destinations from **Settings → Everything in its place → Household notifications**. Use them when reminders and household changes should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
+Household admins can add Apprise-backed destinations from **Settings → Family → Household notifications**. Use them when reminders and household changes should also go to a household-owned channel such as Gotify, ntfy, Telegram, Matrix, Pushover, or email.
 
 Destination event choices include:
 
@@ -55,7 +94,7 @@ Important behavior:
 - Quiet hours suppress shopping destination sends only when every household member is currently in quiet hours.
 - Saved destination URLs are encrypted for storage and are not shown back in Settings after creation.
 - Destination hosts must resolve to globally routable addresses unless an admin explicitly allows a private host for a trusted self-hosted service.
-- Use **Test** on each destination before relying on it.
+- Use **Send test** on each destination before relying on it.
 - If Apprise is missing or a destination fails, Tribu keeps first-party notifications working and records the destination result for troubleshooting.
 
 Privacy notes:
@@ -69,7 +108,7 @@ Privacy notes:
 ### Settings says server push is not configured
 
 - Confirm `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_CLAIMS_EMAIL` are set.
-- Restart the backend after changing `.env`.
+- After changing `.env`, run `docker compose up -d` so the backend is recreated with the new values; `docker compose restart` keeps the old environment.
 - Check backend logs for push configuration messages.
 
 ### Browser permission was denied
@@ -78,12 +117,25 @@ Use browser or operating system settings to reset notification permission for th
 
 ### Push works on desktop but not iPhone
 
-Install Tribu to the Home Screen and try from the installed app. Confirm your iOS/Safari version supports Web Push for installed web apps.
+Install Tribu to the Home Screen and try from the installed app. Confirm your iOS and Safari version supports Web Push for installed web apps.
+
+### Reminders arrive late on Android
+
+A successful send means the push service accepted the message, not that the phone showed it. For a web app installed from Chrome on Android, Chrome handles background push. If reminders arrive only when the phone wakes up, check Chrome's battery optimization setting for that phone. Offline devices and notification permissions also affect delivery.
+
+### Reminders come at the wrong time
+
+Set `TZ` for the backend to your household's time zone, for example `Europe/Berlin`. Without it, Tribu uses UTC. See [Self-Hosting: Configuration Reference](Self-Hosting#configuration-reference).
+
+### A reminder button does nothing
+
+The reminder may be older than two days, you signed out everywhere since, or the task was already finished or deleted. Open Tribu and act there.
 
 ## Related pages
 
 - [Self-Hosting: Push Notifications](Self-Hosting#push-notifications-optional)
 - [Self-Hosting: Household Notification Destinations](Self-Hosting#household-notification-destinations-optional)
+- [Settings and Administration](Settings-and-Administration)
 - [Calendar and Events](Calendar-and-Events)
 - [Tasks and Responsibilities](Tasks-and-Responsibilities)
 - [Troubleshooting](Troubleshooting)

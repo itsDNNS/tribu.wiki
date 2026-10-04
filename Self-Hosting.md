@@ -14,12 +14,14 @@ If you want the public overview, start with the [README](https://github.com/itsD
 ## First-run checklist
 
 1. Copy `docker/.env.example` to `.env` and fill required secrets.
-2. Start the stack with `docker compose up -d`.
-3. Register the first user. This user becomes admin.
-4. Confirm login works before enabling `SECURE_COOKIES=true`.
-5. Add a reverse proxy and TLS if exposing Tribu beyond localhost.
-6. Enable backups and download one test archive.
-7. Add optional integrations only after the core app is healthy: phone sync, push, SSO, Home Assistant, wall display, webhooks.
+2. Set `TZ` to your household's time zone, for example `Europe/Berlin`.
+3. Start the stack with `docker compose up -d`.
+4. Register the first user. This user becomes the family admin and the instance admin.
+5. Confirm login works before enabling `SECURE_COOKIES=true`.
+6. Add a reverse proxy and TLS if exposing Tribu beyond localhost.
+7. Enable backups and download one test archive.
+8. Decide whether to follow `latest` or `stable` images. See [Image tags](#image-tags).
+9. Add optional integrations only after the core app is healthy: phone sync, push, SSO, Home Assistant, wall display, webhooks.
 
 ## Known good deployment paths
 
@@ -34,7 +36,8 @@ If you want the public overview, start with the [README](https://github.com/itsD
 ## Prerequisites
 
 - **Docker** with **Compose v2** (`docker compose`, not the legacy `docker-compose`)
-- **512 MB RAM** minimum, **1 GB disk** for the database volume
+- Enough memory for PostgreSQL, Valkey, the frontend, and the backend. With Valkey configured, the backend runs two worker processes of roughly 150 to 200 MB each; see [Backend workers](#backend-workers) for small machines.
+- **1 GB disk** for the database volume, plus space for backups
 - A **domain with TLS** if you plan to expose Tribu to the internet (see [Reverse Proxy](#reverse-proxy))
 
 ## Quick Start
@@ -52,13 +55,15 @@ docker compose up -d
 
 Open [localhost:3000](http://localhost:3000) and register. The first user becomes the family admin.
 
+The reference Compose file publishes only the frontend on port `3000`. The backend is reachable only inside the Compose network; the frontend forwards API, live shopping, DAV, and SSO callback requests to it, and renders the e-ink display picture itself. The backend container reports its health at `/health`, and the frontend starts once the backend is healthy.
+
 ## Home Assistant
 
 Tribu ships a Home Assistant package for REST sensors, a webhook automation example, a quick-capture REST command, and a small dashboard card. See [Home Assistant integration](Home-Assistant) for setup and privacy notes.
 
 ## Configuration Reference
 
-All configuration is done through environment variables in your `.env` file.
+Configuration is done through environment variables. The reference Compose file reads them from your `.env` file.
 
 ### Required
 
@@ -71,31 +76,67 @@ The backend refuses to start if these are missing.
 
 ### Optional
 
+The reference Compose file passes these variables from `.env` to the backend:
+
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SECURE_COOKIES` | `false` | Set to `true` when running behind a TLS reverse proxy. Enables the `Secure` flag on auth cookies. |
 | `BASE_URL` | *(auto-detect)* | Public URL of your instance, for example `https://tribu.example.com`. Used for push notification payloads and absolute links. Auto-detected from request headers if not set. |
-| `JWT_EXPIRE_HOURS` | `24` | Session lifetime in hours for Tribu's auth tokens and cookies. |
+| `TZ` | UTC | IANA time zone for family calendar and task times, reminders, and quiet hours, for example `Europe/Berlin`. If unset or invalid, Tribu uses UTC. Audit and session timestamps stay in UTC. |
+| `JWT_EXPIRE_HOURS` | `24` | Lifetime of the short-lived access cookie, in hours. The web app refreshes active sessions with a revocable refresh cookie. |
+| `REFRESH_TOKEN_EXPIRE_DAYS` | `30` | Lifetime of a refresh session, in days. Keep `JWT_SECRET` stable so sessions survive container updates. |
 | `ALLOW_OPEN_REGISTRATION` | `false` | Enables public registration after initial setup. Keep disabled for normal self-hosted instances and invite users instead. |
 | `SETUP_RESTORE_TOKEN` | empty | Required for initial setup restore. Leave empty to disable setup restore, or set a one-time secret and enter it in the restore screen. |
 | `SETUP_RESTORE_MAX_BYTES` | `104857600` | Maximum setup restore archive size in bytes. |
-| `REDIS_URL` | `redis://valkey:6379/0` | Optional Valkey/Redis URL override for deployments that do not use the bundled `valkey` service name. |
+| `CORS_ALLOWED_ORIGINS` | *(empty)* | Comma-separated exact browser origins for deployments that call the backend directly. The default allows localhost development origins only. |
+| `CORS_ALLOW_LAN_ORIGINS` | `false` | Set to `true` only if you deliberately expose the backend to `192.168.x.x` browser origins. |
+| `TRUSTED_PROXY_CIDRS` | *(empty)* | Comma-separated reverse proxy networks whose `X-Forwarded-For` header may be used for login and registration rate limits. Leave unset unless a trusted proxy sits in front of the backend. |
+| `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS` | `false` | Set to `true` to let calendar feed subscriptions, recipe imports, and gift link previews fetch addresses on your local network. Leave `false` unless you trust the targets. |
+| `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
+| `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for browser push notifications. |
+| `VAPID_CLAIMS_EMAIL` | *(empty)* | Contact email for VAPID claims, for example `mailto:admin@example.com`. |
+
+The backend also reads the following variables, but the reference Compose file does not pass them. To use them, add them to the `environment` section of the `backend` service, for example in a Compose override file:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `TRIBU_WORKERS` | `2` with Valkey, otherwise `1` | Number of backend worker processes. See [Backend workers](#backend-workers). |
 | `NOTIFICATION_DESTINATION_SECRET_KEY` | `JWT_SECRET` fallback | Secret used to encrypt saved Apprise destination URLs. Keep it stable across upgrades and restores. |
 | `NOTIFICATION_DESTINATION_ALLOWED_HOSTS` | *(empty)* | Comma-separated hostnames or IP addresses that may point to private notification destinations. Prefer this over the global private-host switch. |
 | `NOTIFICATION_DESTINATION_ALLOW_PRIVATE_HOSTS` | `false` | Allows private, loopback, link-local, shared, reserved, or unresolved destination hosts for fully trusted single-household deployments. |
 | `NOTIFICATION_DESTINATION_CONNECT_TIMEOUT_SECONDS` | `4` | Connect timeout for external notification delivery, clamped between 0.5 and 30 seconds. |
 | `NOTIFICATION_DESTINATION_READ_TIMEOUT_SECONDS` | `4` | Read timeout for external notification delivery, clamped between 0.5 and 30 seconds. |
-| `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
-| `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for browser push notifications. |
-| `VAPID_CLAIMS_EMAIL` | *(empty)* | Contact email for VAPID claims, for example `mailto:admin@example.com`. |
+| `DAV_STORAGE_FOLDER` | built-in | Optional. Tribu keeps calendars and contacts in the database, not in this folder, so it does not need a persistent volume. |
+
+`REDIS_URL` is set to `redis://valkey:6379/0` directly in the reference Compose file. Change it there if your Valkey or Redis service has a different name.
+
+Example override that adds variables to the backend:
+
+```yaml
+# docker-compose.override.yml
+services:
+  backend:
+    environment:
+      NOTIFICATION_DESTINATION_ALLOWED_HOSTS: gotify.lan
+```
 
 ## Reverse Proxy
 
 Running behind a reverse proxy gives you TLS (HTTPS), a clean domain, and is **required** for secure cookies. Set `SECURE_COOKIES=true` in your `.env` when using any of these.
 
-> All examples assume Tribu runs on the same host with the default ports (backend: 8000, frontend: 3000). `/api` must be forwarded to the backend **without** the `/api` prefix, while `/dav` and `/.well-known/{caldav,carddav}` must reach the backend unchanged. The `/ws` examples below are required for shopping live sync.
+> **Simplest setup:** send everything to the frontend on port `3000`, with WebSocket upgrade headers. The frontend forwards `/api/*` (without the `/api` prefix), `/ws/shopping/*`, `/dav`, `/.well-known/{caldav,carddav}`, and `/auth/oidc/*` to the backend, and serves `/display/image.png` itself. The first Nginx example below works this way with the reference Compose file.
 >
-> Shopping live sync uses the current frontend origin and the proxied `/ws/shopping/...` path. Ensure your reverse proxy forwards `/ws/*` to the backend with WebSocket upgrade headers.
+> **Split setups** (the Caddy example and the second Nginx example) send some paths straight to the backend on `localhost:8000`. The reference Compose file does not publish the backend port, so publish it on the loopback interface first, for example with a Compose override:
+>
+> ```yaml
+> # docker-compose.override.yml
+> services:
+>   backend:
+>     ports:
+>       - "127.0.0.1:8000:8000"
+> ```
+>
+> In split setups, `/api` must reach the backend **without** the `/api` prefix, while `/dav` and `/.well-known/{caldav,carddav}` must reach it unchanged. Shopping live sync needs `/ws/*` forwarded with WebSocket upgrade headers. Keep `/auth/oidc/*` and `/display/image.png` on the frontend.
 
 ### Caddy (recommended)
 
@@ -129,11 +170,11 @@ tribu.example.com {
 
 ### Nginx
 
-If you want the simplest setup, proxy everything to the frontend on port `3000`. Tribu's frontend already rewrites `/api/*`, `/dav*`, and `/.well-known/{caldav,carddav}` to the backend.
+If you want the simplest setup, proxy everything to the frontend on port `3000`. Tribu's frontend already forwards `/api/*`, `/ws/shopping/*`, `/dav*`, `/.well-known/{caldav,carddav}`, and `/auth/oidc/*` to the backend.
 
 ```nginx
-upstream tribu-app {
-    zone tribu-app 64k;
+upstream tribu-frontend {
+    zone tribu-frontend 64k;
     server 127.0.0.1:3000;
     keepalive 2;
 }
@@ -160,7 +201,7 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_pass http://tribu-app;
+        proxy_pass http://tribu-frontend;
         proxy_read_timeout 180s;
     }
 }
@@ -275,7 +316,7 @@ backend:
     - "traefik.http.services.tribu-api.loadbalancer.server.port=8000"
 ```
 
-When using Traefik, remove the `ports` sections from both services since Traefik handles routing. Shopping live sync uses the proxied `/ws` route, so the backend port does not need to be exposed publicly when Traefik handles `/ws`.
+When using Traefik, remove the frontend's `ports` section, since Traefik handles routing. The reference Compose file does not publish the backend port; Traefik reaches the backend on the Docker network, so the backend port does not need to be exposed publicly. Traefik and the Tribu services must share a Docker network. Requests that match none of the backend rules, including `/auth/oidc/*` and `/display/image.png`, go to the frontend.
 
 ## Single Sign-On (OIDC)
 
@@ -301,7 +342,7 @@ Provider-specific hints:
 
 ### 2. Enable SSO in Tribu
 
-Sign in as an admin, open **Admin settings > Single Sign-On**, and fill in:
+Sign in as the instance admin, open **Manage your family → Single Sign-On** (from the account menu, or **Settings → Family → Single Sign-On**), and fill in:
 
 - **Provider preset**: Pick your provider for better placeholders and the default button label.
 - **Issuer URL**: From the table above.
@@ -315,7 +356,7 @@ Use **Test discovery** to verify the provider is reachable before saving.
 ### 3. User onboarding paths
 
 - **Matching an existing account by email.** When an SSO login arrives for an email that already belongs to a Tribu user, Tribu links the new identity and logs them in. The provider must mark the email as verified (`email_verified=true` in the ID token), otherwise Tribu refuses to link.
-- **Invitation-bound signup.** If **Allow new accounts via SSO** is enabled, creating an invitation link via **Admin > Invitations** and sharing it with a new family member lets them finish onboarding entirely through the IdP. The link's preset role + adult flag apply on creation.
+- **Invitation-bound signup.** If **Allow new accounts via SSO** is enabled, creating an invitation link via **Manage your family → Invitations** and sharing it with a new family member lets them finish onboarding entirely through the IdP. The link's preset role + adult flag apply on creation.
 - **Local admin recovery.** Password login is preserved as long as **Disable password login** is unchecked. Even if you flip it on, Tribu's `/auth/register-with-invite` and `/auth/login` endpoints only refuse password auth when SSO is *ready* (enabled + issuer + client configured), so mis-configurations never lock out the admin.
 
 ### 4. Reverse proxy
@@ -328,7 +369,7 @@ The client secret is stored in Tribu's `system_settings` table as plaintext, the
 
 ## Push Notifications (Optional)
 
-Tribu supports browser push notifications for event reminders, overdue tasks, and birthday alerts.
+Tribu supports browser push notifications for reminders and household updates, such as event reminders, overdue tasks, birthdays, and meal reminders. See [Notifications and Push](Notifications-and-Push) for the categories and reminder buttons.
 
 ### 1. Generate VAPID Keys
 
@@ -353,7 +394,13 @@ VAPID_CLAIMS_EMAIL=admin@example.com
 docker compose up -d
 ```
 
-Users can then enable push notifications from their profile settings. Push notifications require HTTPS (a reverse proxy with TLS). On iPhone and iPad, Web Push only works for the installed Home Screen app on supported iOS/Safari versions, not from a normal browser tab. If Settings says server push is not configured, verify all three VAPID variables are set and restart the backend.
+Users can then enable push notifications under **Settings → My account → Notifications**. Push notifications require HTTPS (a reverse proxy with TLS). On iPhone and iPad, Web Push only works for the installed Home Screen app on supported iOS/Safari versions, not from a normal browser tab. If Settings says server push is not configured, verify all three VAPID variables are set and run `docker compose up -d` again (a plain `docker compose restart` does not apply `.env` changes).
+
+### Reminder timing
+
+Calendar reminders are checked once per minute in the backend's `TZ` time zone. Their push messages use high urgency, expire when the event starts, and show an absolute start time. Browser push requests time out after 10 seconds, so one unreachable device does not hold up other reminders.
+
+A successful send means the push service accepted the message; it does not confirm when a phone showed it. When you investigate delays, compare the reminder's send time (UTC in the database) with the event's local time and the time the phone received it. For a web app installed from Chrome on Android, Chrome handles background push; if delivery is deferred only while the phone is idle, a battery optimization exception for Chrome may be needed. See Android's [Doze and App Standby guidance](https://developer.android.com/training/monitoring-device-state/doze-standby).
 
 ## Household Notification Destinations (Optional)
 
@@ -367,10 +414,12 @@ Admins can add Apprise-backed destinations for household reminders and notificat
 
 ### Setup
 
-1. Open **Settings → Notifications**.
-2. Add a destination with a human-readable name and an Apprise URL.
+1. Open **Settings → Family → Household notifications**.
+2. Select **Add destination** and enter a human-readable name and an Apprise URL.
 3. Choose which notification events should be sent there. Shopping-specific choices are **Shopping list changed** and **Shopping item changed**.
-4. Use **Test** before relying on the destination for real reminders or shopping updates.
+4. Use **Send test** before relying on the destination for real reminders or shopping updates.
+
+The `NOTIFICATION_DESTINATION_*` variables are not in the reference Compose file. Add them to the backend's environment as shown under [Optional](#optional).
 
 Use placeholder examples in public docs and screenshots, not real tokens:
 
@@ -408,7 +457,7 @@ Tribu can sync calendars, contacts, and optionally tasks with phones and DAV-com
 After signing in to Tribu:
 
 1. Open **Settings**
-2. Go to **Phone sync**
+2. Under **My account**, open **Phone sync**
 3. Copy the shared **Server URL** and your username
 
 The server discovers the calendars, address books, and enabled task collections for every family you belong to. Select the collections you want in iOS or DAVx5.
@@ -426,14 +475,14 @@ Recommended PAT scopes:
 - Contacts: `contacts:read` / `contacts:write`
 - Tasks: `tasks:read` / `tasks:write`
 
-Use read-only scopes for subscription-style access and write scopes for two-way sync. Task sync is deliberately opt-in: the task collection appears only when the PAT contains an explicit `tasks:read` or `tasks:write` scope. An existing wildcard (`*`) token does not enable DAV task access. **Settings → Phone sync** can create a dedicated two-way task token; advanced users can create a read-only task token under **API tokens**.
+Use read-only scopes for subscription-style access and write scopes for two-way sync. Task sync is deliberately opt-in: the task collection appears only when the PAT contains an explicit `tasks:read` or `tasks:write` scope. An existing wildcard (`*`) token does not enable DAV task access. **Settings → My account → Phone sync** can create a dedicated two-way task token with **Enable task sync**; advanced users can create a read-only task token under **Settings → My account → API Tokens**.
 
 ### iPhone / iPad setup
 
 For calendars:
 
 1. Open **Settings → Apps → Calendar → Calendar Accounts → Add Account → Other → Add CalDAV Account**
-2. Enter the shared Server URL from **Settings → Phone sync**
+2. Enter the shared Server URL from **Settings → My account → Phone sync**
 3. Enter your Tribu email address and a PAT with calendar scopes
 4. Save and enable the family calendars you want
 
@@ -469,9 +518,18 @@ Family, assignee, creator, reward amount, reward confirmation, and internal IDs 
 Once connected, you can:
 
 - create and edit events on your phone and see them in Tribu
-- create and edit contacts on your phone and keep them in sync
+- create and edit contacts on your phone, and see contact edits made in Tribu on the phone
 - create, edit, complete, reopen, and delete tasks through an enabled VTODO task collection
 - keep calendar, contact, and task access on separate least-privilege tokens
+
+How sync behaves:
+
+- **Incremental sync:** calendar, contact, and task collections support sync tokens, so clients that use them only download what changed. A client whose token is too old does one full sync again.
+- **Event details from apps:** alarms, links, and other details a calendar app adds to an event are kept and returned to the app. Tribu's own fields (title, time, place, notes, repetition, participants) always win.
+- **Events kept intact:** locations, multi-day all-day events, events with a duration instead of an end time, and series with a fixed number of occurrences sync without losing their shape.
+- **Changed occurrences:** a series and its changed single occurrences are served as one calendar resource.
+- **Contacts:** birthdays keep their year in both directions, and fields Tribu does not show round-trip unchanged.
+- **Storage:** DAV data lives in the PostgreSQL database. No separate DAV volume is needed, and the database backup covers it.
 
 ### Troubleshooting
 
@@ -484,11 +542,11 @@ Once connected, you can:
 
 ## Backup & Restore
 
-Tribu has a built-in backup system accessible from the Admin panel. For the full supported runbook, including copy/paste Docker Compose backup and restore commands, use [Backup and Restore](Backup-&-Restore).
+Tribu has a built-in backup system under **Manage your family → Backups**, available to the instance admin. For the full supported runbook, including copy/paste Docker Compose backup and restore commands, use [Backup and Restore](Backup-&-Restore).
 
 ### Automatic Backups
 
-Configure automatic backups in **Settings > Admin > Backup**:
+The instance admin configures automatic backups in **Manage your family → Backups** (from the account menu, or **Settings → Family → Backups**):
 
 - **Schedule**: daily, weekly, or monthly
 - **Retention**: how many backups to keep (oldest are deleted automatically)
@@ -502,15 +560,17 @@ Each Admin backup is a `tribu-backup-YYYY-MM-DD-HHMMSS.tar.gz` archive containin
 
 The export is a database backup. It includes Tribu household data such as calendars, tasks, contacts, shopping lists, meal plans, recipes, rewards, gifts, families, members, and app settings stored in the database.
 
-It does not include deployment-level secrets or host files such as `JWT_SECRET`, OIDC client secrets, reverse proxy configuration, TLS certificates, or files outside the database and configured backup volume. Keep your `.env`, Compose file, and reverse proxy configuration in your normal server backup.
+The dump contains the whole database. That includes secrets stored in the database: the OIDC client secret (stored in plain text) and the encrypted notification destination URLs. Treat every backup archive like a password store. The **Not included** list in the Backups section names OIDC client secrets, but the database dump does contain the secret.
+
+It does not include deployment-level secrets or host files such as `JWT_SECRET`, `POSTGRES_PASSWORD`, `SETUP_RESTORE_TOKEN`, reverse proxy configuration, TLS certificates, or files outside the database and configured backup volume. Keep your `.env`, Compose file, and reverse proxy configuration in your normal server backup. Destination URLs can only be decrypted with the same `NOTIFICATION_DESTINATION_SECRET_KEY`, or `JWT_SECRET` when that key is not set.
 
 ### Manual Backup
 
-Trigger a backup from the Admin panel. If you automate backup API calls, use an authenticated admin context and keep session cookies or tokens out of logs, screenshots, and shell history.
+Select **Create backup** under **Manage your family → Backups**. If you automate backup API calls, use an authenticated admin context and keep session cookies or tokens out of logs, screenshots, and shell history.
 
 ### Restore
 
-Backups can be restored during the **Setup Wizard** on a fresh installation. Upload a backup archive and Tribu restores the database and runs any pending migrations automatically. Use [Backup and Restore](Backup-&-Restore) for the operator-level Compose restore drill.
+Backups can be restored during the **Setup Wizard** on a fresh installation that has no users yet. Setup restore requires `SETUP_RESTORE_TOKEN`: set it in `.env` before starting the stack and enter the same value in the restore screen. Without it, Tribu refuses the upload. Tribu then restores the database and runs any pending migrations automatically. Use [Backup and Restore](Backup-&-Restore) for the operator-level Compose restore drill.
 
 ### External Backup Storage
 
@@ -524,16 +584,7 @@ backend:
 
 ### API Endpoints
 
-All backup endpoints require admin privileges.
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/admin/backup/config` | Get backup configuration |
-| `PUT` | `/admin/backup/config` | Update schedule and retention |
-| `POST` | `/admin/backup/trigger` | Trigger manual backup |
-| `GET` | `/admin/backup/list` | List all backups |
-| `GET` | `/admin/backup/{filename}/download` | Download backup file |
-| `DELETE` | `/admin/backup/{filename}` | Delete backup file |
+Backup endpoints live under `/admin/backup` and require the instance admin. See [API documentation](#api-documentation) for the exact routes and schemas.
 
 ## Updating
 
@@ -546,10 +597,101 @@ Database migrations run automatically on startup via Alembic. No manual migratio
 
 Before updating:
 
-1. Read the [Changelog](Changelog).
-2. Create or download a fresh backup.
-3. Keep a copy of `.env`, Compose overrides, reverse proxy config, and TLS material.
-4. Update during a time when the household can tolerate a short interruption.
+1. Read the [Changelog](Changelog) and the [release notes](https://github.com/itsDNNS/tribu/releases), especially their upgrade notes and the migrations each release adds.
+2. Note the image tags you run now, so you know which version to go back to.
+3. With the current version still running, create a fresh backup: **Create backup** under **Manage your family → Backups** (then download the archive), or the [Compose backup commands](Backup-&-Restore#compose-backup-commands). Copy it off the server.
+4. Keep a copy of `.env`, Compose overrides, reverse proxy config, and TLS material.
+5. Update during a time when the household can tolerate a short interruption.
+
+This pre-update backup is the only supported way back if the new version adds database migrations. See [Rolling back](#rolling-back).
+
+After updating, check the backend version under **Manage your family → System** and the app version under **Settings → About & Support**. They should match.
+
+### Image tags
+
+| Tag | Follows | Use it when |
+|-----|---------|-------------|
+| `latest` | every change merged to `main`, and every release | you want fixes and features as soon as they are merged; the reference Compose file uses it |
+| `stable` | tagged releases only | you prefer to update when a release with notes is published |
+| `vYYYY-MM-DD` | one release, for example `v2026-09-30` | you want to pin a version and update deliberately |
+
+Backend and frontend must always use the same tag. Both images are published for `linux/amd64` and `linux/arm64`.
+
+To pin a version, set both images in your Compose file to the release tag, for example:
+
+```yaml
+services:
+  backend:
+    image: ghcr.io/itsdnns/tribu-backend:v2026-09-30
+  frontend:
+    image: ghcr.io/itsdnns/tribu-frontend:v2026-09-30
+```
+
+Then run `docker compose pull && docker compose up -d`.
+
+### Rolling back
+
+Every backend start runs `alembic upgrade head` before Tribu starts serving. An older image only knows the migrations it shipped with. If the database was already migrated by a newer version, the older backend cannot find the database's revision, stops at startup, and Tribu does not come up. Migrations also never run backwards on start.
+
+So **do not roll back by changing image tags alone** when the newer version added migrations. That was the case for v2026-09-27, v2026-09-29, and v2026-09-30; the [Changelog](Changelog) lists the migrations per release. Changing only the tags is fine only when both versions have the same latest migration, for example going from v2026-09-27.1 back to v2026-09-27. If you are not sure, restore the backup.
+
+To see which migration the database is on:
+
+```bash
+docker compose exec -T postgres \
+  psql -U tribu -d tribu -t -A \
+  -c "SELECT version_num FROM alembic_version"
+```
+
+Safe rollback with the backup taken before the update:
+
+1. Stop the app: `docker compose stop backend frontend`.
+2. Set both images back to the tags you ran before the update, so the newer backend does not migrate the restored database again.
+3. Restore the pre-update backup into the database with the [Compose restore commands](Backup-&-Restore#compose-restore-commands). For an archive created in the app, first extract its dump with `tar -xzf tribu-backup-YYYY-MM-DD-HHMMSS.tar.gz database.dump`, then restore `database.dump`.
+4. Start Tribu: `docker compose up -d`.
+5. Check the version under **Manage your family → System** and sign in to verify the data.
+
+Everything the family changed after the update is lost, because the database returns to the state of the backup. Alternatively, restore the archive through the setup wizard on a fresh stack running the older images. See [Backup & Restore](Backup-&-Restore).
+
+## API documentation
+
+The backend serves interactive API documentation at `/docs` (Swagger UI) and `/redoc` (ReDoc), with the schema at `/openapi.json`. These paths belong to the backend itself. The reference Compose file does not publish the backend, and the frontend does not forward these paths, so `https://tribu.example.com/docs` does not open them.
+
+To read them without exposing the backend publicly:
+
+1. Publish the backend on the server's loopback interface only, with the Compose override shown under [Reverse Proxy](#reverse-proxy) (`127.0.0.1:8000:8000`), and run `docker compose up -d`.
+2. On the server itself, open `http://127.0.0.1:8000/docs`. From your own computer, open an SSH tunnel first:
+
+   ```bash
+   ssh -L 8000:127.0.0.1:8000 user@your-server
+   ```
+
+   Then open `http://localhost:8000/docs`, `http://localhost:8000/redoc`, or `http://localhost:8000/openapi.json` in your browser.
+3. Close the tunnel when you are done. Remove the override if you do not use a split proxy setup.
+
+Do not publish port 8000 on all interfaces or route `/docs` publicly. Requests through the documentation pages act with the permissions of whatever credentials you use, so prefer a short-lived token with only the scopes you need.
+
+The raw schema also reaches the backend through the frontend's `/api` forwarding at `/api/openapi.json`. Opening `/api/docs` does not work, because the page then looks for `/openapi.json` at the site root.
+
+## Server health
+
+**Manage your family → System** (instance admin only) shows the running version, the backend's memory use against the container limit, and backend processes that stopped without shutting down in the last 7 days, for example after running out of memory.
+
+Each backend process records a heartbeat every minute. A process that stops sending it without shutting down counts as a crash within about three minutes. After three crashes within an hour, the instance admin gets a notification (and a push message if push is enabled), at most every six hours. The backend log shows the cause:
+
+```bash
+docker compose logs backend
+```
+
+## Backend workers
+
+With Valkey configured (`REDIS_URL`, as in the reference Compose file), the backend runs two worker processes, so Tribu keeps answering while a crashed worker is restarted:
+
+- live shopping updates and request rate limits are shared through Valkey
+- only one worker runs scheduled jobs such as reminders, backups, and calendar feed refreshes; if it stops, another takes over within seconds
+- backup schedule changes reach the scheduling worker within about a minute
+
+Without Valkey, one worker runs. Set `TRIBU_WORKERS` in the backend's environment to choose the number yourself. Each worker needs roughly 150 to 200 MB of memory, so `TRIBU_WORKERS=1` can help on very small machines.
 
 
 ## Troubleshooting
@@ -565,8 +707,10 @@ docker compose logs postgres
 ```
 
 Common causes:
-- Missing `JWT_SECRET` or `POSTGRES_PASSWORD`: the backend exits immediately with an error message
-- Port 8000 or 3000 already in use: change the host port in `docker-compose.yml` (e.g. `"8080:8000"`)
+- Missing `JWT_SECRET` or `POSTGRES_PASSWORD`: Compose refuses to start and names the missing variable
+- Port 3000 already in use: change the frontend's host port in `docker-compose.yml` (e.g. `"8080:3000"`)
+- The frontend waits until the backend reports healthy; check `docker compose ps` and the backend log if it never starts
+- The backend log shows an Alembic error such as `Can't locate revision` after you switched to an older image: the database was migrated by a newer version. Go back to the newer image, or restore the pre-update backup as described in [Rolling back](#rolling-back)
 
 ### Database connection errors
 
@@ -596,10 +740,11 @@ If running locally without TLS, keep `SECURE_COOKIES=false`.
 
 ### Push notifications not working
 
-- VAPID keys must be set in `.env` **and** the backend must be restarted
+- VAPID keys must be set in `.env` **and** the backend recreated with `docker compose up -d`; `docker compose restart` does not apply `.env` changes
 - Push notifications require HTTPS, so they will not work over plain HTTP
-- The user must explicitly enable notifications in their profile settings
+- The user must explicitly enable push under **Settings → My account → Notifications**
 - Check browser permissions (Settings > Site permissions > Notifications)
+- Reminders at the wrong time usually mean `TZ` is not set; see [Reminder timing](#reminder-timing)
 
 ### Rate limiting
 
@@ -611,12 +756,18 @@ The backend applies rate limits to auth endpoints:
 | `POST /auth/login` | 20 requests/minute |
 | `POST /auth/register-with-invite` | 10 requests/minute |
 
-If you hit rate limits during testing, wait 60 seconds or restart the backend container (resets the in-memory rate limiter).
+If you hit rate limits during testing, wait 60 seconds. With Valkey configured, the counters are shared by all backend workers and survive a backend restart; without Valkey, restarting the backend resets them.
+
+### The backend restarts unexpectedly
+
+Open **Manage your family → System** to see unexpected restarts and memory use, then check `docker compose logs backend`. A backend that runs out of memory is stopped by Docker; raise the container's memory limit or reduce `TRIBU_WORKERS`. See [Server health](#server-health).
 
 
 ## Production checklist
 
 - [ ] `JWT_SECRET` and `POSTGRES_PASSWORD` are unique and stored outside Git.
+- [ ] `TZ` is set to the household's time zone.
+- [ ] You chose `latest`, `stable`, or a pinned release tag on purpose, and both images use the same tag.
 - [ ] Reverse proxy provides HTTPS before `SECURE_COOKIES=true` is enabled.
 - [ ] `/api`, `/ws`, `/dav`, and DAV well-known paths route correctly.
 - [ ] Backups are enabled and one restore drill has been tested.
@@ -627,6 +778,7 @@ If you hit rate limits during testing, wait 60 seconds or restart the backend co
 ## Related guides
 
 - [Getting Started](Getting-Started)
+- [Settings and Administration](Settings-and-Administration)
 - [Backup & Restore](Backup-&-Restore)
 - [Troubleshooting](Troubleshooting)
 - [Notifications and Push](Notifications-and-Push)

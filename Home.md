@@ -1,6 +1,6 @@
 # Tribu
 
-**The self-hosted family organizer that makes a busy household feel under control.** Shared calendar, tasks, shopping lists, contacts, birthdays, reminders, quick capture, and household activity in one calm home base, on your server, with your data.
+**The self-hosted family organizer that makes a busy household feel under control.** Today's plan, shared calendar, tasks, shopping lists, meals, contacts, birthdays, rewards, gifts, and reminders in one calm home base, on your server, with your data.
 
 ---
 
@@ -8,14 +8,15 @@
 
 | I want to... | Start here | What you get |
 |--------------|------------|--------------|
-| Understand Tribu in a few minutes | [Getting Started](Getting-Started) | A guided product tour and first-week checklist |
-| Install Tribu on my server | [Self-Hosting Guide](Self-Hosting) | Docker Compose, reverse proxy, updates, backups, troubleshooting |
-| Install Tribu as an app | [Install Tribu as an App](Install-Tribu-as-a-PWA) | PWA installation on Android, iOS, desktop, plus offline/update expectations |
-| Sync phones | [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav) | CalDAV calendars and CardDAV contacts for iPhone, iPad, Android, and DAV clients |
-| Use a kitchen tablet or wall display | [Shared Home Display](Shared-Home-Display) | A safe read-only household screen without logging in as a real person |
+| Understand Tribu in a few minutes | [Getting Started](Getting-Started) | A guided tour and first-week checklist |
+| Find my way around the app | [Today and Navigation](Today-and-Navigation) | Today, Plan, Lists, Family, the header, and the family overview |
+| Install Tribu on my server | [Self-Hosting Guide](Self-Hosting) | Docker Compose, reverse proxy, image tags, updates, rollback, server health |
+| Install Tribu as an app | [Install Tribu as an App](Install-Tribu-as-a-PWA) | PWA installation, shortcuts, sharing, and offline limits |
+| Sync phones | [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav) | CalDAV calendars, CardDAV contacts, and optional task sync |
+| Use a kitchen tablet or wall display | [Shared Home Display](Shared-Home-Display) | A safe read-only household screen, including e-ink frames |
 | Connect Home Assistant | [Home Assistant](Home-Assistant) | Sensors, quick capture, webhook automations, and a dashboard card |
 | Set up SSO | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | Authentik, Zitadel, Keycloak, or generic OIDC login |
-| Back up or restore | [Backup & Restore](Backup-&-Restore) | Admin backups, setup restore, Compose backup and restore commands, retention, and external storage notes |
+| Back up or restore | [Backup & Restore](Backup-&-Restore) | Admin backups, setup restore, Compose commands, and rollback notes |
 | Contribute | [Contributing](Contributing) | Contributor routing, architecture links, and docs contribution ideas |
 
 Need help or want to share a setup?
@@ -30,24 +31,25 @@ Need help or want to share a setup?
 
 ## Why Tribu?
 
-Most family organizer apps split everyday life across too many places: one calendar here, a shopping app there, tasks in chat, birthdays somewhere else, and household knowledge spread across everyone’s heads. Tribu brings those moving parts together in one self-hosted home base your family can actually use.
+Most family organizer apps split everyday life across too many places: one calendar here, a shopping app there, tasks in chat, birthdays somewhere else, and household knowledge spread across everyone's heads. Tribu brings those moving parts together in one self-hosted home base your family can actually use.
 
-It is built for the real rhythm of household life: planning the week, sharing responsibility, keeping shopping in sync, and making sure important dates do not quietly disappear.
+It is built for the real rhythm of household life: seeing the day, planning the week, sharing responsibility, keeping shopping in sync, and making sure important dates do not quietly disappear.
 
 - **Self-hosted and privacy-respecting:** keep your family data on hardware you control
-- **Covers everyday essentials:** calendar, tasks, shopping, contacts, birthdays, reminders, quick capture, activity, rewards, meals, recipes, gifts, and templates
-- **Designed for shared visibility:** the things your household needs are visible on phones, desktops, and shared home displays
+- **The day at a glance:** Today shows events, tasks, meals, routines, and birthdays in one timeline
+- **Capture in one line:** type `Tomorrow 3 pm dentist` or `2 kg apples` and Tribu suggests what to create
+- **Made for the whole family:** children get their own Today, can suggest things, and collect stars
 - **Safe for kitchen tablets and wall screens:** pair a dedicated display device instead of leaving a parent account signed in
-- **Syncs with devices people already use:** CalDAV and CardDAV support for phones and compatible clients
+- **Syncs with devices people already use:** CalDAV and CardDAV for phones and compatible clients
 - **Easy to explore before committing:** interactive demo mode with realistic sample data, no backend required
-- **Bilingual and extensible:** German and English out of the box, with manifest-based themes, language packs, and module metadata
+- **24 interface languages and extensible:** with manifest-based themes, language packs, and module metadata
 
 ## What you can do after 10 minutes
 
 - run Tribu with Docker Compose
 - create the first admin user and household
 - add a few calendar events, contacts, birthdays, tasks, and shopping items
-- test the demo or onboarding flow with realistic family data
+- try the demo with realistic family data
 - decide whether to add phone sync, push notifications, a wall display, or Home Assistant next
 
 ---
@@ -56,64 +58,44 @@ It is built for the real rhythm of household life: planning the week, sharing re
 
 | Topic | Use it for |
 |-------|------------|
-| [Getting Started](Getting-Started) | Product tour, first-week setup, and recommended order |
-| [Calendar and Events](Calendar-and-Events) | Events, recurring plans, locations, colors, icons, birthdays, and DAV sync expectations |
-| [Tasks and Responsibilities](Tasks-and-Responsibilities) | Task ownership, priorities, recurring tasks, child restrictions, and household routines |
-| [Shopping Lists](Shopping-Lists) | Shared lists, live sync, reusable items, templates, and common shopping workflows |
-| [Contacts and Birthdays](Contacts-and-Birthdays) | Contact storage, birthday extraction, CSV import/export, and CardDAV notes |
-| [Notifications and Push](Notifications-and-Push) | In-app feed, SSE, browser push, external destinations, VAPID setup, quiet expectations, and troubleshooting |
-| [Quick Capture and Activity](Quick-Capture-and-Activity) | Capture inbox, converting notes into action, and household activity history |
-| [Rewards](Rewards) | Family token economy, earning rules, rewards, child progress, and when to use it |
-| [Meal Planning and Recipes](Meal-Planning-and-Recipes) | Weekly meal planning, recipes, ingredients, and pushing meal ingredients to shopping |
-| [Gifts](Gifts) | Gift idea tracking, prices, status, and privacy expectations |
-| [Household Templates and Setup Checklist](Household-Templates-and-Setup-Checklist) | First-week templates and setup checklist for fast household onboarding |
-| [Webhooks](Webhooks) | Outbound event subscriptions, test deliveries, redaction, and integration patterns |
-| [Mobile Daily Snapshot API](Mobile-Daily-Snapshot-API) | Compact daily context for lightweight mobile or companion clients |
+| [Getting Started](Getting-Started) | Tour, first install, first-week setup, and recommended order |
+| [Today and Navigation](Today-and-Navigation) | The four areas, Today, the children's Today, and the family overview |
+| [Quick Capture and Activity](Quick-Capture-and-Activity) | The **+** field, children's suggestions, the inbox, sharing into Tribu, and household activity |
+| [Calendar and Events](Calendar-and-Events) | Events, recurrence, colours, icons, ICS import and feeds, and DAV sync expectations |
+| [Week at a Glance and School Timetables](Weekly-Plan-and-School-Timetables) | Planning the family week and keeping school timetables |
+| [Tasks and Responsibilities](Tasks-and-Responsibilities) | Due-date groups, recurrence, swipe and undo, offline check-offs, and child restrictions |
+| [Shopping Lists](Shopping-Lists) | Shared lists, swipes, shopping mode, categories, recipe sources, and store searches |
+| [Meal Planning and Recipes](Meal-Planning-and-Recipes) | Weekly meals, suggestions, ingredient preview, recipe import, and meal reminders |
+| [Contacts and Birthdays](Contacts-and-Birthdays) | One place for contacts and birthdays, duplicates, and family member links |
+| [Rewards](Rewards) | Stars, wishes, family goals, and praise |
+| [Gifts](Gifts) | Gift ideas and wishes around people and occasions, and their privacy rules |
+| [Notifications and Push](Notifications-and-Push) | In-app feed, push categories, reminder buttons, external destinations, and troubleshooting |
+| [Settings and Administration](Settings-and-Administration) | Settings levels, family areas, Manage your family, and system health |
+| [Household Templates and Setup Checklist](Household-Templates-and-Setup-Checklist) | First-week templates and setup checklist |
+| [Webhooks](Webhooks) | Outbound event subscriptions, test deliveries, and integration patterns |
+| [Mobile Daily Snapshot API](Mobile-Daily-Snapshot-API) | Compact daily context for lightweight clients |
 
 ## Operator and integration docs
 
 | Topic | Use it for |
 |-------|------------|
-| [Self-Hosting Guide](Self-Hosting) | Installation, reverse proxy, config, updates, phone sync, push, and troubleshooting |
+| [Self-Hosting Guide](Self-Hosting) | Installation, reverse proxy, configuration, image tags, updates, rollback, server health, phone sync, and push |
 | [Backup & Restore](Backup-&-Restore) | Backup contents, Admin schedules, setup restore, Compose commands, restore drills, and external storage |
-| [Shared Home Display](Shared-Home-Display) | Pairing and operating display devices |
+| [Shared Home Display](Shared-Home-Display) | Pairing, configuring, and operating display devices and e-ink frames |
 | [Home Assistant](Home-Assistant) | REST sensors, quick capture, webhooks, and dashboard example |
 | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | OIDC provider setup and login behavior |
 | [Troubleshooting](Troubleshooting) | Central support checklist for install, login, reverse proxy, DAV, push, display, and integrations |
 | [Architecture](Architecture) | Module boundaries, runtime flows, and contributor orientation |
 | [Plugin Manifest](Plugin-Manifest) | Current manifest metadata and future extension direction |
-| [Roadmap](Roadmap) | What is complete, what is next, and how to influence priorities |
+| [Roadmap](Roadmap) | What is shipped now, what is next, and how to influence priorities |
 | [Changelog](Changelog) | Release history and upgrade notes |
+| [Wiki Topic Audit](Wiki-Topic-Audit) | For maintainers: which source version each page was checked against, and drift checks |
 
 ---
 
 ## Screenshots
 
-### Desktop: Morning Mist Theme (Default)
-
-| Dashboard | Calendar |
-|-----------|----------|
-| ![Dashboard Light](images/dashboard-light.png) | ![Calendar Light](images/calendar-light.png) |
-
-| Tasks | Shopping |
-|-------|----------|
-| ![Tasks Light](images/tasks-light.png) | ![Shopping Light](images/shopping-light.png) |
-
-| Contacts | Settings |
-|----------|----------|
-| ![Contacts Light](images/contacts-light.png) | ![Settings](https://raw.githubusercontent.com/itsDNNS/tribu/7fed7f907c6aebf0a853d2bc7af9d71d72e9410f/docs/assets/settings-1440-light.png) |
-
-### Mobile (390px)
-
-| Dashboard | Shopping | Calendar |
-|-----------|----------|----------|
-| ![Mobile Dashboard](images/mobile-dashboard.png) | ![Mobile Shopping](images/mobile-shopping.png) | ![Mobile Calendar](images/mobile-calendar.png) |
-
----
-
-![Settings, mobile dark theme](https://raw.githubusercontent.com/itsDNNS/tribu/7fed7f907c6aebf0a853d2bc7af9d71d72e9410f/docs/assets/settings-390-dark.png)
-
-The settings screenshots use a local production build with synthetic family data; the mobile view uses Chromium device emulation.
+The screenshots that used to be on this page showed the former dashboard and navigation, which Tribu replaced in September 2026. They were removed so they do not mislead. The [README](https://github.com/itsDNNS/tribu#readme) shows the current Shared Home Display.
 
 ## Support and community
 
