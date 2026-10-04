@@ -86,10 +86,10 @@ It is built for the real rhythm of household life: seeing the day, planning the 
 | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | OIDC provider setup and login behavior |
 | [Troubleshooting](Troubleshooting) | Central support checklist for install, login, reverse proxy, DAV, push, display, and integrations |
 | [Architecture](Architecture) | Module boundaries, runtime flows, and contributor orientation |
+| [Design and Frontend Guidelines](Design-and-Frontend-Guidelines) | Design tokens, themes, layout, accessibility, and where UI code lives |
 | [Plugin Manifest](Plugin-Manifest) | Current manifest metadata and future extension direction |
-| [Roadmap](Roadmap) | What is shipped now, what is next, and how to influence priorities |
+| [Roadmap](Roadmap) | What is shipped now, what is next, what is not planned, and how to influence priorities |
 | [Changelog](Changelog) | Release history and upgrade notes |
-| [Wiki Topic Audit](Wiki-Topic-Audit) | For maintainers: which source version each page was checked against, and drift checks |
 
 ---
 

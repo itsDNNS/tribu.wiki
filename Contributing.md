@@ -15,6 +15,7 @@ Use that file for:
 If you are already contributing and want more context, these pages are useful:
 
 - [Architecture](Architecture)
+- [Design and Frontend Guidelines](Design-and-Frontend-Guidelines)
 - [Plugin Manifest](Plugin-Manifest)
 - [Roadmap](Roadmap)
 - [Home](Home)
@@ -32,9 +33,11 @@ Docs improvements are useful even without code changes. Good contributions inclu
 - linking related pages
 - documenting common self-hosting setups
 
-Before changing a topic page, check [Wiki Topic Audit](Wiki-Topic-Audit) for the source version it was last checked against and the drift checks to repeat.
+This Wiki is the single home for Tribu's user, operator, and developer documentation. The repository keeps only the README, CONTRIBUTING.md, SECURITY.md, the license, and the GitHub issue and pull request templates, so new guides and reference material belong here.
 
-If you are unsure whether a docs change belongs in the Wiki or repo, open a [Discussions Ideas](https://github.com/itsDNNS/tribu/discussions/categories/ideas) thread first.
+Before changing a topic page, compare it with the current source: UI labels in `frontend/i18n/en.json`, navigation in `frontend/lib/navigation.js`, configuration in `docker/`, and behavior in the backend routers and tests. Where the page and the code disagree, the code wins. Use placeholders for hosts, tokens, and secrets, and follow the public copy rules in [CONTRIBUTING.md](https://github.com/itsDNNS/tribu/blob/main/CONTRIBUTING.md#public-copy).
+
+If you are unsure where a docs change belongs, open a [Discussions Ideas](https://github.com/itsDNNS/tribu/discussions/categories/ideas) thread first.
 
 ## Recommended path
 

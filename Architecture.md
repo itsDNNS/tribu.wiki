@@ -136,7 +136,7 @@ Settings are grouped by level: this device (stored in the browser), my account, 
 
 Some rules are described by case files with expected results, so tests and any other client can be checked against the same cases: the Today timeline (`lib/today/todayCases.json`), the capture parser (`lib/capture/captureCases.json`), the family hub (`lib/family/familyCases.json`), and activity sentences (`lib/activity/activityCases.json`).
 
-Design tokens live in `frontend/design/tokens.json`; `npm run tokens:generate` writes `styles/tokens.css`, and tests check that both match and that text roles meet WCAG AA contrast.
+Design tokens live in `frontend/design/tokens.json`; `npm run tokens:generate` writes `styles/tokens.css`, and tests check that both match and that text roles meet WCAG AA contrast. See [Design and Frontend Guidelines](Design-and-Frontend-Guidelines) for tokens, themes, layout, and accessibility rules.
 
 ## Authentication and security
 
@@ -210,6 +210,7 @@ Published backend and frontend images support `linux/amd64` and `linux/arm64` an
 
 ## Related pages
 
+- [Design and Frontend Guidelines](Design-and-Frontend-Guidelines)
 - [Plugin Manifest](Plugin-Manifest)
 - [Self-Hosting](Self-Hosting)
 - [Webhooks](Webhooks)

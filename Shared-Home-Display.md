@@ -229,10 +229,83 @@ Placement tips:
 - The display page is served at `/display`; the e-ink picture at `/display/image.png`.
 - Pairing links include the display token as a `token` query parameter. After first load, the page removes it from the URL and stores it locally.
 - The backend tracks when a display token is used, so admins can see stale or unused devices (**Last used**).
-- Display settings are stored with the display device. The server normalizes them: unknown or misplaced cards are dropped, intervals are clamped, and missing values fall back to defaults. Exact fields are in the backend's API documentation; see [Self-Hosting: API documentation](Self-Hosting#api-documentation).
+- Display settings are stored with the display device. The server normalizes them: unknown or misplaced cards are dropped, intervals are clamped, and missing values fall back to defaults. See [Configuration reference](#configuration-reference) for the fields.
 - Back up the database normally. Display devices are regular records and are included with the rest of Tribu data.
 
 If a display cannot load after an update, first check that the backend and frontend run the same version and that migrations have run.
+
+---
+
+## Configuration reference
+
+The display editor writes these settings for you. Use this reference when you configure displays through the backend API, for example from an automation. All calls need a family admin; a personal access token needs `families:write` to change settings and `families:read` to read them.
+
+- `POST /families/{family_id}/display-devices` creates a display from a `name` and optional settings. Its response contains the token, once.
+- `PATCH /families/{family_id}/display-devices/{device_id}` changes `name`, `display_mode`, `refresh_interval_seconds`, or `layout_config`. Omitted fields retain their saved values, subject to normalization for the resulting display mode. A removed display, or one from another family, returns `404`. The response shows the device with its saved, normalized settings and never contains the token.
+
+The backend's API documentation ([Self-Hosting: API documentation](Self-Hosting#api-documentation)) lists these request fields but describes `layout_config` only as an object. Its fields are described here.
+
+| Field | Values | Default |
+|-------|--------|---------|
+| `display_mode` | `tablet` or `eink`; anything else becomes `tablet` | `tablet` |
+| `refresh_interval_seconds` | Tablet 30 to 3600, e-ink 300 to 86400; values outside are clamped | 60 on tablets, 600 on e-ink |
+| `layout_config` | The stage layout below | The example below |
+
+### Layout
+
+This example is the default layout:
+
+```json
+{
+  "version": 2,
+  "zones": {
+    "a": { "cards": ["dinner", "shopping", "weather"], "interval_seconds": 60 },
+    "b": { "cards": ["reminders", "school"], "interval_seconds": 60 },
+    "c": { "cards": ["soon", "stars"], "interval_seconds": 60 },
+    "d": { "cards": ["people", "week"], "interval_seconds": 60 }
+  },
+  "stagger": true,
+  "skip_empty": true,
+  "pause_on_touch": true,
+  "day_parts": { "morning_start": "05:30", "morning_end": "09:00", "evening_start": "18:00", "night_start": "22:00" },
+  "eink_format": "compact",
+  "language": "auto",
+  "theme_mode": "auto",
+  "arrangement": "standard",
+  "timetable_id": null,
+  "timetable_pin": { "enabled": false, "from": "06:30", "until": "08:00" }
+}
+```
+
+| Field | Meaning and values |
+|-------|--------------------|
+| `version` | Must be `2`. Without it, the whole layout falls back to the defaults. |
+| `zones.a`, `zones.b`, `zones.c` | The areas on the right. `cards`: up to six of `dinner` (**Meals**), `shopping` (**Shopping list**), `weather` (**Weather today**), `reminders` (**Don't forget**), `school` (**Timetable (today)**), `soon` (**Coming up**), `stars` (**Stars**), `birthdays` (**Birthdays**). |
+| `zones.d` | The wide area at the bottom. `cards`: `people` (**People**), `week` (**This week**), `timetable` (**Timetable (week)**). `timetable` is only shown with the `bottom_large` arrangement. |
+| `interval_seconds` | Per zone, how long each card stays: 15 to 600 seconds. |
+| `stagger`, `skip_empty`, `pause_on_touch` | `true` or `false`: **Change one area at a time**, **Skip empty cards**, **Hold on touch**. |
+| `theme_mode` | `auto` (**Dim at night**), `light`, or `dark`. |
+| `day_parts` | Start of morning, end of morning, start of evening, and start of night, each as 24-hour `HH:MM`. |
+| `eink_format` | `compact` (800 × 480) or `large` (1200 × 825). |
+| `language` | `auto` (the device language) or a language code such as `de` or `de-DE`. |
+| `arrangement` | `standard`, `bottom_large` (**Large bottom**), `right_tall` (**Tall right**), or `timetable` (**Timetable only**). |
+| `timetable_id` | The timetable that **Timetable only** shows; `null` means the family's first. |
+| `timetable_pin` | **Keep the timetable up in the morning**: `enabled`, plus `from` and `until` as `HH:MM`. Applies only with `bottom_large`. |
+
+How the server normalizes a layout:
+
+- A `layout_config` you send replaces the saved one. Fields you leave out take the defaults above, not their previous values, so send the complete layout.
+- Unknown cards, cards in the wrong zone, and repeated cards are dropped. A zone without a valid card gets its default cards.
+- Intervals are clamped to their range. Invalid times, values, or a `timetable_id` that is not a positive number fall back to the default for that field.
+
+### Weather place
+
+The weather place belongs to the family and applies to all its displays. Reading it and searching places need `families:read`; changing it needs `families:write`.
+
+- `GET /families/{family_id}/weather-location` returns `name`, `latitude`, and `longitude`, all `null` while weather is off.
+- `PUT /families/{family_id}/weather-location` sets the place with `name` (1 to 120 characters), `latitude` (-90 to 90), and `longitude` (-180 to 180).
+- `DELETE /families/{family_id}/weather-location` turns weather off.
+- `GET /families/{family_id}/weather-location/search?q=...&lang=en` searches places through Open-Meteo's geocoder. `q` needs 2 to 80 characters and `lang` is a two-letter language code. Each result has `name`, `region`, `country`, `latitude`, and `longitude`. If the geocoder cannot be reached, the call returns `502`.
 
 ---
 

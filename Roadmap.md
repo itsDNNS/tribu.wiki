@@ -28,6 +28,16 @@ The September 2026 releases (v2026-09-27 to v2026-09-30) reshaped the web app ar
 - Optional MQTT for IoT scenarios.
 - Additional community-maintained language and theme packs.
 
+## Not planned
+
+These are outside Tribu's product shape for now:
+
+- Cloud-hosted accounts operated by the project.
+- Advertising, tracking, or telemetry that reports from private households.
+- A shared display that behaves like a normal signed-in user.
+- Broad enterprise project-management workflows that do not fit family life.
+- A feature race that makes core household planning harder to understand.
+
 ---
 
 ## Phase 0: Foundation
