@@ -39,7 +39,7 @@ On iPhone and iPad, Web Push works for installed Home Screen apps on supported i
 | **Task due reminders** | tasks that are due soon or overdue | on |
 | **Birthdays** | birthday reminders, and a week before when no gift is planned yet | on |
 | **Meal reminders** | the evening before a planned meal, what is not on the shopping list yet | on |
-| **Weekly duties** | on Sunday evening, how many of the coming week's [weekly duties](Tasks-and-Responsibilities#weekly-duties) are yours | on |
+| **Weekly duties** | on Sunday evening, how many of the coming week's [weekly duties](Tasks-and-Responsibilities#weekly-duties) are yours (only when you have at least one) | on |
 | **Rewards** | praise you receive, and wishes waiting for a grown-up | on |
 | **Event assignments** | events where someone assigns you | off |
 | **Shopping changes** | shopping list updates | off |

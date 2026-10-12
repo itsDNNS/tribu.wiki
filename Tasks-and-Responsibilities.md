@@ -39,7 +39,7 @@ Weekly duties are for a schedule that repeats every week but changes now and the
 - Changing a duty updates its open tasks of the coming days: a new title keeps a task someone moved by hand where it is, a new time applies to all open dates. Done tasks never change. Deleting a duty removes its open tasks from today on.
 - Children see weekly duties but cannot change them. A member who leaves the family drops out of the schedule.
 
-On Sunday evening, every grown-up gets a heads-up with how many of the coming week's duties are theirs. See [Notifications and Push](Notifications-and-Push#push-categories).
+On Sunday evening, every grown-up with duties in the coming week gets a heads-up with how many are theirs; with none, there is no message. See [Notifications and Push](Notifications-and-Push#push-categories).
 
 ## Finish, postpone, or delete
 
