@@ -39,13 +39,14 @@ On iPhone and iPad, Web Push works for installed Home Screen apps on supported i
 | **Task due reminders** | tasks that are due soon or overdue | on |
 | **Birthdays** | birthday reminders, and a week before when no gift is planned yet | on |
 | **Meal reminders** | the evening before a planned meal, what is not on the shopping list yet | on |
+| **Weekly duties** | on Sunday evening, how many of the coming week's [weekly duties](Tasks-and-Responsibilities#weekly-duties) are yours | on |
 | **Rewards** | praise you receive, and wishes waiting for a grown-up | on |
 | **Event assignments** | events where someone assigns you | off |
 | **Shopping changes** | shopping list updates | off |
 | **Meal plan changes** | updates to planned meals | off |
 | **Family changes** | important household and member updates, including children's suggestions | off |
 
-Some reminders are only for grown-ups: meal reminders, gift reminders, children's suggestions, and wishes waiting for a yes.
+Some reminders are only for grown-ups: meal reminders, gift reminders, the weekly duties heads-up, children's suggestions, and wishes waiting for a yes.
 
 ## Reminder buttons
 
@@ -67,6 +68,8 @@ The buttons only appear in push messages, not in the in-app notification center.
 ## Reminder timing and language
 
 Calendar reminders are checked once per minute in the server's time zone (`TZ`). They are sent with high urgency, expire when the event starts, and show the absolute start time, so a delayed message never shows an outdated countdown.
+
+The weekly duties heads-up goes out on Sunday from 18:00. If quiet hours cover the whole evening, it arrives on Monday morning instead, until noon.
 
 Reminders and their buttons use the language each person chose in **Settings → This device → Language**, which Tribu also saves to their account.
 

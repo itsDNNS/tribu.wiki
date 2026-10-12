@@ -6,6 +6,7 @@ Use tasks for shared household responsibilities, routines, and one-off to-dos. T
 
 - title, notes, due date (with or without a time), priority, and assignee
 - recurring tasks: daily, weekly, every 2 weeks, monthly, the first weekday of the month (for example **First Monday monthly**), and yearly
+- weekly duties: a weekly schedule with a default person per weekday, changes for single dates, and tasks created for the coming week
 - groups by due date
 - swipe, postpone, and undo
 - reward stars for finishing a task, when [Rewards](Rewards) is in use
@@ -25,6 +26,20 @@ Use the person chips at the top to see one person's tasks.
 - Select **New task**, or use **+**. See [Quick Capture and Activity](Quick-Capture-and-Activity) for the one-line field, for example `Water the plants every Sunday`.
 - Tap a task to edit it.
 - In a recurring task, **Recurrence** offers **Daily**, **Weekly**, **Every 2 weeks**, **Monthly**, the first weekday of the month, and **Yearly**.
+
+## Weekly duties
+
+Weekly duties are for a schedule that repeats every week but changes now and then, for example "Pick up the kids" at 15:30: one parent on Monday and Tuesday, the other Wednesday to Friday. Open them with **Weekly duties** at the top of the task list.
+
+- **Set up a duty**: select **New duty**, enter what needs doing, a time (leave it empty for the whole day), and tick the weekdays with the person who usually does it.
+- **Take turns every other week**: tick it to give each weekday a person for **Week A** and one for **Week B**, and say whether this week is week A or B. Weeks change on Monday.
+- **Change a single date**: in the week view, tap the date and choose someone else, **Skip this date**, or **Back to the usual person**. This works up to two years ahead and never changes the weekly schedule; a one-off change does not carry over to the next week. Changed dates are marked **Changed**, skipped ones **Skipped**.
+- **Tasks**: Tribu creates the tasks for the coming seven days, already assigned to the person for that date, so they show up on Today, in reminders, on shared displays, and in phone sync. They are marked **Weekly duty** in the task list.
+- Reassigning or deleting one of those tasks directly counts as a change for that date only.
+- Changing a duty updates its open tasks of the coming days: a new title keeps a task someone moved by hand where it is, a new time applies to all open dates. Done tasks never change. Deleting a duty removes its open tasks from today on.
+- Children see weekly duties but cannot change them. A member who leaves the family drops out of the schedule.
+
+On Sunday evening, every grown-up gets a heads-up with how many of the coming week's duties are theirs. See [Notifications and Push](Notifications-and-Push#push-categories).
 
 ## Finish, postpone, or delete
 
@@ -70,6 +85,12 @@ This is expected. Use an adult or admin account for creating, editing, deleting,
 
 - Check the recurrence setting on the task.
 - If you just finished it, wait for the six-second undo window; the next occurrence is created when the completion reaches the server.
+
+### A weekly duty task is missing or has the wrong person
+
+- Tasks exist only for the coming seven days; later dates appear on their own once they come into range.
+- A timed duty that was set up after its time today starts tomorrow.
+- Check the week view: the date may be skipped or given to someone else. **Back to the usual person** undoes that.
 
 ### A finished or deleted task came back
 
