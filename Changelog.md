@@ -19,7 +19,7 @@ Changes on `main` after v2026-09-30 that are not part of a tagged release at the
 
 - **Family switch:** contacts and the quick-capture inbox no longer show late responses from the family you switched away from (#576).
 - **Missing texts:** the gifts overview, delete buttons, and the phone sync loading state showed raw text keys; they now read normally. Spanish "close" is corrected.
-- **Weekly duties:** a weekly schedule with a default person per weekday, changes for single dates up to two years ahead that never carry over, optional turns every other week, and tasks created for the coming week, already assigned. Grown-ups with duties in the coming week get a heads-up on Sunday evening (new push category **Weekly duties**) (#587, #589, #590, #591, discussion #586). See [Tasks and Responsibilities](Tasks-and-Responsibilities#weekly-duties).
+- **Weekly duties:** a weekly schedule with a default person per weekday, changes for single dates up to two years ahead that never carry over, optional turns every other week, and tasks created for the coming week, already assigned. Grown-ups with duties in the coming week get a heads-up on Sunday evening (new push category **Weekly duties**) (#587, #589, #590, #591, discussion #586). Single weekdays can have their own time (#592), and a duty can pause for a while, for example during school holidays (#593). See [Tasks and Responsibilities](Tasks-and-Responsibilities#weekly-duties).
 - **Task dialog:** **New task** and **Edit task** have their card and layout back (#588).
 - **Notification destinations:** Apprise 2.0 (#582).
 - **Security updates:** sharp and source-map-js in the frontend (#583).

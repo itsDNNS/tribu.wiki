@@ -32,8 +32,10 @@ Use the person chips at the top to see one person's tasks.
 Weekly duties are for a schedule that repeats every week but changes now and then, for example "Pick up the kids" at 15:30: one parent on Monday and Tuesday, the other Wednesday to Friday. Open them with **Weekly duties** at the top of the task list.
 
 - **Set up a duty**: select **New duty**, enter what needs doing, a time (leave it empty for the whole day), and tick the weekdays with the person who usually does it.
+- **A different time on some days**: each ticked day shows its usual time; tap it to give that day a time of its own, for example pickup at 12:00 on Wednesdays. Clear it to go back to the usual time.
 - **Take turns every other week**: tick it to give each weekday a person for **Week A** and one for **Week B**, and say whether this week is week A or B. Weeks change on Monday.
 - **Change a single date**: in the week view, tap the date and choose someone else, **Skip this date**, or **Back to the usual person**. This works up to two years ahead and never changes the weekly schedule; a one-off change does not carry over to the next week. Changed dates are marked **Changed**, skipped ones **Skipped**.
+- **Pause a duty**: use the pause button next to a duty to pause it from one date to another, for example during school holidays. No tasks are created in that time and paused dates read **Paused** in the week. A person set for a single date still does it. Pauses show under the duty with their dates; tap one to end it (**Undo** brings it back).
 - **Tasks**: Tribu creates the tasks for the coming seven days, already assigned to the person for that date, so they show up on Today, in reminders, on shared displays, and in phone sync. They are marked **Weekly duty** in the task list.
 - Reassigning or deleting one of those tasks directly counts as a change for that date only.
 - Changing a duty updates its open tasks of the coming days: a new title keeps a task someone moved by hand where it is, a new time applies to all open dates. Done tasks never change. Deleting a duty removes its open tasks from today on.
@@ -90,7 +92,7 @@ This is expected. Use an adult or admin account for creating, editing, deleting,
 
 - Tasks exist only for the coming seven days; later dates appear on their own once they come into range.
 - A timed duty that was set up after its time today starts tomorrow.
-- Check the week view: the date may be skipped or given to someone else. **Back to the usual person** undoes that.
+- Check the week view: the date may be skipped, paused, or given to someone else. **Back to the usual person** undoes a single change; a pause ends from the duty's pause badge.
 
 ### A finished or deleted task came back
 
