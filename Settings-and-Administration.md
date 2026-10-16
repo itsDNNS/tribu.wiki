@@ -18,7 +18,7 @@ Applies only to the browser or installed app you are using:
 
 Applies to you on all your devices:
 
-- **Account**: profile, personal colour, profile picture, and security
+- **Account**: profile, personal colour, profile picture, password, and [two-step sign-in](Two-Step-Sign-In)
 - **Notifications**: reminders, quiet hours, and browser push. See [Notifications and Push](Notifications-and-Push).
 - **Navigation**: the order of the pages within each area
 - **Phone sync** and **API Tokens**: see [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav). Not shown to children.
@@ -60,7 +60,7 @@ When an area is off:
 
 Family admins open **Manage your family** from the account menu, or from a family admin row in Settings. It has seven sections: **Members**, **Invitations**, **Displays**, **Single Sign-On**, **Backups**, **System**, and **Audit Log**.
 
-- **Members**: search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation. Child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. Name and email are set when an account is created and cannot be changed afterwards, so the dialog shows them read-only. A failed save keeps the draft open so you can retry.
+- **Members**: search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation. Child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. Name and email are set when an account is created and cannot be changed afterwards, so the dialog shows them read-only. A failed save keeps the draft open so you can retry. The dialog can also reset a member's password or [two-step sign-in](Two-Step-Sign-In#lost-your-phone-and-your-recovery-codes).
 - **Invitations**: create a link and filter existing invitations by status. Copy a new link before leaving the section.
 - **Displays**: pair and configure shared screens. See [Shared Home Display](Shared-Home-Display).
 - **Single Sign-On**: see [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29).
@@ -87,5 +87,6 @@ When the backend crashes three times within an hour, the instance admin gets a n
 - [Today and Navigation](Today-and-Navigation)
 - [Getting Started](Getting-Started)
 - [Notifications and Push](Notifications-and-Push)
+- [Two-Step Sign-In](Two-Step-Sign-In)
 - [Shared Home Display](Shared-Home-Display)
 - [Self-Hosting](Self-Hosting)
