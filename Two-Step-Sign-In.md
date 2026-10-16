@@ -8,9 +8,9 @@ It is optional and set up by each person for their own account. It applies to si
 
 1. Open **Settings → Account → Two-step sign-in** and choose **Turn on**.
 2. Enter your password.
-3. Scan the QR code with an authenticator app, for example Aegis, 2FAS, Google Authenticator, or Microsoft Authenticator. If scanning does not work, type the key shown below the code into the app.
+3. Scan the QR code with an authenticator app, for example Aegis, 2FAS, Google Authenticator, or Microsoft Authenticator. If scanning does not work, type the key shown below the code into the app. Setting it up in the Tribu app on the same phone? Choose **Open in authenticator app**, or **Copy key** and paste the key into the app.
 4. Enter the 6-digit code the app shows and choose **Turn on**.
-5. Save the 10 recovery codes, for example with **Download**, somewhere safe outside Tribu. They are shown only once. Tick **I have saved my recovery codes** and choose **Done**.
+5. Save the 10 recovery codes, for example with **Download** or **Copy codes**, somewhere safe outside Tribu. They are shown only once. Tick **I have saved my recovery codes** and choose **Done**.
 
 From now on, the login page asks for a code after your password.
 
