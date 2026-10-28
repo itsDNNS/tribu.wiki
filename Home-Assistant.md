@@ -138,6 +138,16 @@ Subscribe that endpoint to useful Tribu events, for example:
 
 The package includes a simple persistent notification automation so you can verify that Home Assistant receives events. Replace it with your own automations when the connection works.
 
+By default, webhooks only reach hosts with a public address. If Home Assistant runs on your local network, or its hostname resolves to a private address such as your reverse proxy, allow that hostname with `WEBHOOK_ALLOWED_HOSTS` in your `.env`:
+
+```bash
+WEBHOOK_ALLOWED_HOSTS=home-assistant.example.com
+```
+
+Use the hostname exactly as it appears in the webhook URL. The reference Compose file passes the setting to the backend. If your Compose file is older, add `WEBHOOK_ALLOWED_HOSTS: ${WEBHOOK_ALLOWED_HOSTS:-}` to the `environment` section of the `backend` service. Then recreate the containers with `docker compose up -d`. Without the setting, a webhook test fails with `NetworkTargetNotAllowed`.
+
+`WEBHOOK_ALLOWED_HOSTS` is available in the `latest` image and in releases after `v2026-10-28`.
+
 `birthday.created` is sent when a client creates a birthday through the `/birthdays` API. Since birthdays became part of contacts in September 2026, adding a contact with a birthday in the web app does not send it.
 
 ## Dashboard example

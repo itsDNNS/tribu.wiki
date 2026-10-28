@@ -92,6 +92,7 @@ The reference Compose file passes these variables from `.env` to the backend:
 | `CORS_ALLOW_LAN_ORIGINS` | `false` | Set to `true` only if you deliberately expose the backend to `192.168.x.x` browser origins. |
 | `TRUSTED_PROXY_CIDRS` | *(empty)* | Comma-separated reverse proxy networks whose `X-Forwarded-For` header may be used for login and registration rate limits. Leave unset unless a trusted proxy sits in front of the backend. |
 | `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS` | `false` | Set to `true` to let calendar feed subscriptions, recipe imports, and gift link previews fetch addresses on your local network. Leave `false` unless you trust the targets. |
+| `WEBHOOK_ALLOWED_HOSTS` | *(empty)* | Comma-separated hosts on your local network that webhooks may reach, for example `homeassistant.lan,192.168.1.50`. List each host exactly as it appears in the webhook URL. Other private or local addresses stay blocked. |
 | `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
 | `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for browser push notifications. |
 | `VAPID_CLAIMS_EMAIL` | *(empty)* | Contact email for VAPID claims, for example `mailto:admin@example.com`. |
