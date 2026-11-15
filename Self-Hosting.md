@@ -17,7 +17,7 @@ If you want the public overview, start with the [README](https://github.com/itsD
 2. Set `TZ` to your household's time zone, for example `Europe/Berlin`.
 3. Start the stack with `docker compose up -d`.
 4. Register the first user. This user becomes the family admin and the instance admin.
-5. Confirm login works before enabling `SECURE_COOKIES=true`.
+5. Confirm login works over HTTPS. With the default `SECURE_COOKIES=auto` the auth cookies get the `Secure` flag on their own once Tribu is reached over HTTPS.
 6. Add a reverse proxy and TLS if exposing Tribu beyond localhost.
 7. Enable backups and download one test archive.
 8. Decide whether to follow `latest` or `stable` images. See [Image tags](#image-tags).
@@ -80,7 +80,7 @@ The reference Compose file passes these variables from `.env` to the backend:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SECURE_COOKIES` | `false` | Set to `true` when running behind a TLS reverse proxy. Enables the `Secure` flag on auth cookies. |
+| `SECURE_COOKIES` | `auto` | `auto` sets the `Secure` flag on auth cookies whenever the browser reaches Tribu over HTTPS (also behind a TLS proxy that sends `X-Forwarded-Proto`). `true` always sets it, `false` never does. Older `.env` files may still say `false` from the previous example; remove that line to use `auto`. |
 | `BASE_URL` | *(auto-detect)* | Public URL of your instance, for example `https://tribu.example.com`. Used for push notification payloads and absolute links. Auto-detected from request headers if not set. |
 | `TZ` | UTC | IANA time zone for family calendar and task times, reminders, and quiet hours, for example `Europe/Berlin`. If unset or invalid, Tribu uses UTC. Audit and session timestamps stay in UTC. |
 | `JWT_EXPIRE_HOURS` | `24` | Lifetime of the short-lived access cookie, in hours. The web app refreshes active sessions with a revocable refresh cookie. |
@@ -88,7 +88,7 @@ The reference Compose file passes these variables from `.env` to the backend:
 | `ALLOW_OPEN_REGISTRATION` | `false` | Enables public registration after initial setup. Keep disabled for normal self-hosted instances and invite users instead. |
 | `SETUP_RESTORE_TOKEN` | empty | Required for initial setup restore. Leave empty to disable setup restore, or set a one-time secret and enter it in the restore screen. |
 | `SETUP_RESTORE_MAX_BYTES` | `104857600` | Maximum setup restore archive size in bytes. |
-| `CORS_ALLOWED_ORIGINS` | *(empty)* | Comma-separated exact browser origins for deployments that call the backend directly. The default allows localhost development origins only. |
+| `CORS_ALLOWED_ORIGINS` | *(empty)* | Comma-separated exact browser origins for deployments that call the backend directly. The default allows localhost development origins only. Listed origins may also use the session cookie; requests that other sites start with the cookie are rejected. |
 | `CORS_ALLOW_LAN_ORIGINS` | `false` | Set to `true` only if you deliberately expose the backend to `192.168.x.x` browser origins. |
 | `TRUSTED_PROXY_CIDRS` | *(empty)* | Comma-separated reverse proxy networks whose `X-Forwarded-For` header may be used for login and registration rate limits. Leave unset unless a trusted proxy sits in front of the backend. |
 | `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS` | `false` | Set to `true` to let calendar feed subscriptions, recipe imports, and gift link previews fetch addresses on your local network. Leave `false` unless you trust the targets. |
@@ -123,7 +123,7 @@ services:
 
 ## Reverse Proxy
 
-Running behind a reverse proxy gives you TLS (HTTPS), a clean domain, and is **required** for secure cookies. Set `SECURE_COOKIES=true` in your `.env` when using any of these.
+Running behind a reverse proxy gives you TLS (HTTPS), a clean domain, and is **required** for secure cookies. With the default `SECURE_COOKIES=auto`, Tribu marks its cookies `Secure` when the proxy reports HTTPS through `X-Forwarded-Proto` (all examples below do); set `SECURE_COOKIES=true` to enforce it regardless.
 
 > **Simplest setup:** send everything to the frontend on port `3000`, with WebSocket upgrade headers. The frontend forwards `/api/*` (without the `/api` prefix), `/ws/shopping/*`, `/dav`, `/.well-known/{caldav,carddav}`, and `/auth/oidc/*` to the backend, and serves `/display/image.png` itself. The first Nginx example below works this way with the reference Compose file.
 >
