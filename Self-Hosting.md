@@ -141,7 +141,7 @@ Running behind a reverse proxy gives you TLS (HTTPS), a clean domain, and is **r
 
 ### Security headers
 
-The frontend sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` and `Cross-Origin-Opener-Policy: same-origin` on every response. Every page except the wall display also refuses to be framed by other sites (`frame-ancestors 'none'`, `X-Frame-Options: DENY`) and blocks plugins and foreign base URLs. `/display` stays embeddable, so a shared home display can sit inside a Home Assistant dashboard or another kiosk page. Your proxy does not need to add these headers; if it sets its own, make sure it does not remove them.
+The frontend sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` and `Cross-Origin-Opener-Policy: same-origin` on every response. Every page except the wall display also refuses to be framed by other sites (`frame-ancestors 'none'`, `X-Frame-Options: DENY`) and blocks plugins and foreign base URLs. `/display` stays embeddable, so a shared home display can sit inside a Home Assistant dashboard or another kiosk page. A `Content-Security-Policy` lets the browser run only Tribu's own script files and its one built-in startup script, and reports (without blocking) anything that bypasses Trusted Types. Your proxy does not need to add these headers; if it sets its own `Content-Security-Policy`, browsers apply both, so a proxy policy can only make it stricter. Make sure it does not remove Tribu's headers.
 
 ### Caddy (recommended)
 
