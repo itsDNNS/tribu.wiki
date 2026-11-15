@@ -23,6 +23,8 @@ Tribu has an in-app notification center and optional browser push notifications 
 
 On iPhone and iPad, Web Push works for installed Home Screen apps on supported iOS and Safari versions, not from every normal browser tab.
 
+Signing out ends push on that device, so a shared tablet stops showing the previous person's reminders. The next person who signs in turns push on again for their own account.
+
 ## Recommended setup
 
 1. Start with in-app notifications only.
