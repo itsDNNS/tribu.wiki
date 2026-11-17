@@ -49,6 +49,10 @@ The editor has a title, date, time, **Who is joining?**, **Location**, colour, a
 
 Members you add under **Who is joining?** get a notice that you assigned them; see the **Event assignments** category in [Notifications and Push](Notifications-and-Push#push-categories). When you change an event's people later, only the newly added members are notified, not the ones who were already assigned.
 
+### Who gets the reminder
+
+By default everyone in the family who has reminders turned on is reminded of every event. When you create an event, tick **Remind only me** below **Who is joining?** to be the only one reminded; this applies to every repetition of the event, and household notification destinations stay silent for it. Only the person who created the event can change this; other members see **Only {name} is reminded.** and can still edit everything else. If that person has left the family, everyone is reminded again. Phone sync and calendar imports cannot set it and do not reset it.
+
 Select an event to see its details. On Today, tapping an event opens the same details in place, with **Show in calendar**.
 
 Deletion requires confirmation. For a recurring event, choose **Only this event** or **All events**. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
@@ -111,6 +115,7 @@ Expected behavior:
 
 - events created in Tribu can appear in a compatible phone calendar
 - events created on a connected phone sync back into Tribu when the token has write scopes
+- editing an event made in Tribu on the phone updates that event instead of creating a copy
 - alarms, links, and other details a calendar app adds to an event are kept and come back to the phone; Tribu itself shows title, time, place, notes, and repetition
 - phones that support incremental sync only download what changed since their last sync
 - one family has one calendar
@@ -134,6 +139,7 @@ The feed contains repetition rules Tribu cannot represent. Those events are impo
 ### Calendar looks too busy
 
 - Use the person chips to look at one person.
+- If reminders for other people's events are too many, ask them to tick **Remind only me** on their own events (see [Who gets the reminder](#who-gets-the-reminder)).
 - Use icons only for event types that need fast recognition.
 - Prefer recurring events for stable routines, not temporary plans.
 
