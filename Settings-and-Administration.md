@@ -21,7 +21,7 @@ Applies to you on all your devices:
 - **Account**: profile, personal colour, profile picture, password, and [two-step sign-in](Two-Step-Sign-In)
 - **Notifications**: reminders, quiet hours, and browser push. See [Notifications and Push](Notifications-and-Push).
 - **Navigation**: the order of the pages within each area
-- **Phone sync** and **API Tokens**: see [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav). Not shown to children.
+- **Phone sync** and **API Tokens**: see [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav) and, for tokens used by AI assistants, [AI Assistants (MCP)](AI-Assistants-%28MCP%29). Not shown to children.
 
 ### Family
 
@@ -88,5 +88,6 @@ When the backend crashes three times within an hour, the instance admin gets a n
 - [Getting Started](Getting-Started)
 - [Notifications and Push](Notifications-and-Push)
 - [Two-Step Sign-In](Two-Step-Sign-In)
+- [AI Assistants (MCP)](AI-Assistants-%28MCP%29)
 - [Shared Home Display](Shared-Home-Display)
 - [Self-Hosting](Self-Hosting)

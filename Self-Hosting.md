@@ -21,7 +21,7 @@ If you want the public overview, start with the [README](https://github.com/itsD
 6. Add a reverse proxy and TLS if exposing Tribu beyond localhost.
 7. Enable backups and download one test archive.
 8. Decide whether to follow `latest` or `stable` images. See [Image tags](#image-tags).
-9. Add optional integrations only after the core app is healthy: phone sync, push, SSO, Home Assistant, wall display, webhooks.
+9. Add optional integrations only after the core app is healthy: phone sync, push, SSO, Home Assistant, wall display, webhooks, AI assistants (MCP).
 
 ## Known good deployment paths
 
@@ -138,6 +138,8 @@ Running behind a reverse proxy gives you TLS (HTTPS), a clean domain, and is **r
 > ```
 >
 > In split setups, `/api` must reach the backend **without** the `/api` prefix, while `/dav` and `/.well-known/{caldav,carddav}` must reach it unchanged. Shopping live sync needs `/ws/*` forwarded with WebSocket upgrade headers. Keep `/auth/oidc/*` and `/display/image.png` on the frontend.
+>
+> The [AI assistant (MCP) endpoint](AI-Assistants-%28MCP%29) needs no extra rule: `/api/mcp` goes through the existing `/api` route, and the backend serves it as `/mcp`. It takes ordinary `POST` requests with JSON answers, without streaming, so no special buffering or upgrade settings are needed.
 
 ### Security headers
 
@@ -789,4 +791,5 @@ Open **Manage your family → System** to see unexpected restarts and memory use
 - [Notifications and Push](Notifications-and-Push)
 - [Home Assistant](Home-Assistant)
 - [Webhooks](Webhooks)
+- [AI Assistants (MCP)](AI-Assistants-%28MCP%29)
 - [Shared Home Display](Shared-Home-Display)

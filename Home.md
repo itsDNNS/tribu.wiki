@@ -16,6 +16,7 @@
 | Use a kitchen tablet or wall display | [Shared Home Display](Shared-Home-Display) | A safe read-only household screen, including e-ink frames |
 | Connect Home Assistant | [Home Assistant](Home-Assistant) | Sensors, quick capture, webhook automations, and a dashboard card |
 | Set up SSO | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | Authentik, Zitadel, Keycloak, or generic OIDC login |
+| Connect a local AI assistant | [AI Assistants (MCP)](AI-Assistants-%28MCP%29) | Ollama, llama.cpp, LM Studio, or Open WebUI with a scoped token |
 | Back up or restore | [Backup & Restore](Backup-&-Restore) | Admin backups, setup restore, Compose commands, and rollback notes |
 | Contribute | [Contributing](Contributing) | Contributor routing, architecture links, and docs contribution ideas |
 
@@ -84,6 +85,7 @@ It is built for the real rhythm of household life: seeing the day, planning the 
 | [Shared Home Display](Shared-Home-Display) | Pairing, configuring, and operating display devices and e-ink frames |
 | [Home Assistant](Home-Assistant) | REST sensors, quick capture, webhooks, and dashboard example |
 | [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) | OIDC provider setup and login behavior |
+| [AI Assistants (MCP)](AI-Assistants-%28MCP%29) | The MCP endpoint for local AI models, tokens, client setup, and what stays out |
 | [Troubleshooting](Troubleshooting) | Central support checklist for install, login, reverse proxy, DAV, push, display, and integrations |
 | [Architecture](Architecture) | Module boundaries, runtime flows, and contributor orientation |
 | [Design and Frontend Guidelines](Design-and-Frontend-Guidelines) | Design tokens, themes, layout, accessibility, and where UI code lives |
