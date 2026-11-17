@@ -739,11 +739,12 @@ docker compose restart backend
 
 If you can log in but get redirected back to the login page:
 
-1. Make sure `SECURE_COOKIES=true` is set in `.env`
-2. Verify your reverse proxy forwards the `X-Forwarded-Proto` header
-3. Confirm your browser receives the cookie with the `Secure` flag (DevTools > Application > Cookies)
+1. Leave `SECURE_COOKIES` at its default `auto`, or remove an old `SECURE_COOKIES=false` line from `.env`.
+2. Verify your reverse proxy forwards the `X-Forwarded-Proto` header (nginx: `proxy_set_header X-Forwarded-Proto $scheme;`).
+3. Confirm your browser receives the cookie with the `Secure` flag over HTTPS (DevTools > Application > Cookies).
+4. Open Tribu over HTTPS only. Once a cookie was set over HTTPS, the browser does not replace it over plain HTTP under the same address.
 
-If running locally without TLS, keep `SECURE_COOKIES=false`.
+Local setups without TLS work with `auto` as well; `SECURE_COOKIES=false` is only needed if you want to force cookies without the `Secure` flag.
 
 ### Push notifications not working
 
@@ -775,7 +776,7 @@ Open **Manage your family → System** to see unexpected restarts and memory use
 - [ ] `JWT_SECRET` and `POSTGRES_PASSWORD` are unique and stored outside Git.
 - [ ] `TZ` is set to the household's time zone.
 - [ ] You chose `latest`, `stable`, or a pinned release tag on purpose, and both images use the same tag.
-- [ ] Reverse proxy provides HTTPS before `SECURE_COOKIES=true` is enabled.
+- [ ] Reverse proxy provides HTTPS and forwards `X-Forwarded-Proto`, so `SECURE_COOKIES=auto` marks cookies `Secure`.
 - [ ] `/api`, `/ws`, `/dav`, and DAV well-known paths route correctly.
 - [ ] Backups are enabled and one restore drill has been tested.
 - [ ] `.env`, Compose overrides, reverse proxy config, TLS material, and backup mount config are covered by server backup.

@@ -73,10 +73,10 @@ The frontend waits until the backend reports healthy. Check `docker compose ps` 
 
 If login succeeds but you return to the login page:
 
-1. If using HTTPS, set `SECURE_COOKIES=true`.
+1. Keep `SECURE_COOKIES` at its default `auto` (remove an old `SECURE_COOKIES=false` line).
 2. Confirm your proxy forwards `X-Forwarded-Proto`.
 3. Confirm the browser receives the cookie with the expected flags.
-4. For local HTTP testing, keep `SECURE_COOKIES=false`.
+4. Use HTTPS only; a cookie set over HTTPS is not replaced over plain HTTP under the same address.
 
 ## Reverse proxy paths
 
