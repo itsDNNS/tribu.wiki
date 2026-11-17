@@ -5,13 +5,40 @@ Tribu has an in-app notification center and optional browser push notifications 
 ## What notifications support
 
 - in-app notification feed behind the bell in the header
-- unread count, mark read, **Mark all as read**, and delete
+- unread count, mark read, **Mark all as read**, delete, and **Delete all** with Undo
+- read notifications and outdated reminders that go away on their own
 - real-time delivery to open apps through a server-sent event stream
 - browser push through VAPID keys, per category
 - reminder buttons in push messages: done, snooze, and add to list
 - reminders in each person's chosen language
 - external notification destinations through Apprise
 - push diagnostics in settings
+
+## Clearing the list
+
+The bell panel and the notifications page both offer:
+
+- **Mark all as read**, shown while something is unread
+- **Delete all**, which removes every notification in the list
+
+After **Delete all**, an **Undo** button stays for 10 seconds, also when you close the panel in the meantime. Notifications that arrive during those seconds are kept. If the delete fails, the notifications come back.
+
+The trash button on a single notification deletes only that one.
+
+## What goes away on its own
+
+- **Read notifications** are removed 7 days after they were read. Unread ones stay until you read or delete them.
+- **Time-bound reminders** disappear once they are no longer true, read or not:
+
+| Reminder | Disappears |
+|----------|------------|
+| Event reminder, also a snoozed one | when the event starts |
+| Birthday tomorrow, and a birthday without a gift | after the birthday |
+| Meal with missing ingredients | after the day of the meal |
+| Weekly duties heads-up | after the week it is about |
+| Event assignment | after the event; for a repeating event, after its last date |
+
+Lists and the unread count drop them right away. The server deletes them for good once an hour.
 
 ## Browser push requirements
 
@@ -43,7 +70,7 @@ Signing out ends push on that device, so a shared tablet stops showing the previ
 | **Meal reminders** | the evening before a planned meal, what is not on the shopping list yet | on |
 | **Weekly duties** | on Sunday evening, how many of the coming week's [weekly duties](Tasks-and-Responsibilities#weekly-duties) are yours (only when you have at least one) | on |
 | **Rewards** | praise you receive, and wishes waiting for a grown-up | on |
-| **Event assignments** | events where someone assigns you | off |
+| **Event assignments** | events where someone assigns you; when an event's people change, only newly added members hear about it | off |
 | **Shopping changes** | shopping list updates | off |
 | **Meal plan changes** | updates to planned meals | off |
 | **Family changes** | important household and member updates, including children's suggestions | off |
@@ -69,7 +96,7 @@ The buttons only appear in push messages, not in the in-app notification center.
 
 ## Reminder timing and language
 
-Calendar reminders are checked once per minute in the server's time zone (`TZ`). They are sent with high urgency, expire when the event starts, and show the absolute start time, so a delayed message never shows an outdated countdown.
+Calendar reminders are checked once per minute in the server's time zone (`TZ`). They are sent with high urgency and expire when the event starts. In push and in the app they show the start time instead of a countdown, for example **Starts at 19:30**, with the date when the event is not today, so a delayed or later-read reminder never shows an outdated countdown. The time follows the family's **Time format** (24 h or 12 h) on the **Manage your family** overview.
 
 The weekly duties heads-up goes out on Sunday from 18:00. If quiet hours cover the whole evening, it arrives on Monday morning instead, until noon.
 
