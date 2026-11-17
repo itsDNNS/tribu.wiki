@@ -137,11 +137,15 @@ The [Shared Home Display](Shared-Home-Display) keeps its own offline copy of the
 
 ## Updates
 
-When a new Tribu version is available, the app shows **New version available** with **Update**.
+When the server runs a newer Tribu version, the app switches to it on its own, but only when nothing can be lost:
 
-1. Finish the current action if you are editing something.
-2. Select **Update**.
-3. The app reloads into the newer version.
+- no dialog is open and no field is focused or holds typed text
+- the device is online and nothing is still [waiting for the network](#offline-behavior)
+- the app is in the background, has not been touched since it loaded, or was left alone for two minutes
+
+The app then reloads into the newer version.
+
+While you are busy, the app shows **New version available** with **Update** instead. Select **Update** to switch right away once you have finished what you are doing, or ignore it and the switch happens later on its own.
 
 If something looks stale after a server update, close all Tribu tabs and windows and reopen the installed app.
 
