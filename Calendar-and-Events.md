@@ -47,6 +47,8 @@ Create events with **+** (in the phone tab bar, or **+ New** in the header on wi
 
 The editor has a title, date, time, **Who is joining?**, **Location**, colour, and **Notes**. **More options** contains recurrence, an **End date** for multi-day events, all-day, **The whole family**, and event icons. On phones the editor opens as a bottom panel. A failed save keeps the draft open for correction or retry.
 
+Members you add under **Who is joining?** get a notice that you assigned them; see the **Event assignments** category in [Notifications and Push](Notifications-and-Push#push-categories). When you change an event's people later, only the newly added members are notified, not the ones who were already assigned.
+
 Select an event to see its details. On Today, tapping an event opens the same details in place, with **Show in calendar**.
 
 Deletion requires confirmation. For a recurring event, choose **Only this event** or **All events**. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
