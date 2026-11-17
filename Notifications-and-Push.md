@@ -84,15 +84,16 @@ Some push reminders carry buttons that work from the lock screen, without openin
 | Reminder | Buttons |
 |----------|---------|
 | Overdue task | **Done**, **Remind me in 1 hour** |
-| Event | **Remind me in 1 hour** |
+| Event | **Remind me in 1 hour**, **Don't remind me** |
 | Meal with missing ingredients | **Add to list** |
 
 - **Remind me in 1 hour** delivers the reminder again an hour later. Quiet hours are respected, and a task that was finished or an item that was deleted in the meantime stays quiet.
+- **Don't remind me** turns off your reminders for a single event right away. For a repeating event it opens Tribu at the event, switching to its family if needed, so you can choose **Only this one** or **All repetitions**. A button from an event that was deleted in the meantime does nothing. The Android and iOS apps show the buttons they already knew.
 - **Add to list** puts the missing ingredients on the family's first shopping list.
 - Children can only finish their own tasks this way.
 - Buttons expire after two days. Signing out everywhere also retires them.
 
-The buttons only appear in push messages, not in the in-app notification center. Not every browser shows notification buttons; where they are missing, open the reminder in Tribu instead.
+In the in-app notification center, event reminders offer **Don't remind me** too (with **Only this one** or **All repetitions** for a repeating event) and an Undo; the other buttons only appear in push messages. Not every browser shows notification buttons; where they are missing, open the reminder in Tribu instead.
 
 ## Reminder timing and language
 

@@ -51,7 +51,9 @@ Members you add under **Who is joining?** get a notice that you assigned them; s
 
 ### Who gets the reminder
 
-By default everyone in the family who has reminders turned on is reminded of every event. When you create an event, tick **Remind only me** below **Who is joining?** to be the only one reminded; this applies to every repetition of the event, and household notification destinations stay silent for it. Only the person who created the event can change this; other members see **Only {name} is reminded.** and can still edit everything else. If that person has left the family, everyone is reminded again. Phone sync and calendar imports cannot set it and do not reset it.
+By default everyone in the family who has reminders turned on is reminded of every event. When you create an event, tick **Remind only me** below **Who is joining?** to be the only one reminded; this applies to every repetition of the event, and household notification destinations stay silent for it. Only the person who created the event can change this; other members see **Only *name* gets a reminder.** and can still edit everything else. If that person has left the family, everyone is reminded again. Phone sync and calendar imports cannot set it and do not reset it.
+
+Everyone can also take themselves off an event's reminders, without leaving **Who is joining?**. Open the event and use **My reminder**: a single event has a switch; a repeating event offers **On**, **Off for this one**, and **Off for all repetitions**. When all repetitions are off, choosing **On** or **Off for this one** brings the other repetitions back. This works for every member, including children and members who cannot edit the event, and only changes your own reminders. You can also turn a reminder off right from the notification, see [Reminder buttons](Notifications-and-Push#reminder-buttons).
 
 Select an event to see its details. On Today, tapping an event opens the same details in place, with **Show in calendar**.
 
@@ -139,7 +141,7 @@ The feed contains repetition rules Tribu cannot represent. Those events are impo
 ### Calendar looks too busy
 
 - Use the person chips to look at one person.
-- If reminders for other people's events are too many, ask them to tick **Remind only me** on their own events (see [Who gets the reminder](#who-gets-the-reminder)).
+- If reminders for other people's events are too many, turn off **My reminder** on those events, or ask the others to tick **Remind only me** on their own events (see [Who gets the reminder](#who-gets-the-reminder)).
 - Use icons only for event types that need fast recognition.
 - Prefer recurring events for stable routines, not temporary plans.
 

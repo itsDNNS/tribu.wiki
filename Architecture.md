@@ -60,7 +60,7 @@ Current backend routers include:
 | Auth | `/auth/*` | Registration, login, refresh, logout, current user, password change |
 | Families | `/families/*` | Members, roles, adult flags, family areas, shopping category switch, weather place |
 | Invitations | `/families/*`, public invite routes | Invite-based member onboarding |
-| Calendar | `/calendar/*` | Events, recurrence and changed occurrences, locations, icons, ICS import, export, and feed subscriptions |
+| Calendar | `/calendar/*` | Events, recurrence and changed occurrences, locations, icons, ICS import, export, and feed subscriptions, per-user reminder mutes (`PUT`/`DELETE /calendar/events/{id}/reminder-mute`, scope `calendar:write`, also offered over MCP) |
 | Birthdays | `/birthdays/*` | Birthday index derived from contacts and member profiles |
 | Contacts | `/contacts/*` | Contacts with birthdays, CSV import, duplicates, member links |
 | Tasks | `/tasks/*` | Tasks, assignees, recurrence, status |
@@ -105,7 +105,7 @@ Key persisted entities include:
 - calendar events (with changed occurrences and the event data DAV clients add), calendar subscriptions
 - contacts with birthdays, the derived birthday index, contact duplicate and member link dismissals
 - tasks, shopping lists (with shopper presence), shopping items (with their recipe or meal source), shopping templates, store links
-- notification preferences, push subscriptions, notifications (with read time and expiry), sent logs, reminder snoozes
+- notification preferences, push subscriptions, notifications (with read time and expiry), sent logs, reminder snoozes, event reminder mutes
 - personal access tokens
 - display devices and the family weather place
 - household activity and quick-capture items, including children's suggestions
