@@ -27,7 +27,7 @@ The frontend proxies API, live shopping, DAV, and SSO callback requests to the b
 - **Self-hosted first:** No required cloud service. Optional outbound calls are listed under [Outbound requests](#outbound-requests).
 - **Module boundaries:** Each product area has its own router, models, schemas, hooks, and views where practical.
 - **Safe shared display:** Wall display mode uses device identity, not a user account.
-- **Integration-friendly:** DAV, Home Assistant, webhooks, PATs, and the backend's API documentation make the system usable in self-hosted stacks.
+- **Integration-friendly:** DAV, Home Assistant, webhooks, PATs, the MCP endpoint, and the backend's API documentation make the system usable in self-hosted stacks.
 
 ## Runtime boundaries
 
@@ -42,11 +42,12 @@ The frontend proxies API, live shopping, DAV, and SSO callback requests to the b
 | Push actions | Reminder buttons | Signed, short-lived action tokens, no session needed |
 | Webhooks | Outbound integration events | Adult-managed endpoints and subscriptions |
 | Home Assistant | Sensors, quick capture, automation | PATs and optional webhook receiver |
+| MCP | AI assistants, local models first | `/mcp` (`/api/mcp` through the frontend), PAT only, stateless JSON over `POST` |
 | Backup system | Database backup and restore | UI, API, setup restore, and documented Compose operations |
 
 ## Backend processes
 
-With Valkey configured, the backend runs two uvicorn workers. Scheduled jobs (reminders, backups, calendar feed refreshes) run in exactly one worker, chosen through a lock; another worker takes over if it stops. Request rate limits and shopping live events are shared through Valkey. `TRIBU_WORKERS` overrides the number of workers.
+With Valkey configured, the backend runs two uvicorn workers. Scheduled jobs (reminders, backups, calendar feed refreshes, the hourly cleanup of read and expired notifications) run in exactly one worker, chosen through a lock; another worker takes over if it stops. Request rate limits and shopping live events are shared through Valkey. `TRIBU_WORKERS` overrides the number of workers.
 
 Each process records a heartbeat in the database. Processes that stop without shutting down are counted as crashes and shown under **Manage your family → System**.
 
@@ -76,7 +77,7 @@ Current backend routers include:
 | Recipes | `/recipes/*` | Recipes, ingredients, and import from a link |
 | School Timetables | `/school-timetables/*` | Periods, lessons, and assigned children |
 | Search | `/search/*` | Cross-module search |
-| Notifications | `/notifications/*` | Feed, preferences, SSE, push subscriptions, reminder actions |
+| Notifications | `/notifications/*` | Feed, delete all (`DELETE /notifications`, optionally `up_to_id` and `user_id`), preferences, SSE, push subscriptions, reminder actions |
 | Notification Destinations | `/notification-destinations/*` | Apprise destinations for household notifications |
 | Navigation | `/nav/*` | Page order within the navigation areas, and UI preferences such as language |
 | Tokens | `/tokens/*` | Personal Access Tokens |
@@ -90,6 +91,7 @@ Current backend routers include:
 | Display Runtime | `/display/*` | Read-only display auth and dashboard data |
 | Mobile | `/mobile/*` | Compact daily snapshot for clients |
 | Webhooks | `/webhooks/*` | Endpoint subscriptions, test delivery, delivery status |
+| MCP | `/mcp` | Model Context Protocol gateway with four tools over the REST operations a PAT may use |
 | DAV | `/dav`, `/.well-known/caldav`, `/.well-known/carddav` | CalDAV and CardDAV, stored in PostgreSQL |
 | Health | `/health` | Container health check and service info |
 
@@ -103,7 +105,7 @@ Key persisted entities include:
 - calendar events (with changed occurrences and the event data DAV clients add), calendar subscriptions
 - contacts with birthdays, the derived birthday index, contact duplicate and member link dismissals
 - tasks, shopping lists (with shopper presence), shopping items (with their recipe or meal source), shopping templates, store links
-- notification preferences, push subscriptions, notifications, sent logs, reminder snoozes
+- notification preferences, push subscriptions, notifications (with read time and expiry), sent logs, reminder snoozes
 - personal access tokens
 - display devices and the family weather place
 - household activity and quick-capture items, including children's suggestions
@@ -177,6 +179,10 @@ The Home Assistant package uses REST sensors, quick capture, and optional webhoo
 ### Webhooks
 
 Webhook endpoints subscribe to specific household events and provide delivery status. See [Webhooks](Webhooks).
+
+### AI assistants (MCP)
+
+The MCP endpoint offers four tools (`whoami`, `list_operations`, `describe_operation`, `call_operation`) instead of one tool per route. The operation list is built from the app's own OpenAPI schema; only PAT-authenticated JSON routes with one scope and not on a denylist are offered. `call_operation` sends the request to the same app in-process with the caller's token, so scopes, family checks, roles, validation, and rate limits apply unchanged. See [AI Assistants (MCP)](AI-Assistants-%28MCP%29).
 
 ### Shared Home Display
 
