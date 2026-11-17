@@ -14,12 +14,12 @@ It is meant first of all for **local AI**: a model running on your own hardware,
 
 1. Open **Settings → My account → API Tokens** and choose **Create token**.
 2. Give it a name such as `Local assistant` and, if you like, an expiry date.
-3. Turn off **Full access** and pick only the permissions the assistant needs, for example **Calendar** and **Tasks**, each with read or write.
+3. Turn off **Full access** and pick only the permissions the assistant needs, for example **Tasks** and **Shopping**, each with read or write.
 4. Copy the token. It is shown only once.
 
 **Full access** also lets the assistant delete data, and for an admin account change admin settings. Prefer narrow tokens, and a separate token per assistant so you can revoke one without affecting the others.
 
-Settings offers per-area permissions for Calendar, Tasks, Contacts, Birthdays, Families, Profile, and Templates, plus Admin for admins. Shopping, meal plans, recipes, rewards, gifts, and the other areas are only covered by **Full access** there. A token limited to them, for example `shopping:read` and `shopping:write`, can be created through the API (`POST /tokens`, see [Self-Hosting: API documentation](Self-Hosting#api-documentation)).
+Every area has its own permission: calendar, tasks, shopping, meal plans, recipes, birthdays, contacts, gifts, rewards, school timetables, quick capture, activity (read only), templates, the setup checklist, families, and profile, plus Admin for admins. Without **Full access**, pick at least one; Create stays disabled until you do.
 
 API Tokens are not shown to children.
 
