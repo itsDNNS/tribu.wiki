@@ -11,18 +11,30 @@ For upgrade decisions, scan each release for:
 
 Current setup and operations docs live in [Self-Hosting](Self-Hosting), [Backup & Restore](Backup-&-Restore), [Troubleshooting](Troubleshooting), [Home Assistant](Home-Assistant), and [Shared Home Display](Shared-Home-Display).
 
-The entries below describe what changed at the time of each release. For how Tribu works today, use the topic pages linked from [Home](Home). Releases between v2026-04-30 and v2026-09-27 (v2026-05-11 to v2026-08-21) are listed only on [GitHub Releases](https://github.com/itsDNNS/tribu/releases).
+The entries below describe what changed at the time of each release. For how Tribu works today, use the topic pages linked from [Home](Home). Releases v2026-05-11 to v2026-08-21 and v2026-10-14 to v2026-10-28 are listed only on [GitHub Releases](https://github.com/itsDNNS/tribu/releases).
 
-## Not yet released
+## v2026-11-17
 
-Changes on `main` after v2026-09-30 that are not part of a tagged release at the time of this update. Images tagged `latest` follow `main`.
+### Highlights
 
-- **Family switch:** contacts and the quick-capture inbox no longer show late responses from the family you switched away from (#576).
-- **Missing texts:** the gifts overview, delete buttons, and the phone sync loading state showed raw text keys; they now read normally. Spanish "close" is corrected.
-- **Weekly duties:** a weekly schedule with a default person per weekday, changes for single dates up to two years ahead that never carry over, optional turns every other week, and tasks created for the coming week, already assigned. Grown-ups with duties in the coming week get a heads-up on Sunday evening (new push category **Weekly duties**) (#587, #589, #590, #591, discussion #586). Single weekdays can have their own time (#592), and a duty can pause for a while, for example during school holidays (#593). See [Tasks and Responsibilities](Tasks-and-Responsibilities#weekly-duties).
-- **Task dialog:** **New task** and **Edit task** have their card and layout back (#588).
-- **Notification destinations:** Apprise 2.0 (#582).
-- **Security updates:** sharp and source-map-js in the frontend (#583).
+- **Notifications clean up after themselves:** **Delete all** with a 10 second Undo (also after closing the panel) next to **Mark all as read**; read notifications go 7 days after reading; reminders expire when they stop being true; reminders show the start time instead of a countdown; changing an event's people notifies only new members (#639). See [Notifications and Push](Notifications-and-Push).
+- **Faster start:** only your language and the areas you open are loaded, shopping lists send small photo thumbnails, and the wall display pauses while hidden (#623, #629).
+- **Updates install themselves** when nothing can be lost, instead of asking on every visit (#634). See [Install Tribu as a PWA](Install-Tribu-as-a-PWA).
+- **Local AI assistants (MCP):** an endpoint at `/api/mcp` for MCP clients such as Open WebUI or LM Studio with a model on your own hardware; it only accepts API tokens, whose permissions decide what an assistant can do (#638). Every area now has its own token permission in **Settings → API Tokens** (#640). See [AI Assistants (MCP)](AI-Assistants-%28MCP%29).
+- **Security:** API tokens never fall back to full access (#640); signing out ends push on that device, cookies are rejected on requests from other sites and marked `Secure` over HTTPS by default, only Tribu's own scripts run, and pages other than `/display` cannot be embedded (#622, #624, #628).
+- **Accessibility:** typed text is no longer lost in dialogs, toasts stay usable over dialogs, labelled form fields with accessible errors (#625, #627, #631).
+- **Fixes:** webhooks to listed hosts on your network (`WEBHOOK_ALLOWED_HOSTS`, #606), calendar feeds carry their time zone (#613, #614), long calendar subscription addresses in Settings (#612), Undo after switching apps (#630).
+
+### Upgrade notes
+
+- Migrations **0081** (thumbnails for existing shopping photos) and **0082** (read and expiry times for notifications) run on start. Existing read notifications are removed 7 days after the upgrade; reminders that are already out of date disappear right away.
+- `SECURE_COOKIES` defaults to `auto`; remove an old `SECURE_COOKIES=false` line. nginx needs `proxy_set_header X-Forwarded-Proto $scheme;`. See [Self-Hosting](Self-Hosting).
+- Browser requests that another site starts with the Tribu cookie get `403`; separate subdomains with cookie sign-in need `CORS_ALLOWED_ORIGINS`.
+- Tribu pages other than `/display` can no longer be embedded (for example in a Home Assistant iframe), and scripts injected by a proxy or CDN are blocked.
+- Own Compose files: pass `WEBHOOK_ALLOWED_HOSTS` to the backend to use the new webhook setting.
+- The backend image runs Python 3.15; images are built natively for amd64 and arm64 with unchanged tags.
+
+Full notes: [GitHub Release v2026-11-17](https://github.com/itsDNNS/tribu/releases/tag/v2026-11-17).
 
 ## v2026-09-30
 
