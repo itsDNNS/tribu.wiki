@@ -15,7 +15,7 @@ Tribu should feel like a calm home base for a family, not an admin console.
 
 ## Design tokens
 
-`frontend/design/tokens.json` is the single source for colours, shadows, type, spacing, radii, and motion. `npm run tokens:generate` (from `frontend`) writes `frontend/styles/tokens.css`; never edit that file by hand. `npm run tokens:check` fails when the CSS is stale, and the design token unit test checks the same thing.
+`frontend/design/tokens.json` is the single source for colours, shadows, type, spacing, radii, and motion. `npm run tokens:generate` (from `frontend`) writes `frontend/styles/tokens.css` and the backend's copy of the theme list, `backend/app/ui_themes.json`; never edit either file by hand. `npm run tokens:check` fails when one of them is stale, and the design token unit test checks the same thing.
 
 | Group | CSS variables | Notes |
 |-------|---------------|-------|
@@ -29,7 +29,7 @@ Tribu should feel like a calm home base for a family, not an admin console.
 
 The generator rejects invalid input: colours must be `#RRGGBB` or `rgba(r, g, b, a)`, each theme needs all shadow sizes, the member palette needs at least eight colours, and every type style needs a family, size, line height, and weight.
 
-When you add or change a colour role, keep text readable. The unit test requires WCAG AA contrast (4.5:1) for the text, muted text, accent, and status roles on their surfaces in the light and dark themes. If a new pairing matters, add it to that test.
+When you add or change a colour role, keep text readable. The unit test requires WCAG AA contrast (4.5:1) for the text, muted text, accent, and status roles on their surfaces in every theme. If a new pairing matters, add it to that test.
 
 Other clients may generate their own tokens from a copy of `tokens.json`. Treat renaming or removing a role as a breaking change and mention it in the PR.
 
@@ -41,7 +41,22 @@ Other clients may generate their own tokens from a copy of `tokens.json`. Treat 
 
 ## Themes and type
 
-Tribu ships three themes: **Morning Mist** (light), **Dark**, and **Midnight Glass**. A new device follows its system setting (**Match device** under **Settings → This device → Appearance**). The theme files in `frontend/themes/` name each theme and select its `data-theme` value; the colours themselves come from the tokens. Without a `data-theme` attribute, the generated CSS falls back to the Midnight Glass values.
+Tribu ships ten themes, most of them in light and dark pairs:
+
+| Light | Dark |
+|-------|------|
+| Morning Mist | Dark |
+| Garden | Garden Night |
+| Harbour | Harbour Night |
+| Hearth Day | Hearth |
+| High Contrast | – |
+| – | Midnight Glass |
+
+A new device follows its system setting (**Match device** under **Settings → This device → Appearance**), within the pair picked last (Morning Mist and Dark until one is). The dark-mode switch in the account menu moves between the two themes of a pair. Theme names are not translated.
+
+The `themes` in `tokens.json` are the whole theme list. Each entry has a `name`, an optional `description`, its `colorScheme` (`light` or `dark`), an optional `partner` (its counterpart in the other scheme), and the colour roles. Settings, the setup wizard, the pre-paint script and the backend all read this list, so a new theme is one more entry plus `npm run tokens:generate`. The generator checks that keys are lower-case letters, digits and dashes, and that every partner exists and uses the other scheme.
+
+The app sets `data-theme` to the theme key and `data-scheme` to its colour scheme. Use `[data-scheme="dark"]` or `[data-scheme="light"]` for styles meant for any dark or any light theme, and `[data-theme="…"]` only for touches of one theme, such as the glass effects of Midnight Glass. Without a `data-theme` attribute, the generated CSS falls back to the Midnight Glass values.
 
 Fonts are defined in `globals.css`:
 
@@ -82,7 +97,7 @@ Layout rules:
 |------|--------|
 | Tokens and generated CSS | `frontend/design/tokens.json`, `frontend/scripts/generate-design-tokens.js`, `frontend/styles/tokens.css` |
 | Global styles, fonts, older variable names | `frontend/styles/globals.css` |
-| Theme names | `frontend/themes/*.json`, `frontend/lib/themes.js` |
+| Theme list | `frontend/design/tokens.json`, read by `frontend/lib/themes.js` |
 | Navigation areas | `frontend/lib/navigation.js` |
 | Header, area chips, account menu | `frontend/components/shell/`, `frontend/styles/shell.css` |
 | Phone sheets, **+** forms, planner layout | `frontend/components/responsive/`, `frontend/hooks/useResponsiveUI.js`, `frontend/styles/responsive.css` |

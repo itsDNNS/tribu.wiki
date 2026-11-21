@@ -1,12 +1,11 @@
 # Plugin Manifest Specification v1
 
-Tribu uses manifest files to describe modules, themes, and language packs. Today these manifests are mainly metadata and contributor guidance. They are not yet a full dynamic plugin marketplace.
+Tribu uses manifest files to describe modules and language packs. Today these manifests are mainly metadata and contributor guidance. They are not yet a full dynamic plugin marketplace.
 
 ## Current state
 
 Currently implemented:
 
-- theme manifests in `frontend/themes/*.plugin.manifest.json`
 - selected backend module manifests in `backend/app/modules/*.plugin.manifest.json`
 - language and module metadata patterns used by the frontend and docs
 
@@ -25,9 +24,6 @@ A plugin directory can contain `plugin.manifest.json` or a co-located `<name>.pl
 
 Examples in the current repo include:
 
-- `frontend/themes/light.plugin.manifest.json`
-- `frontend/themes/dark.plugin.manifest.json`
-- `frontend/themes/midnight-glass.plugin.manifest.json`
 - `backend/app/modules/calendar.plugin.manifest.json`
 - `backend/app/modules/contacts.plugin.manifest.json`
 - `backend/app/modules/dashboard.plugin.manifest.json`
@@ -38,7 +34,6 @@ Examples in the current repo include:
 | Type | Current use | Future direction |
 |------|-------------|------------------|
 | `feature` | Describes built-in modules such as Calendar or Tasks | Could support richer module registration |
-| `theme` | Describes theme token files | Could support user-installed theme packs |
 | `language-pack` | Describes translation files | Could support additional community-maintained locales |
 
 ## Feature plugin example
@@ -70,36 +65,19 @@ The `menu` order is metadata only. The web app's navigation areas are defined in
 | Field | Required | Description |
 |-------|----------|-------------|
 | `id` | yes | Unique identifier, usually reverse-domain style |
-| `type` | yes | `feature`, `theme`, or `language-pack` |
+| `type` | yes | `feature` or `language-pack` |
 | `name` | yes | Human-readable name |
 | `version` | yes | Semver-style version string |
 | `compatibility.tribu` | no | Minimum compatible Tribu version |
-| `entrypoints` | yes | Paths to module, theme, or translation files |
+| `entrypoints` | yes | Paths to module or translation files |
 | `permissions` | no | Permission hints for feature plugins |
 | `menu` | no | Sidebar or navigation metadata |
 
-## Theme plugin example
-
-```json
-{
-  "id": "tribu.theme.midnight-glass",
-  "type": "theme",
-  "name": "Midnight Glass",
-  "version": "1.0.0",
-  "compatibility": {
-    "tribu": ">=0.3.0"
-  },
-  "entrypoints": {
-    "theme_tokens": "frontend/themes/midnight-glass.json"
-  }
-}
-```
-
-Theme token files define design variables consumed by the frontend theme engine.
+Themes have no manifests. They are entries in `frontend/design/tokens.json`, see [Design and Frontend Guidelines](Design-and-Frontend-Guidelines).
 
 ## Contributor guidance
 
-If you want to add a new feature, theme, or language pack:
+If you want to add a new feature or language pack:
 
 1. Read [Architecture](Architecture) first.
 2. Keep the runtime implementation in the relevant backend/frontend areas.

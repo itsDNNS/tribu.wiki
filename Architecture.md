@@ -210,7 +210,7 @@ Published backend and frontend images support `linux/amd64` and `linux/arm64` an
 | API behavior | `backend/app/modules/*_router.py` |
 | Data model | `backend/app/models.py`, schemas, and Alembic migrations |
 | Translations | `frontend/i18n/*.json` (24 languages) |
-| Design tokens and themes | `frontend/design/tokens.json`, `frontend/themes/` |
+| Design tokens and themes | `frontend/design/tokens.json`, `frontend/lib/themes.js` |
 | Self-hosting behavior | `docker/`, docs, and relevant backend config |
 | Wiki docs | this Wiki repository |
 

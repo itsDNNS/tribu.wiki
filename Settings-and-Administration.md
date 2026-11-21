@@ -8,7 +8,7 @@ Open **Settings** from the account menu behind your avatar. Settings are grouped
 
 Applies only to the browser or installed app you are using:
 
-- **Appearance**: **Match device** (follows the device's light or dark mode), **Light**, **Dark**, or **Midnight Glass**
+- **Appearance**: **Match device** (follows the device's light or dark mode) or one of the themes: **Morning Mist**, **Dark**, **Garden**, **Garden Night**, **Harbour**, **Harbour Night**, **Hearth Day**, **Hearth**, **High Contrast**, or **Midnight Glass**. Picking a theme also picks its light or dark partner, so **Match device** stays in that pair
 - **Language**: the interface language; it is also saved to your account so reminders reach you in this language
 - **Week starts on**: Monday or Sunday
 - **Compact view**: a little less spacing on Today
