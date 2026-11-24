@@ -102,6 +102,8 @@ Cloud assistants work too, with the same endpoint and token. Then household data
 
 Open **Settings → My account → API Tokens** and choose **Revoke** on the token. The assistant loses access at once. Tokens with an expiry date stop working on their own.
 
+To turn the endpoint off for everyone, set `MCP_ENABLED=false` for the backend and restart it. The endpoint then answers `404`.
+
 ## Troubleshooting
 
 ### The client cannot connect

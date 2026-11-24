@@ -2,7 +2,7 @@
 
 With two-step sign-in, Tribu asks for a code from an authenticator app on your phone after your password. Someone who knows your password still cannot sign in without your phone.
 
-It is optional and set up by each person for their own account. It applies to signing in with email and password. Accounts that sign in with [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) use the identity provider's own two-step sign-in instead.
+It is optional and set up by each person for their own account, unless the instance admin [requires it for everyone](#require-it-for-everyone). It applies to signing in with email and password. Accounts that sign in with [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) use the identity provider's own two-step sign-in instead.
 
 ## Turn it on
 
@@ -20,7 +20,15 @@ Each recovery code works once, in place of a code from the app. Use one when you
 
 ## Turn it off
 
-Open **Settings → Account → Two-step sign-in**, choose **Turn off**, and enter your password and a code from the app or a recovery code.
+Open **Settings → Account → Two-step sign-in**, choose **Turn off**, and enter your password and a code from the app or a recovery code. While the instance admin requires it, it cannot be turned off.
+
+## Require it for everyone
+
+The instance admin can switch on **Require it for everyone who signs in with a password** in **Manage your family → Sign-in**.
+
+- Turn it on for your own account first; until then Tribu refuses the switch, so you cannot lock yourself out.
+- Members without it see only the setup after signing in, until they have turned it on. The mobile app asks them to set it up in the web app first.
+- Accounts that sign in only with [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29) are not affected, nor are API tokens and phone sync. An account with both a password and single sign-on is asked to set it up.
 
 ## Lost your phone and your recovery codes
 

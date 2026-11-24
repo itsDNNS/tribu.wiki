@@ -34,7 +34,7 @@ Applies to everyone in the current family. What you see depends on your role:
 | **Areas** | family admins | which optional areas the family uses |
 | **Data** | adults | calendar and contact import, export, and feeds |
 | **Store searches** | adults | retailer search links for the shopping list |
-| **Displays**, **Single Sign-On**, **Backups**, **System** | family admins | the matching section of Manage your family |
+| **Displays**, **Sign-in**, **Backups**, **System** | family admins | the matching section of Manage your family |
 | **Automation Webhooks** | adults | [Webhooks](Webhooks) |
 | **Household notifications** | family admins | external notification destinations |
 | **Audit Log** | family admins | Manage your family → Audit Log |
@@ -58,19 +58,19 @@ When an area is off:
 
 ## Manage your family
 
-Family admins open **Manage your family** from the account menu, or from a family admin row in Settings. It has seven sections: **Members**, **Invitations**, **Displays**, **Single Sign-On**, **Backups**, **System**, and **Audit Log**.
+Family admins open **Manage your family** from the account menu, or from a family admin row in Settings. It has seven sections: **Members**, **Invitations**, **Displays**, **Sign-in**, **Backups**, **System**, and **Audit Log**.
 
 - **Members**: search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation. Child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. Name and email are set when an account is created and cannot be changed afterwards, so the dialog shows them read-only. A failed save keeps the draft open so you can retry. The dialog can also reset a member's password or [two-step sign-in](Two-Step-Sign-In#lost-your-phone-and-your-recovery-codes).
 - **Invitations**: create a link and filter existing invitations by status. Copy a new link before leaving the section.
 - **Displays**: pair and configure shared screens. See [Shared Home Display](Shared-Home-Display).
-- **Single Sign-On**: see [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29).
+- **Sign-in**: [require two-step sign-in](Two-Step-Sign-In#require-it-for-everyone) for every account with a password, and set up [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29).
 - **Backups**: see [Backup & Restore](Backup-&-Restore).
 - **System**: server health. See [System health](#system-health).
-- **Audit Log**: search and filter loaded entries; load more for older activity.
+- **Audit Log**: search and filter loaded entries; load more for older activity. Sign-ins and wrong two-step codes are listed too, under the **Sign-ins** filter.
 
 The overview shows member, admin, invitation, and display counts, with a retry action when they cannot be loaded.
 
-Some sections affect the whole server, not just one family. **Single Sign-On**, **Backups**, **System**, and the server address setting under **Invitations** need the instance admin, which is the first registered owner account and a family admin.
+Some sections affect the whole server, not just one family. **Sign-in**, **Backups**, **System**, and the server address setting under **Invitations** need the instance admin, which is the first registered owner account and a family admin.
 
 ## System health
 

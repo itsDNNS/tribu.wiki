@@ -13,6 +13,27 @@ Current setup and operations docs live in [Self-Hosting](Self-Hosting), [Backup 
 
 The entries below describe what changed at the time of each release. For how Tribu works today, use the topic pages linked from [Home](Home). Releases v2026-05-11 to v2026-08-21 and v2026-10-14 to v2026-10-28 are listed only on [GitHub Releases](https://github.com/itsDNNS/tribu/releases).
 
+## v2026-11-24
+
+### Highlights
+
+- **Fewer event reminders:** whoever creates an event can tick **Remind only me** (#641), and everyone can take themselves off an event's reminders with **My reminder**, also right from the notification (#642). See [Calendar and Events](Calendar-and-Events#who-gets-the-reminder).
+- **Seven new themes:** Garden and Garden Night, Harbour and Harbour Night, Hearth Day and Hearth, and High Contrast. Picking a theme also picks its light or dark partner (#645, #646). See [Settings and Administration](Settings-and-Administration).
+- **Sign-in security:** new passwords need 12 characters, without rules on character types (#655); after 3 wrong passwords each further try waits, up to 5 minutes (#653); failed sign-ins are written to the backend log for fail2ban or CrowdSec, and sign-ins show up in the audit log (#651); the instance admin can require two-step sign-in for everyone (#654). See [Two-Step Sign-In](Two-Step-Sign-In#require-it-for-everyone) and [Self-Hosting](Self-Hosting#failed-sign-ins).
+- **Admin password recovery from the server:** `python -m app.reset_password <email>` (#649, #656). See [Troubleshooting](Troubleshooting#forgot-the-admin-password).
+- **`MCP_ENABLED=false`** turns off the AI assistant endpoint (#657).
+- **Fixes:** a sign-in with an unknown email takes as long as a wrong password, and passwords over 72 bytes no longer cause a server error (#650); a phone writing back an event or contact created in Tribu updates it instead of creating a copy (#641).
+
+### Upgrade notes
+
+- Migrations **0083** (remind only the creator) and **0084** (personal reminder mutes) run on start.
+- Passwords set before this release keep working; the 12-character rule applies when a password is set or changed.
+- With fail2ban or CrowdSec behind a reverse proxy, set `TRUSTED_PROXY_CIDRS` to cover the proxy and the frontend container, or every failed sign-in shows the same internal address. See [Self-Hosting](Self-Hosting#failed-sign-ins).
+- The **Single Sign-On** section of **Manage your family** is now called **Sign-in**.
+- Own Compose files: pass `MCP_ENABLED` to the backend to use the new switch; the endpoint stays on by default.
+
+Full notes: [GitHub Release v2026-11-24](https://github.com/itsDNNS/tribu/releases/tag/v2026-11-24).
+
 ## v2026-11-17
 
 ### Highlights

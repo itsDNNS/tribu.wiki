@@ -90,7 +90,8 @@ The reference Compose file passes these variables from `.env` to the backend:
 | `SETUP_RESTORE_MAX_BYTES` | `104857600` | Maximum setup restore archive size in bytes. |
 | `CORS_ALLOWED_ORIGINS` | *(empty)* | Comma-separated exact browser origins for deployments that call the backend directly. The default allows localhost development origins only. Listed origins may also use the session cookie; requests that other sites start with the cookie are rejected. |
 | `CORS_ALLOW_LAN_ORIGINS` | `false` | Set to `true` only if you deliberately expose the backend to `192.168.x.x` browser origins. |
-| `TRUSTED_PROXY_CIDRS` | *(empty)* | Comma-separated reverse proxy networks whose `X-Forwarded-For` header may be used for login and registration rate limits. Leave unset unless a trusted proxy sits in front of the backend. |
+| `TRUSTED_PROXY_CIDRS` | *(empty)* | Comma-separated reverse proxy networks whose `X-Forwarded-For` header gives the client address, for login and registration rate limits and the failed sign-in log line. Leave unset unless a trusted proxy sits in front of the backend. See [Failed sign-ins](#failed-sign-ins). |
+| `MCP_ENABLED` | `true` | Set to `false` to turn off the [AI assistant (MCP) endpoint](AI-Assistants-%28MCP%29) for everyone. |
 | `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS` | `false` | Set to `true` to let calendar feed subscriptions, recipe imports, and gift link previews fetch addresses on your local network. Leave `false` unless you trust the targets. |
 | `WEBHOOK_ALLOWED_HOSTS` | *(empty)* | Comma-separated hosts on your local network that webhooks may reach, for example `homeassistant.lan,192.168.1.50`. List each host exactly as it appears in the webhook URL. Other private or local addresses stay blocked. |
 | `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
@@ -140,6 +141,12 @@ Running behind a reverse proxy gives you TLS (HTTPS), a clean domain, and is **r
 > In split setups, `/api` must reach the backend **without** the `/api` prefix, while `/dav` and `/.well-known/{caldav,carddav}` must reach it unchanged. Shopping live sync needs `/ws/*` forwarded with WebSocket upgrade headers. Keep `/auth/oidc/*` and `/display/image.png` on the frontend.
 >
 > The [AI assistant (MCP) endpoint](AI-Assistants-%28MCP%29) needs no extra rule: `/api/mcp` goes through the existing `/api` route, and the backend serves it as `/mcp`. It takes ordinary `POST` requests with JSON answers, without streaming, so no special buffering or upgrade settings are needed.
+
+### Failed sign-ins
+
+Every failed sign-in writes `Failed sign-in: ip=<address> method=<password|two-step>` to the backend log, so fail2ban, CrowdSec or similar can ban addresses that keep failing; [SECURITY.md](https://github.com/itsDNNS/tribu/blob/main/SECURITY.md#banning-repeated-failed-sign-ins) has a fail2ban filter. Behind a reverse proxy, set `TRUSTED_PROXY_CIDRS` to cover the proxy and Tribu's own frontend container (for a standard Docker setup the Docker networks, for example `172.16.0.0/12`). Otherwise every line shows the same internal address and a ban locks everyone out.
+
+After 3 wrong passwords for an email, Tribu also makes each further attempt wait, starting at 1 second and doubling up to 5 minutes. A right password clears the count.
 
 ### Security headers
 

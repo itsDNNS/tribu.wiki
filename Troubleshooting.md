@@ -78,6 +78,20 @@ If login succeeds but you return to the login page:
 3. Confirm the browser receives the cookie with the expected flags.
 4. Use HTTPS only; a cookie set over HTTPS is not replaced over plain HTTP under the same address.
 
+### Too many wrong passwords
+
+After 3 wrong passwords for an email, sign-in asks you to wait before the next try: 1 second, then 2, 4 and so on up to 5 minutes. Wait and try again; a right password clears the count. Passwords set before v2026-11-24 keep working, new ones need at least 12 characters.
+
+### Forgot the admin password
+
+A family admin can reset a member's password under **Manage your family → Members**. If the only admin forgot their own, run this on the server and type a temporary password when asked:
+
+```bash
+docker exec -it tribu-backend python -m app.reset_password <email>
+```
+
+`tribu-backend` is the container name from the default Compose file; `docker ps` shows yours. The account is signed out everywhere and must choose a new password at the next sign-in.
+
 ## Reverse proxy paths
 
 These paths matter:
