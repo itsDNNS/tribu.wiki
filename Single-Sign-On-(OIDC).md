@@ -183,6 +183,7 @@ Use a Web application and enable PKCE.
 - [ ] Your identity provider returns `email` and `email_verified=true`.
 - [ ] At least one admin can still access Tribu.
 - [ ] You understand how to re-enable password login if the IdP is unavailable.
+- [ ] No member signs in with a username instead of an email. Single sign-on matches people by email, so those members can no longer sign in once password login is off.
 
 ## Common errors
 

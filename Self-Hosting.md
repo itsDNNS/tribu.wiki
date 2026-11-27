@@ -480,7 +480,7 @@ The server discovers the calendars, address books, and enabled task collections 
 
 DAV clients use **HTTP Basic Auth** with:
 
-- **Username:** your Tribu email address
+- **Username:** your Tribu email address, or your username if you sign in without one
 - **Password:** a Tribu Personal Access Token (PAT)
 
 Recommended PAT scopes:
