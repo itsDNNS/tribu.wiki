@@ -93,6 +93,8 @@ The reference Compose file passes these variables from `.env` to the backend:
 | `TRUSTED_PROXY_CIDRS` | *(empty)* | Comma-separated reverse proxy networks whose `X-Forwarded-For` header gives the client address, for login and registration rate limits and the failed sign-in log line. Leave unset unless a trusted proxy sits in front of the backend. See [Failed sign-ins](#failed-sign-ins). |
 | `MCP_ENABLED` | `true` | Set to `false` to turn off the [AI assistant (MCP) endpoint](AI-Assistants-%28MCP%29) for everyone. |
 | `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS` | `false` | Set to `true` to let calendar feed subscriptions, recipe imports, and gift link previews fetch addresses on your local network. Leave `false` unless you trust the targets. |
+| `ICS_FEED_MAX_BYTES` | `1048576` | Largest calendar feed Tribu downloads, in bytes (1 MiB by default). Raise it for big feeds, for example `5242880` for 5 MiB. |
+| `ICS_MAX_EVENTS` | `500` | Most events one calendar feed sync or ICS import takes over; the rest are skipped with a warning. Raise it together with `ICS_FEED_MAX_BYTES` for big feeds. Higher limits need more memory, and adding or previewing a big feed takes longer while the page waits. |
 | `WEBHOOK_ALLOWED_HOSTS` | *(empty)* | Comma-separated hosts on your local network that webhooks may reach, for example `homeassistant.lan,192.168.1.50`. List each host exactly as it appears in the webhook URL. Other private or local addresses stay blocked. |
 | `VAPID_PUBLIC_KEY` | *(empty)* | VAPID public key for browser push notifications. See [Push Notifications](#push-notifications-optional). |
 | `VAPID_PRIVATE_KEY` | *(empty)* | VAPID private key for browser push notifications. |

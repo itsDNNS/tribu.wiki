@@ -109,6 +109,8 @@ An event with a repetition rule Tribu cannot represent, such as every third week
 
 By default, feeds must use public addresses. Self-hosters can allow feeds on the local network with `SUBSCRIPTIONS_ALLOW_PRIVATE_NETWORKS`; see [Self-Hosting](Self-Hosting#optional).
 
+A feed may be up to 1 MiB and bring up to 500 events. Self-hosters can raise both limits with `ICS_FEED_MAX_BYTES` and `ICS_MAX_EVENTS`.
+
 ## Phone sync expectations
 
 Tribu supports CalDAV for calendar sync. Use a Personal Access Token as the DAV password.
