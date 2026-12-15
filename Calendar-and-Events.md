@@ -97,6 +97,11 @@ Adults find calendar import, export, and feeds under **Settings → Family → D
 
 Feeds are one-way: changes in Tribu do not go back to the feed.
 
+Imported and subscribed events show where they come from: the feed's name, or **Imported** / **Subscribed** when it has none. Their title, time, place and repetition come from the source calendar and can only be changed there.
+
+- **Feed colour:** choose a colour when adding a feed, or change it later under **Managed feeds**. It applies at once to all events from that feed. An event's own colour takes priority, and **Family colors** goes back to automatic colouring.
+- **Assignment:** adults can assign family members to an imported or subscribed event in its details, in Calendar and Today. The assignment stays in Tribu and survives feed refreshes. For a recurring feed event it applies to the whole series, and newly imported changed occurrences take it over. Children can see the assignment but not change it.
+
 What imports keep:
 
 - changed single occurrences of a recurring series, such as one moved or cancelled training
@@ -122,6 +127,7 @@ Expected behavior:
 - editing an event made in Tribu on the phone updates that event instead of creating a copy
 - alarms, links, and other details a calendar app adds to an event are kept and come back to the phone; Tribu itself shows title, time, place, notes, and repetition
 - phones that support incremental sync only download what changed since their last sync
+- imported and subscribed events cannot be changed from the phone; change them in their source calendar
 - one family has one calendar
 - reverse proxy rules must forward `/dav` and `/.well-known/caldav`
 
