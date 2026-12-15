@@ -20,7 +20,7 @@ Contacts and birthdays share one place under **Family → Contacts**. Every pers
 - Contacts that came from a phone show **From phone sync**.
 - Adults add contacts with **Add Contact** and change them with **Edit Contact**. Children can view contacts.
 
-A birthday needs a day and month. **Year (optional)** is used to show the age.
+A birthday needs a valid day and month. **Year (optional)** is used to show the age. You can enter 29 February without a year; with a year, it must be a leap year.
 
 ## Family members' birthdays
 
@@ -43,6 +43,10 @@ In the review, pick the contact to keep and select **Merge**. The other contact'
 ## Import and export
 
 Adults import and export contacts as CSV under **Settings → Family → Data**. An import completes contacts that already exist, instead of adding them twice, and reports **Completed existing: N**.
+
+Import up to 500 data rows at a time; the header does not count. If you paste more, Tribu saves nothing and keeps your text so you can split it into smaller batches. Include the header in each batch.
+
+Keep the CSV column names as they are, even when you use Tribu in another language. The import summary gives the row number for each warning. Rows without a name are skipped. If an email address has no @ sign or a birthday is invalid, Tribu leaves out that field and imports the rest of the contact. An existing birthday stays unchanged.
 
 ## Good first setup
 

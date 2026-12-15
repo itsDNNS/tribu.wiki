@@ -28,13 +28,19 @@ The page shows one week. Move between weeks with the week bar, or swipe it on a 
 
 To plan a meal, tap an empty slot or use **+** and **Meal**. The dialog starts with **Suggestions**: favourite recipes first, then what the family cooked in the last eight weeks. A tap fills in the name and ingredients. You can also pick a recipe under **Recipe**.
 
+When you pick a recipe or tap a favourite, the meal starts with the recipe's servings. If the recipe lists servings, adults can use **Fewer servings** and **More servings** to scale the amounts before editing single ingredients. For example, changing a two-serving recipe to three servings turns 150 g of flour into 225 g. Saving the meal keeps those amounts in the plan. The recipe itself stays the same, and later changes to it do not affect the meal.
+
 To move a meal without dragging, open it, change its date or slot, and save.
 
 ## This week's ingredients
 
-At the end of the week, **This week's ingredients** shows how many ingredients the planned meals need. **Review and add** opens a preview with the merged ingredients and the target shopping list. Check them, then select **Add to the list**.
+At the bottom of the meal plan, **This week's ingredients** shows how many ingredients the week's meals need. Adults select **Review and add** to choose a shopping list and review the ingredients. Each ingredient appears once and starts checked every time you open the preview. Uncheck anything you already have, then select **Add to the list**. Unchecking flour skips it for every meal that week. Adding a checked ingredient again can increase the quantity on your list.
+
+The preview and the shopping list use the seven days shown in the meal plan. To change which Sunday is included, set **Settings → This device → Week starts on**. After you add the ingredients, the shopping count updates in the navigation and on Today.
 
 Products added this way say which meal they are for, for example **for Lasagne**.
+
+Children can still plan meals with the family. For a week, a single meal, or a recipe, they can review and edit the ingredients before sending them as suggestions. Each line needs an adult to confirm it in the [household inbox](Quick-Capture-and-Activity#the-inbox).
 
 ## Meal reminders
 
@@ -49,9 +55,13 @@ Tap a recipe card to open it for cooking:
 - ingredients and numbered steps side by side, or as tabs on a phone
 - **Fewer servings** and **More servings** scale the ingredient amounts
 - tick off ingredients you have and steps you have done
-- **To shopping list** adds only the ingredients that are not ticked off
+- **To shopping list** adds only the ingredients you have not ticked off, in the amounts shown for the selected number of servings. If the list already has the same ingredient in a compatible unit, Tribu adds the amounts together. The saved recipe stays the same.
+
+Children can suggest those ingredients for an adult to review instead.
 
 Use **Edit** to change the recipe. Search and favourites help you find recipes again.
+
+Global search finds recipes too. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac) or tap the search icon, then type at least two characters of a recipe title. Search shows up to five matching recipes from your current family. Select one to open it for cooking. If the family switches **Recipes** off, recipe titles stay out of search for everyone.
 
 ### Import a recipe from a link
 
@@ -72,7 +82,8 @@ Recipes are not available in the demo.
 
 - Confirm the meal or recipe has ingredients.
 - Confirm you selected the intended shopping list in the preview.
-- Ingredients already on the list start deselected.
+- In the weekly preview, make sure the ingredient is checked.
+- On the recipe card in Shopping, ingredients already on the list start unchecked.
 
 ### A recipe link cannot be imported
 

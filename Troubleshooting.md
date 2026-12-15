@@ -90,7 +90,7 @@ A family admin can reset a member's password under **Manage your family → Memb
 docker exec -it tribu-backend python -m app.reset_password <email>
 ```
 
-`tribu-backend` is the container name from the default Compose file; `docker ps` shows yours. The account is signed out everywhere and must choose a new password at the next sign-in.
+`tribu-backend` is the container name from the default Compose file; `docker ps` shows yours. The account is signed out everywhere and must choose a new password at the next sign-in. After you replace the temporary password, Tribu takes you back to the sign-in screen. Sign in with the new password you just chose.
 
 ## Reverse proxy paths
 

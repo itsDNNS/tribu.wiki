@@ -75,7 +75,7 @@ Current backend routers include:
 | Gifts | `/gifts/*` | Ideas, wishes, occasions, budgets, link previews |
 | Meal Plans | `/meal-plans/*` | Weekly meal planning and ingredient handoff |
 | Recipes | `/recipes/*` | Recipes, ingredients, and import from a link |
-| School Timetables | `/school-timetables/*` | Periods, lessons, and assigned children |
+| School Timetables | `/school-timetables/*` | Periods, lessons, and assigned children. Adults manage family timetables; children can read only their own assigned plans and cannot see who else shares them |
 | Search | `/search/*` | Cross-module search |
 | Notifications | `/notifications/*` | Feed, delete all (`DELETE /notifications`, optionally `up_to_id` and `user_id`), preferences, SSE, push subscriptions, reminder actions |
 | Notification Destinations | `/notification-destinations/*` | Apprise destinations for household notifications |

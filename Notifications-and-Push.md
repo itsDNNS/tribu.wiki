@@ -14,6 +14,8 @@ Tribu has an in-app notification center and optional browser push notifications 
 - external notification destinations through Apprise
 - push diagnostics in settings
 
+Tap an event assignment or event reminder under the bell to open the event in the calendar. For a repeating event, the reminder opens the occurrence it refers to. If the event is no longer available at that time, Tribu lets you know.
+
 ## Clearing the list
 
 The bell panel and the notifications page both offer:
@@ -97,7 +99,11 @@ In the in-app notification center, event reminders offer **Don't remind me** too
 
 ## Reminder timing and language
 
-Calendar reminders go to every family member with reminders turned on, unless the event's creator chose **Remind only me**; then only that person is reminded and household destinations skip the event (see [Calendar and Events](Calendar-and-Events#who-gets-the-reminder)). Calendar reminders are checked once per minute in the server's time zone (`TZ`). They are sent with high urgency and expire when the event starts. In push and in the app they show the start time instead of a countdown, for example **Starts at 19:30**, with the date when the event is not today, so a delayed or later-read reminder never shows an outdated countdown. The time follows the family's **Time format** (24 h or 12 h) on the **Manage your family** overview.
+Calendar reminders go to every family member with reminders turned on, unless the event's creator chose **Remind only me**; then only that person is reminded and household destinations skip the event (see [Calendar and Events](Calendar-and-Events#who-gets-the-reminder)). Calendar reminders are checked once per minute in the server's time zone (`TZ`). They are sent with high urgency and expire when the event starts. In push and in the app they show the start time instead of a countdown, for example **Starts at 19:30**, with the date when the event is not today, so a delayed or later-read reminder never shows an outdated countdown. The time follows **Your time format** (24 or 12 hours) on the [Manage your family](Settings-and-Administration#manage-your-family) overview.
+
+For a heads-up the night before a school trip or an early appointment, open **Settings → My account → Notifications**, leave reminders on, select **Also remind me the evening before (18:00)**, and save. This option is off by default. From 18:00 in the server's time zone, you get one extra reminder for each timed event starting tomorrow, including repeating events. All-day events are not included.
+
+Quiet hours apply to both reminders, and so does turning off **My reminder** for an event. If quiet hours end later that evening, the reminder can still arrive before midnight. If your usual reminder is already due, you get just that one. The choice affects only your account and adds no messages to household destinations.
 
 The weekly duties heads-up goes out on Sunday from 18:00. If quiet hours cover the whole evening, it arrives on Monday morning instead, until noon.
 

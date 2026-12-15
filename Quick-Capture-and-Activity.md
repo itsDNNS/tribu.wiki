@@ -40,6 +40,8 @@ Shopping items go to the family's first shopping list. A **Note** goes to the ho
 
 Children do not create events, tasks, or shopping items directly. Their **+**, and **Suggest something** on their Today, opens **Suggest something** instead: each line becomes a suggestion in the household inbox.
 
+Children can also open the suggestion form from the meal plan or a recipe. The form starts with one ingredient per line. Edit or remove lines before sending.
+
 The family's adults get a notification such as **Suggestion from Lena**. On Today, the **Inbox** hint names the child behind each suggestion. Notes that adults capture stay anonymous.
 
 ## The inbox

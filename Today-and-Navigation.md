@@ -27,7 +27,7 @@ To change the order of the pages within each area, open **Settings → My accoun
 Every page has the same header:
 
 - the area name on phones, or a greeting on Today
-- **Search** (also <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>⌘</kbd>+<kbd>K</kbd>), which finds pages as well as events, tasks, contacts, and other family content
+- **Search** (also <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>⌘</kbd>+<kbd>K</kbd>), which finds pages as well as events, tasks, contacts, recipes, and other family content. Calendar results show the date next to the event title; select one to open the calendar on that day with the event details
 - **+ New** on wide screens (phones have **+** in the tab bar)
 - the bell for [notifications](Notifications-and-Push)
 - your avatar, which opens the account menu
@@ -58,7 +58,7 @@ What you can do from Today:
 
 Today shows short hints only when they help:
 
-- **Shopping**: in the afternoon or on Saturdays when the shopping list has open items (**Start shopping** opens shopping mode), and at any time when someone else is out shopping (**See the list**)
+- **Shopping**: who is shopping and which list they are using. **See the list** opens that list so you can add an item. When nobody else is shopping, **Start shopping** appears in the afternoon or on Saturdays if there are open items, and opens shopping mode
 - **Inbox**: open quick notes and children's suggestions, with **Review** to turn them into a task or shopping item, or dismiss them
 - **Setup**: the first-week checklist while it is not finished, with **Continue**
 
@@ -69,6 +69,7 @@ When rewards are in use, the rewards summary sits beside the day.
 Children get their own, larger Today:
 
 - only their own day: their tasks, their events, and family events for everyone
+- the subjects and start times from their assigned school timetables. Today shows the whole school day while a lesson is in progress or still to come. After the last lesson, it shows the next date with lessons, skipping days off
 - **Still to do**: their overdue tasks
 - their stars and how many are still missing for their goal, when rewards are in use
 - big check circles; finishing a task shows a short **Well done!** with the stars it earned, or a note that a grown-up confirms first

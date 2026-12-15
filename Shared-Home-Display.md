@@ -33,7 +33,7 @@ Cards for the areas on the right:
 | Card | Shows |
 |------|-------|
 | **Meals** | today's planned meals, tomorrow's in the evening |
-| **Shopping list** | unchecked items across lists |
+| **Shopping list** | unchecked items with their quantity or other details when given; when several lists have open items, each entry names its list |
 | **Weather today** | the next hours and the first likely rain |
 | **Don't forget** | one-off tasks that are overdue or due today or tomorrow; in the evening also routines that are still open |
 | **Timetable (today)** | today's lessons with the current one marked, tomorrow's in the evening |
@@ -124,7 +124,7 @@ Select **Configure layout** on a display to open its editor. Changes apply witho
   - **Hold on touch**: tapping an area holds it for a minute; swiping turns it
 - **Times of day**: when morning, evening, and night start
 
-The cards change by the clock, so several displays in one home change together and a reload does not reset the rhythm. The clock follows the family's **Time format** (24 h or 12 h) on the **Manage your family** overview.
+The cards change by the clock, so several displays in one home change together and a reload does not reset the rhythm. The clock follows **Your time format** (24 or 12 hours) on the [Manage your family](Settings-and-Administration#manage-your-family) overview.
 
 ## Weather
 

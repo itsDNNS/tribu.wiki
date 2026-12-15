@@ -42,6 +42,8 @@ Opening **School timetables** shows the plan itself:
 
 With several plans, switch between them with the chips at the top. Tribu remembers the last plan you chose on this device.
 
+Children see their own lessons on [Today](Today-and-Navigation#today-for-children). If a child has more than one timetable, Today combines the lessons in time order. Saturday counts when it has lessons. The list is read-only and stays hidden when the child has no assigned lessons or the family switches School timetables off. Adults still manage timetables under **Plan**.
+
 ### Create or change a timetable
 
 1. Select **Add timetable** (or **Create first timetable** when there is none yet), or **Edit** on an existing plan.

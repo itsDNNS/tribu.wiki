@@ -19,6 +19,8 @@ A family admin can switch Rewards off for the whole family under [Settings → F
 - **Wishes**: personal wishes and family goals.
 - **History**: what was collected, put in, and redeemed.
 
+**Waiting for you** shows the task titles, so you can tell which task to approve when two earn the same number of stars. **History** also shows the task's current title. If the task has been deleted, the entry stays in the list and reads **Earned**.
+
 ## Redeeming a wish
 
 1. When a person has enough stars, they redeem their wish.

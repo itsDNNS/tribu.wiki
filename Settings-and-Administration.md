@@ -10,7 +10,7 @@ Applies only to the browser or installed app you are using:
 
 - **Appearance**: **Match device** (follows the device's light or dark mode) or one of the themes: **Morning Mist**, **Dark**, **Garden**, **Garden Night**, **Harbour**, **Harbour Night**, **Hearth Day**, **Hearth**, **High Contrast**, or **Midnight Glass**. Picking a theme also picks its light or dark partner, so **Match device** stays in that pair
 - **Language**: the interface language; it is also saved to your account so reminders reach you in this language
-- **Week starts on**: Monday or Sunday
+- **Week starts on**: Monday or Sunday for Calendar, Week at a glance, and Meal plan on this device. Changing the language keeps this choice. Weekly duty rotations still change on Monday
 - **Compact view**: a little less spacing on Today
 - **Notification badge**: shows or hides the unread count on the bell; it does not turn notifications off
 
@@ -22,6 +22,8 @@ Applies to you on all your devices:
 - **Notifications**: reminders, quiet hours, and browser push. See [Notifications and Push](Notifications-and-Push).
 - **Navigation**: the order of the pages within each area
 - **Phone sync** and **API Tokens**: see [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav) and, for tokens used by AI assistants, [AI Assistants (MCP)](AI-Assistants-%28MCP%29). Not shown to children.
+
+Changing your password under **Settings → My account → Account** signs you out on all devices. Sign in again with your new password. The same applies when you replace a temporary password. If this is your first visit, the welcome tour starts after you sign back in.
 
 ### Family
 
@@ -69,6 +71,8 @@ Family admins open **Manage your family** from the account menu, or from a famil
 - **Audit Log**: search and filter loaded entries; load more for older activity. Sign-ins and wrong two-step codes are listed too, under the **Sign-ins** filter.
 
 The overview shows member, admin, invitation, and display counts, with a retry action when they cannot be loaded.
+
+Under **Your time format** on the overview, family admins choose between **24 hours** and **12 hours**. The setting applies to all families on the server. Adults and children see the selected format, for example on Today and in the calendar.
 
 Some sections affect the whole server, not just one family. **Sign-in**, **Backups**, **System**, and the server address setting under **Invitations** need the instance admin, which is the first registered owner account and a family admin.
 

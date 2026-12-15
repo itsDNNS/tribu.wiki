@@ -55,6 +55,8 @@ By default everyone in the family who has reminders turned on is reminded of eve
 
 Everyone can also take themselves off an event's reminders, without leaving **Who is joining?**. Open the event and use **My reminder**: a single event has a switch; a repeating event offers **On**, **Off for this one**, and **Off for all repetitions**. When all repetitions are off, choosing **On** or **Off for this one** brings the other repetitions back. This works for every member, including children and members who cannot edit the event, and only changes your own reminders. You can also turn a reminder off right from the notification, see [Reminder buttons](Notifications-and-Push#reminder-buttons).
 
+You can also turn on an [evening reminder](Notifications-and-Push#reminder-timing-and-language) for tomorrow's timed events. Turning off **My reminder** for an event or a single repetition silences both reminders for you.
+
 Select an event to see its details. On Today, tapping an event opens the same details in place, with **Show in calendar**.
 
 Deletion requires confirmation. For a recurring event, choose **Only this event** or **All events**. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
@@ -69,6 +71,13 @@ In **More options**, **Recurring** offers:
 - **Yearly**, **Yearly on the same weekday** (for example the 4th Thursday of November), and **Yearly on the last same weekday** (for example the last Monday of May)
 
 **Repeat until** sets an end date, or choose **Forever**.
+
+To change a repeating event you created in Tribu, open any occurrence, select **Edit**, and choose what to change:
+
+- **Only this event** changes just the occurrence you opened. Use it to move one practice session, change its location, or update its title, notes, or participants. The other occurrences keep their usual details. Anyone who turned off **My reminder** for that occurrence stays muted if you move it.
+- **All events** edits the series. The editor shows the date and times of the first event in the series, even if you opened a later date. Changing the location or the start and end times applies to every occurrence, including earlier ones, and the series keeps its start. Choose a different date only if you want to move the start of the series. An occurrence you edited on its own keeps its own details.
+
+For example, if weekly practice began on 15 December, open the 22 December session, choose **All events**, and change the times to 18:15 and 19:30. Both sessions get the new times, and the series still starts on 15 December.
 
 ## Family colours
 
@@ -91,9 +100,11 @@ Opening the duplicate form does not create an event. The copy is independent fro
 
 Adults find calendar import, export, and feeds under **Settings → Family → Data**:
 
-- **Import** reads an ICS file once. Re-importing the same file updates its events in place.
+- **Import** reads an ICS file once. Re-importing the same file updates its events in place. **Preview import** shows how many events Tribu would create, update, or skip. After the import, Tribu shows the actual counts for all three, even when it created no new events.
 - **Export** downloads the family calendar as ICS.
 - **Subscriptions** add an external ICS feed. **Subscribe / refresh feed** fetches a feed once. Feeds saved with **Save and refresh feed** appear under **Managed feeds**; the server refreshes active managed feeds about every six hours, and **Refresh** fetches one immediately.
+
+If you import an unchanged Tribu export into the same family, the preview counts the events created in Tribu as updates. They stay editable and keep their assignments and reminders. If an entry belongs to a Tribu event whose title or start has changed since the export, Tribu skips it so your event in Tribu is not overwritten.
 
 Feeds are one-way: changes in Tribu do not go back to the feed.
 

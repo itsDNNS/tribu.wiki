@@ -14,13 +14,15 @@ Use shopping lists for shared grocery and household purchases that stay in sync 
 
 Lists show compact rows by default, grouped by category. Switch to illustrated tiles with the **Tile view** button above the list, and back with **List view**. The choice is saved in this browser.
 
-In the list view on a touch screen:
+In **List view** on a touch screen:
 
-- swipe a row to the right to put it **Into the basket**, or **Back on the list**
-- swipe a row to the left to remove it; **Undo** brings it back within six seconds
-- press and hold a row to open its details
+- anyone can swipe a row to the right to put it **Into the basket** or **Back on the list**, including children and in shopping mode
+- adults can swipe a row to the left to remove it outside shopping mode; **Undo** brings it back within six seconds
+- adults can press and hold a row to open its details, also in shopping mode
 
-A one-time tip explains the swipes; select **Got it** to hide it on this device. Swipes are off in shopping mode and for children.
+In **Tile view**, tap an item to check it off or put it back. Adults can also press and hold a tile. Swipes work only in **List view**.
+
+Adults see a one-time tip about the swipes in **List view** when the list has open items and shopping mode is off. Select **Got it** to hide it on this device.
 
 Removing a product no longer asks for confirmation. It disappears at once with **Undo** and is deleted on the server when the undo time has passed.
 
@@ -30,7 +32,9 @@ Select **Go shopping** to focus on the checklist. A **Shopping mode** banner sho
 
 While you are in shopping mode, the rest of the family sees **Anna is shopping right now** on the list and in Today's shopping hint, with your name instead of Anna. **Finish**, leaving the Shopping page, or **Complete shopping** ends it, and it ends by itself after three hours.
 
-Today also offers **Start shopping** in the afternoon and on Saturdays when the list has open items. The installed app's **Start shopping** shortcut opens shopping mode directly.
+On Today, the hint also names the list. **See the list** opens that list without starting shopping mode for you. Today and Shopping refresh the lists when you open them or return to the tab. While the hint is visible, Today checks again every minute, so it clears after the other person finishes.
+
+When nobody else is shopping, Today offers **Start shopping** in the afternoon and on Saturdays when the list has open items. The installed app's **Start shopping** shortcut opens shopping mode directly.
 
 ## Product details
 
@@ -94,7 +98,7 @@ Messages are sent after the shopping change is saved. An unavailable external se
 
 ## Children
 
-Children can check and uncheck current products but cannot edit details, manage lists or categories, complete shopping, or restore history. They can suggest a product through **+**; an adult confirms it.
+Children can check and uncheck current products, also by swiping a row to the right. They can suggest products through **+**, or suggest ingredients from a week, a meal, or a recipe. Each line goes to the [household inbox](Quick-Capture-and-Activity#the-inbox), where an adult reviews it on Today and selects **Shopping** to add it as an item. Children cannot edit product details, manage lists or categories, complete shopping, or restore history.
 
 ## Troubleshooting
 

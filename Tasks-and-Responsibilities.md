@@ -19,7 +19,7 @@ Open tasks are grouped by when they are due: **Overdue**, **Today**, **Upcoming*
 
 Each row shows the title, the due date, a repeat icon for recurring tasks, and a flag for high priority only. Overdue tasks show their date in the overdue colour.
 
-Use the person chips at the top to see one person's tasks.
+Use the person chips at the top to see one person's tasks. Turn on **High priority only** to show just the high-priority tasks in each due date group and in **Done**. Use either filter on its own or both together. Turning the priority filter off shows all priorities again for the same person.
 
 ## Create and edit
 
