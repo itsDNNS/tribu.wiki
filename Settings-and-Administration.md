@@ -64,7 +64,7 @@ Family admins open **Manage your family** from the account menu, or from a famil
 
 - **Members**: search the family circle or filter adults and children. Use **Add member** or a profile's edit button to open a dialog. Permission changes require confirmation. Child profiles cannot have admin rights, and you cannot remove yourself or change your own role here. A member signs in with an email address or, if they have none (for example a child), a username of 2 to 32 letters and digits. Name and sign-in are set when an account is created and cannot be changed afterwards, so the dialog shows them read-only. A failed save keeps the draft open so you can retry. The dialog can also reset a member's password or [two-step sign-in](Two-Step-Sign-In#lost-your-phone-and-your-recovery-codes).
 - **Invitations**: create a link and filter existing invitations by status. Copy a new link before leaving the section.
-- **Displays**: pair and configure shared screens. See [Shared Home Display](Shared-Home-Display).
+- **Displays**: pair and configure shared screens, for the whole family or for one member. See [Shared Home Display](Shared-Home-Display).
 - **Sign-in**: [require two-step sign-in](Two-Step-Sign-In#require-it-for-everyone) for every account with a password, and set up [Single Sign-On (OIDC)](Single-Sign-On-%28OIDC%29).
 - **Backups**: see [Backup & Restore](Backup-&-Restore).
 - **System**: server health. See [System health](#system-health).

@@ -98,7 +98,7 @@ Admin revokes display -> token rejected -> display stops authenticating
 
 1. Sign in as a family admin.
 2. Open **Manage your family → Displays**, from the account menu behind your avatar or from **Settings → Family → Displays**.
-3. Select **Add display**, enter a **Display name** such as `Kitchen Tablet`, and choose the **Display mode**: **Tablet** or **E-Ink**.
+3. Select **Add display**, enter a **Display name** such as `Kitchen Tablet`, and choose the **Display mode**: **Tablet** or **E-Ink**. Under **Member**, keep **All members** for a family display, or pick one person for a [personal display](#personal-displays).
 4. Copy the pairing link. It is shown only once.
 5. Open that link on the display device. The device stores the token locally and removes it from the visible address.
 6. Install the page as an app from the browser menu (**Install app** or **Add to Home screen**) so it opens full screen straight into `/display`.
@@ -108,6 +108,17 @@ For tablet displays, the confirmation also shows the link as a QR code. Its hint
 For e-ink displays, the confirmation also shows the ready-made picture address for frames without a browser. See [E-ink frames without a browser](#e-ink-frames-without-a-browser).
 
 If the link is lost, add a new display and remove the old one.
+
+### Personal displays
+
+A display paired for one member, for example a tablet in a child's room, shows only that person's day:
+
+- events and countdowns assigned to them or to everyone; entries without an assigned person, such as imported calendar events, appear only on family displays
+- their tasks, routines and school timetables; choosing a timetable in the layout cannot show someone else's plan
+- their stars and the goal they chose
+- meals and weather, which stay shared; the shopping list and birthdays stay empty
+
+The display list shows who each display is for. The choice is fixed at pairing: to change it, remove the display and pair a new one. Removing the member from the family, the member leaving, or the account being deleted ends the display's access. Rejoining the family does not bring it back.
 
 ---
 
@@ -195,7 +206,7 @@ Shared Home Display uses a dedicated display token with a `tribu_display_` prefi
 Important properties:
 
 - **Not a user:** the display has no email, password, membership, role, rewards, assignments, or profile.
-- **Family-scoped:** the token is bound to one family at creation time.
+- **Family-scoped:** the token is bound to one family at creation time, and optionally to one member of it. A personal display receives no user IDs, and the server filters its data before sending it.
 - **Read-only runtime:** the display token is accepted only by display endpoints.
 - **Separate auth boundary:** display tokens are rejected by normal user endpoints such as `/auth/me` and `/families/me`.
 - **No user-token fallback:** normal JWTs and personal access tokens do not authenticate the display runtime.
