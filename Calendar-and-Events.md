@@ -55,11 +55,11 @@ By default everyone in the family who has reminders turned on is reminded of eve
 
 Everyone can also take themselves off an event's reminders, without leaving **Who is joining?**. Open the event and use **My reminder**: a single event has a switch; a repeating event offers **On**, **Off for this one**, and **Off for all repetitions**. When all repetitions are off, choosing **On** or **Off for this one** brings the other repetitions back. This works for every member, including children and members who cannot edit the event, and only changes your own reminders. You can also turn a reminder off right from the notification, see [Reminder buttons](Notifications-and-Push#reminder-buttons).
 
-You can also turn on an [evening reminder](Notifications-and-Push#reminder-timing-and-language) for tomorrow's timed events. Turning off **My reminder** for an event or a single repetition silences both reminders for you.
+You can also turn on [evening reminders](Notifications-and-Push#reminder-timing-and-language) for tomorrow's events: one option covers timed events, a separate one covers all-day events such as bin collection. Turning off **My reminder** for an event or a single repetition silences all of its reminders for you.
 
 Select an event to see its details. On Today, tapping an event opens the same details in place, with **Show in calendar**.
 
-Deletion requires confirmation. For a recurring event, choose **Only this event** or **All events**. Imported events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
+Deletion requires confirmation. For a recurring event, choose **Only this event** or **All events**. Adults can also edit and delete events imported from an ICS file, see [Editing imported events](#editing-imported-events). Subscribed events and birthday indicators keep their read-only rules; child accounts keep their existing write restrictions.
 
 ## Recurring events
 
@@ -72,7 +72,7 @@ In **More options**, **Recurring** offers:
 
 **Repeat until** sets an end date, or choose **Forever**.
 
-To change a repeating event you created in Tribu, open any occurrence, select **Edit**, and choose what to change:
+To change a repeating event you created in Tribu or imported from a file, open any occurrence, select **Edit**, and choose what to change:
 
 - **Only this event** changes just the occurrence you opened. Use it to move one practice session, change its location, or update its title, notes, or participants. The other occurrences keep their usual details. Anyone who turned off **My reminder** for that occurrence stays muted if you move it.
 - **All events** edits the series. The editor shows the date and times of the first event in the series, even if you opened a later date. Changing the location or the start and end times applies to every occurrence, including earlier ones, and the series keeps its start. Choose a different date only if you want to move the start of the series. An occurrence you edited on its own keeps its own details.
@@ -83,7 +83,7 @@ For example, if weekly practice began on 15 December, open the 22 December sessi
 
 New events use the assigned members' current profile colours by default. Events with several participants show a segmented accent, and whole-family events use all members. Events with no known participants use the calendar's default colour.
 
-Choosing a colour in the editor overrides automatic colouring for that event. Select **Family colors** to restore automatic colouring. Changing a member's profile colour also updates events that use automatic colours.
+Choosing one of the twelve colours in the editor overrides automatic colouring for that event. Select **Family colors** to restore automatic colouring. Changing a member's profile colour also updates events that use automatic colours.
 
 ## Duplicating an event
 
@@ -100,16 +100,19 @@ Opening the duplicate form does not create an event. The copy is independent fro
 
 Adults find calendar import, export, and feeds under **Settings → Family → Data**:
 
-- **Import** reads an ICS file once. Re-importing the same file updates its events in place. **Preview import** shows how many events Tribu would create, update, or skip. After the import, Tribu shows the actual counts for all three, even when it created no new events.
+- **Import** reads an ICS file, or pasted ICS text, once. You can add an optional **Name**, a **Color**, and an **Event icon** for its events, for example **Trash / waste** for a bin collection calendar. **Preview import** shows how many events Tribu would create, update, or skip; **Import ICS** imports them. After the import, Tribu shows the actual counts for all three, even when it created no new events, and the calendar and dashboard update right away.
 - **Export** downloads the family calendar as ICS.
 - **Subscriptions** add an external ICS feed. **Subscribe / refresh feed** fetches a feed once. Feeds saved with **Save and refresh feed** appear under **Managed feeds**; the server refreshes active managed feeds about every six hours, and **Refresh** fetches one immediately.
 
 If you import an unchanged Tribu export into the same family, the preview counts the events created in Tribu as updates. They stay editable and keep their assignments and reminders. If an entry belongs to a Tribu event whose title or start has changed since the export, Tribu skips it so your event in Tribu is not overwritten.
 
+Re-importing the same file updates its events in place, matched by their UID. A colour or icon you leave unset keeps the current one. The name is set again on every import, so enter it each time. Events you deleted in Tribu come back with the next import of the file.
+
 Feeds are one-way: changes in Tribu do not go back to the feed.
 
-Imported and subscribed events show where they come from: the feed's name, or **Imported** / **Subscribed** when it has none. Their title, time, place and repetition come from the source calendar and can only be changed there.
+Imported and subscribed events show where they come from: the name of the file or feed, or **Imported** / **Subscribed** when it has none. Subscribed events take their title, time, place and repetition from the source calendar, so change them there.
 
+- **Feed name:** under **Managed feeds**, select the pencil on a feed, enter a name of up to 200 characters, and select **Save**. The feed's events show the new name right away, without a refresh, also while the feed is offline. **Cancel** keeps the current name.
 - **Feed colour:** choose a colour when adding a feed, or change it later under **Managed feeds**. It applies at once to all events from that feed. An event's own colour takes priority, and **Family colors** goes back to automatic colouring.
 - **Assignment:** adults can assign family members to an imported or subscribed event in its details, in Calendar and Today. The assignment stays in Tribu and survives feed refreshes. For a recurring feed event it applies to the whole series, and newly imported changed occurrences take it over. Children can see the assignment but not change it.
 
@@ -127,6 +130,10 @@ By default, feeds must use public addresses. Self-hosters can allow feeds on the
 
 A feed may be up to 1 MiB and bring up to 500 events. Self-hosters can raise both limits with `ICS_FEED_MAX_BYTES` and `ICS_MAX_EVENTS`.
 
+### Editing imported events
+
+Adults can edit events imported from an ICS file like their own events, in Tribu or from a phone over CalDAV. Changing details such as the title, time, place, notes, repetition, colour, or icon makes the event a local Tribu event: it loses its source label, and later imports of the file skip it, so your changes stay. If you edit only one occurrence of a repeating event, the rest of the series still receives updates. Changing assignments or reminder settings keeps the event linked to the file. Children cannot edit imported events.
+
 ## Phone sync expectations
 
 Tribu supports CalDAV for calendar sync. Use a Personal Access Token as the DAV password.
@@ -138,7 +145,8 @@ Expected behavior:
 - editing an event made in Tribu on the phone updates that event instead of creating a copy
 - alarms, links, and other details a calendar app adds to an event are kept and come back to the phone; Tribu itself shows title, time, place, notes, and repetition
 - phones that support incremental sync only download what changed since their last sync
-- imported and subscribed events cannot be changed from the phone; change them in their source calendar
+- events imported from a file can be edited from the phone; as in Tribu, changing their details protects them from re-imports
+- subscribed events cannot be changed from the phone; change them in their source calendar
 - one family has one calendar
 - reverse proxy rules must forward `/dav` and `/.well-known/caldav`
 
@@ -155,7 +163,9 @@ See [Self-Hosting: Phone Sync](Self-Hosting#phone-sync-caldav--carddav).
 
 ### An imported feed shows warnings
 
-The feed contains repetition rules Tribu cannot represent. Those events are imported once, without repetition. Imported events are read-only in Tribu, so change the rule in the source calendar if you need it to repeat in Tribu.
+The feed contains repetition rules Tribu cannot represent. Those events are imported once, without repetition. For a file import, edit the event in Tribu and choose a supported repetition. For a subscription, change the rule in the source calendar.
+
+When you import a file again, events you edited in Tribu are listed as skipped, so your changes are not overwritten.
 
 ### Calendar looks too busy
 
